@@ -1,0 +1,2449 @@
+{
+  "sources": {
+    "a15": {
+      "file": "bmw-v15-search-only-20261116/bluetooth/bt_hci_20261116_004701_d.complete.btsnoop",
+      "sha256": "d73753111a65b4487c3d31c8a0d192f5d48e921e9d2bb328cd08aeccc29d86d8"
+    },
+    "app15": {
+      "file": "bmw-v15-search-only-20261116/hypercar-session.log",
+      "sha256": "ba6adabef56bd09cbb34b1ce7bddc61119029d29f45bc4801ec195b00ea380aa"
+    },
+    "baseline": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/wifi/baseline-pcap0",
+      "sha256": "9e6265f5bf18724bd7bb5e4172e3cb762a98943a573dbcbd66c6f23036e6a911"
+    },
+    "bt14": {
+      "file": "iphone-auto-20261114/nov14/selected/logs/Bluetooth/bluetoothd-hci-latest.pklg",
+      "sha256": "391037099ece88e3081146f1465c50177a36e58b913055c26580c1475e524b93"
+    },
+    "bt15auto": {
+      "file": "iphone-20261115-vehicle/auto-logs/selected/logs/Bluetooth/bluetoothd-hci-latest.pklg",
+      "sha256": "b42a57e52dd00e17b342d9630a7705b3ac7badbf3ca32076eefd68120d78de82"
+    },
+    "bt185": {
+      "file": "bmw-185-vehicle-20261121-014552/raw/bluetooth/hci-242236.cfa",
+      "sha256": "ea2eb11663b2bd510371191ed8337411941e2caefa089338f4d8f309cf7ffa67"
+    },
+    "bt194": {
+      "file": "bmw-194-vehicle-20261121-201005/raw/bluetooth/hci-37375.cfa",
+      "sha256": "1dbe1b72e61573a0abc1d0666c595b25348002f99bd2f9d662c2243d192c4695"
+    },
+    "bt200": {
+      "file": "bmw-200-vehicle-20261122-185321/raw/bluetooth/hci-306509.cfa",
+      "sha256": "f42b90272f4e1617dc3f2e3da26784c0de16a45a22b04f215fb71b0bb8abb0ba"
+    },
+    "bt204": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/bluetooth/hci-279268.cfa",
+      "sha256": "5a8129b0521c9077aca0785d28f8301cd74b5492d0bf0f2e9070e50d52aa88a9"
+    },
+    "core14": {
+      "file": "iphone-auto-20261114/nov14/corecapture-ethernet-derived.pcap",
+      "sha256": "2672d7281c53c271ba94818ef77bbac8c678d1a2e5f401587a38c65ad0628ae7"
+    },
+    "iauto": {
+      "file": "iPhone抓包数据/captures/自动连接/bmw-auto-20261115-134621.pcapng",
+      "sha256": "ed07be4e9da48edc8572dcb2029e854a23e81b60c02bb9053bc8418dcd4bafec"
+    },
+    "index14": {
+      "file": "iphone-auto-20261114/nov14/corecapture-derived-index.json",
+      "sha256": "45f8d99e9f5ad71aa24bf4fdc746ba6e7e8abf2705e59a556066aea4e57e5356"
+    },
+    "ios14": {
+      "file": "iphone-auto-20261114/nov14-unified/selected.jsonl",
+      "sha256": "818dc85c48bbeeed1c65188a8ab1f1068cae013d6e0d437bbd395f4a39fec810"
+    },
+    "net185": {
+      "file": "bmw-185-vehicle-20261121-014552/raw/wifi/wifi.pcap0",
+      "sha256": "39df882ecd14f5ec2c59cd4851c2b0b698fcdf791f602519e8239790d150f2fa"
+    },
+    "net194": {
+      "file": "bmw-194-vehicle-20261121-201005/raw/wifi/baseline-pcap0",
+      "sha256": "eb63c7d510340557915f43c057e898aa280e90c7f9f83b7a95e5cf8ffe594fed"
+    },
+    "net200": {
+      "file": "bmw-200-vehicle-20261122-185321/raw/wifi/baseline-pcap0",
+      "sha256": "31468d71e8f7cdb62ca751fab13dcc3aa41db444d0ed87018f5b6b7a40a25895"
+    },
+    "original14": {
+      "file": "iphone-auto-20261114/nov14/wifi-packets/[2026-11-14_21,46,20.262510]-AppleBCMWLAN_Datapath-001.pcapng",
+      "sha256": "4853352b10fa1fa47b3bf528ecbb171d0489d9bdb90b9cd0df2878cdd72e4a8a"
+    },
+    "return": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/wifi/wifi.pcap0",
+      "sha256": "69d50ffae4220a0e846a7bedee7377bc6c425f4b86ee3789cc72c8a014b623f8"
+    }
+  },
+  "links": {
+    "204_first": {
+      "source": "bt204",
+      "dial_frame": 4919,
+      "initiator": "phone",
+      "connected": 5000,
+      "connected_local": "20:09:55.769494",
+      "handle": "0x0004",
+      "pairing_complete": [],
+      "phone_disconnect": [
+        5554
+      ],
+      "directed_cafe": [],
+      "car_rfcomm_open": [],
+      "sdp": [
+        {
+          "frame": 5066,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 5044,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:09:55.830370",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 5072,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x007f",
+          "channel_open": 5044,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:09:55.835359"
+        },
+        {
+          "frame": 5088,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 5077,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:09:55.848995",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 5091,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x007c",
+          "channel_open": 5077,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:09:55.858608"
+        },
+        {
+          "frame": 5092,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 5077,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:09:55.858858",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 5094,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x007c",
+          "channel_open": 5077,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:09:55.866412"
+        },
+        {
+          "frame": 5095,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 5077,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:09:55.866738",
+          "uuid16": [
+            "0x112e"
+          ]
+        },
+        {
+          "frame": 5098,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x007c",
+          "channel_open": 5077,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:09:55.873694"
+        }
+      ],
+      "phone_disconnect_local": "20:09:59.877339",
+      "disconnected": 5571,
+      "disconnected_local": "20:10:00.037617",
+      "reason": "0x22",
+      "acl_connected_ms": 4268.123,
+      "ordinary_sdp": [
+        {
+          "frame": 5066,
+          "bytes": 20,
+          "uuid16": "1200",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 5072,
+          "bytes": 81,
+          "attribute_list_bytes": 73,
+          "continuation": ""
+        },
+        {
+          "frame": 5088,
+          "bytes": 20,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 5091,
+          "bytes": 672,
+          "attribute_list_bytes": 663,
+          "continuation": "01"
+        },
+        {
+          "frame": 5092,
+          "bytes": 21,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": "01"
+        },
+        {
+          "frame": 5094,
+          "bytes": 505,
+          "attribute_list_bytes": 497,
+          "continuation": ""
+        },
+        {
+          "frame": 5095,
+          "bytes": 20,
+          "uuid16": "112e",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 5098,
+          "bytes": 99,
+          "attribute_list_bytes": 91,
+          "continuation": ""
+        }
+      ],
+      "after_last_ordinary_request": {
+        "from_frame": 5095,
+        "to_frame": 5554,
+        "event": "phone_disconnect_command",
+        "elapsed_ms": 4010.601
+      }
+    },
+    "204_add": {
+      "source": "bt204",
+      "dial_frame": 6875,
+      "initiator": "car",
+      "connected": 6879,
+      "connected_local": "20:10:31.615401",
+      "handle": "0x0005",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        6947
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 6983,
+          "channel": 25
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 6947,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x007d",
+          "channel_open": 6937,
+          "tid": 0,
+          "cafe": true,
+          "local": "20:10:31.696334",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 6948,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 6937,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:10:31.696572"
+        },
+        {
+          "frame": 7006,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0044",
+          "channel_open": 6986,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:10:31.763718",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 7007,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 6986,
+          "tid": 1,
+          "cafe": true,
+          "local": "20:10:31.764546"
+        },
+        {
+          "frame": 7010,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0044",
+          "channel_open": 6986,
+          "tid": 2,
+          "cafe": false,
+          "local": "20:10:31.772615",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 7011,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 6986,
+          "tid": 2,
+          "cafe": false,
+          "local": "20:10:31.772892"
+        }
+      ],
+      "disconnected": 7561,
+      "disconnected_local": "20:10:35.133952",
+      "reason": "0x13",
+      "acl_connected_ms": 3518.551
+    },
+    "204_return": {
+      "source": "bt204",
+      "dial_frame": 8310,
+      "initiator": "phone",
+      "connected": 8389,
+      "connected_local": "20:12:20.430835",
+      "handle": "0x0008",
+      "pairing_complete": [],
+      "phone_disconnect": [
+        8931
+      ],
+      "directed_cafe": [],
+      "car_rfcomm_open": [],
+      "sdp": [
+        {
+          "frame": 8452,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 8434,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:12:20.559102",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 8456,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x007e",
+          "channel_open": 8434,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:12:20.564252"
+        },
+        {
+          "frame": 8470,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 8461,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:12:20.577841",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 8474,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0046",
+          "channel_open": 8461,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:12:20.587418"
+        },
+        {
+          "frame": 8475,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 8461,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:12:20.587683",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 8477,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0046",
+          "channel_open": 8461,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:12:20.595220"
+        },
+        {
+          "frame": 8478,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 8461,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:12:20.595599",
+          "uuid16": [
+            "0x112e"
+          ]
+        },
+        {
+          "frame": 8481,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0046",
+          "channel_open": 8461,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:12:20.600657"
+        }
+      ],
+      "phone_disconnect_local": "20:12:24.605283",
+      "disconnected": 8953,
+      "disconnected_local": "20:12:24.766780",
+      "reason": "0x22",
+      "acl_connected_ms": 4335.945,
+      "ordinary_sdp": [
+        {
+          "frame": 8452,
+          "bytes": 20,
+          "uuid16": "1200",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 8456,
+          "bytes": 81,
+          "attribute_list_bytes": 73,
+          "continuation": ""
+        },
+        {
+          "frame": 8470,
+          "bytes": 20,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 8474,
+          "bytes": 672,
+          "attribute_list_bytes": 663,
+          "continuation": "01"
+        },
+        {
+          "frame": 8475,
+          "bytes": 21,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": "01"
+        },
+        {
+          "frame": 8477,
+          "bytes": 505,
+          "attribute_list_bytes": 497,
+          "continuation": ""
+        },
+        {
+          "frame": 8478,
+          "bytes": 20,
+          "uuid16": "112e",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 8481,
+          "bytes": 99,
+          "attribute_list_bytes": 91,
+          "continuation": ""
+        }
+      ],
+      "after_last_ordinary_request": {
+        "from_frame": 8478,
+        "to_frame": 8931,
+        "event": "phone_disconnect_command",
+        "elapsed_ms": 4009.684
+      }
+    },
+    "194_pair": {
+      "source": "bt194",
+      "dial_frame": 39479,
+      "initiator": "car",
+      "connected": 39486,
+      "connected_local": "20:06:18.729298",
+      "handle": "0x000a",
+      "pairing_complete": [
+        39746
+      ],
+      "phone_disconnect": [],
+      "directed_cafe": [],
+      "car_rfcomm_open": [],
+      "sdp": [],
+      "disconnected": 39756,
+      "disconnected_local": "20:06:20.552010",
+      "reason": "0x13",
+      "acl_connected_ms": 1822.712
+    },
+    "194_add": {
+      "source": "bt194",
+      "dial_frame": 39758,
+      "initiator": "phone",
+      "connected": 39811,
+      "connected_local": "20:06:21.053698",
+      "handle": "0x000c",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        40232
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 40268,
+          "channel": 13
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 39906,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 39882,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:21.366547",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 39910,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0047",
+          "channel_open": 39882,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:21.372873"
+        },
+        {
+          "frame": 39923,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 39914,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:21.386357",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 39928,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0046",
+          "channel_open": 39914,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:21.403521"
+        },
+        {
+          "frame": 39929,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 39914,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:06:21.403713",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 39932,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0046",
+          "channel_open": 39914,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:06:21.411692"
+        },
+        {
+          "frame": 39933,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 39914,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:21.412167",
+          "uuid16": [
+            "0x112e"
+          ]
+        },
+        {
+          "frame": 39937,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0046",
+          "channel_open": 39914,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:21.417955"
+        },
+        {
+          "frame": 40232,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0049",
+          "channel_open": 40222,
+          "tid": 0,
+          "cafe": true,
+          "local": "20:06:23.922667",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 40233,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 40222,
+          "tid": 0,
+          "cafe": false,
+          "local": "20:06:23.922983"
+        },
+        {
+          "frame": 40292,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004b",
+          "channel_open": 40272,
+          "tid": 1,
+          "cafe": false,
+          "local": "20:06:24.017552",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 40293,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 40272,
+          "tid": 1,
+          "cafe": true,
+          "local": "20:06:24.018574"
+        },
+        {
+          "frame": 40296,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004b",
+          "channel_open": 40272,
+          "tid": 2,
+          "cafe": false,
+          "local": "20:06:24.028933",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 40297,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 40272,
+          "tid": 2,
+          "cafe": false,
+          "local": "20:06:24.029131"
+        }
+      ],
+      "disconnected": 41124,
+      "disconnected_local": "20:06:29.322878",
+      "reason": "0x13",
+      "acl_connected_ms": 8269.18,
+      "ordinary_sdp": [
+        {
+          "frame": 39906,
+          "bytes": 20,
+          "uuid16": "1200",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 39910,
+          "bytes": 81,
+          "attribute_list_bytes": 73,
+          "continuation": ""
+        },
+        {
+          "frame": 39923,
+          "bytes": 20,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 39928,
+          "bytes": 672,
+          "attribute_list_bytes": 663,
+          "continuation": "01"
+        },
+        {
+          "frame": 39929,
+          "bytes": 21,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": "01"
+        },
+        {
+          "frame": 39932,
+          "bytes": 578,
+          "attribute_list_bytes": 570,
+          "continuation": ""
+        },
+        {
+          "frame": 39933,
+          "bytes": 20,
+          "uuid16": "112e",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 39937,
+          "bytes": 99,
+          "attribute_list_bytes": 91,
+          "continuation": ""
+        }
+      ],
+      "after_last_ordinary_request": {
+        "from_frame": 39933,
+        "to_frame": 40232,
+        "event": "directed_cafe",
+        "elapsed_ms": 2510.5
+      }
+    },
+    "185_pair": {
+      "source": "bt185",
+      "dial_frame": 27105,
+      "initiator": "car",
+      "connected": 27110,
+      "connected_local": "01:45:19.906203",
+      "handle": "0x000b",
+      "pairing_complete": [
+        27374
+      ],
+      "phone_disconnect": [],
+      "directed_cafe": [],
+      "car_rfcomm_open": [],
+      "sdp": [],
+      "disconnected": 27390,
+      "disconnected_local": "01:45:21.786547",
+      "reason": "0x13",
+      "acl_connected_ms": 1880.344
+    },
+    "185_add": {
+      "source": "bt185",
+      "dial_frame": 27392,
+      "initiator": "phone",
+      "connected": 27438,
+      "connected_local": "01:45:22.165021",
+      "handle": "0x000d",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        27930
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 27967,
+          "channel": 11
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 27502,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27482,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:45:22.233325",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 27505,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0041",
+          "channel_open": 27482,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:45:22.237255"
+        },
+        {
+          "frame": 27519,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27509,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:45:22.252225",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 27524,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0049",
+          "channel_open": 27509,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:45:22.262929"
+        },
+        {
+          "frame": 27525,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27509,
+          "tid": 1,
+          "cafe": false,
+          "local": "01:45:22.263289",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 27527,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0049",
+          "channel_open": 27509,
+          "tid": 1,
+          "cafe": false,
+          "local": "01:45:22.272414"
+        },
+        {
+          "frame": 27528,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27509,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:45:22.273274",
+          "uuid16": [
+            "0x112e"
+          ]
+        },
+        {
+          "frame": 27531,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0049",
+          "channel_open": 27509,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:45:22.278172"
+        },
+        {
+          "frame": 27930,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0048",
+          "channel_open": 27919,
+          "tid": 6,
+          "cafe": true,
+          "local": "01:45:25.599723",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 27931,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27919,
+          "tid": 6,
+          "cafe": false,
+          "local": "01:45:25.600757"
+        },
+        {
+          "frame": 27991,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004a",
+          "channel_open": 27970,
+          "tid": 7,
+          "cafe": false,
+          "local": "01:45:25.680741",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 27992,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27970,
+          "tid": 7,
+          "cafe": true,
+          "local": "01:45:25.683580"
+        },
+        {
+          "frame": 27995,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004a",
+          "channel_open": 27970,
+          "tid": 8,
+          "cafe": false,
+          "local": "01:45:25.690927",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 27996,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 27970,
+          "tid": 8,
+          "cafe": false,
+          "local": "01:45:25.691610"
+        }
+      ],
+      "disconnected": 28547,
+      "disconnected_local": "01:45:29.218538",
+      "reason": "0x13",
+      "acl_connected_ms": 7053.517,
+      "ordinary_sdp": [
+        {
+          "frame": 27502,
+          "bytes": 20,
+          "uuid16": "1200",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 27505,
+          "bytes": 81,
+          "attribute_list_bytes": 73,
+          "continuation": ""
+        },
+        {
+          "frame": 27519,
+          "bytes": 20,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 27524,
+          "bytes": 672,
+          "attribute_list_bytes": 663,
+          "continuation": "03"
+        },
+        {
+          "frame": 27525,
+          "bytes": 21,
+          "uuid16": "0100",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": "03"
+        },
+        {
+          "frame": 27527,
+          "bytes": 578,
+          "attribute_list_bytes": 570,
+          "continuation": ""
+        },
+        {
+          "frame": 27528,
+          "bytes": 20,
+          "uuid16": "112e",
+          "max_attribute_bytes": 1008,
+          "attribute_range": [
+            "0000",
+            "ffff"
+          ],
+          "continuation": ""
+        },
+        {
+          "frame": 27531,
+          "bytes": 99,
+          "attribute_list_bytes": 91,
+          "continuation": ""
+        }
+      ],
+      "after_last_ordinary_request": {
+        "from_frame": 27528,
+        "to_frame": 27930,
+        "event": "directed_cafe",
+        "elapsed_ms": 3326.449
+      }
+    },
+    "iphone14_return": {
+      "source": "bt14",
+      "dial_frame": 3352,
+      "initiator": "car",
+      "connected": 3355,
+      "connected_local": "21:58:19.810000",
+      "handle": "0x0027",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        3395
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 3425,
+          "channel": 1
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 3395,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x8908",
+          "channel_open": 3380,
+          "tid": 0,
+          "cafe": true,
+          "local": "21:58:19.947000",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 3396,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 3380,
+          "tid": 0,
+          "cafe": false,
+          "local": "21:58:19.947000"
+        },
+        {
+          "frame": 3447,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x8b09",
+          "channel_open": 3429,
+          "tid": 1,
+          "cafe": false,
+          "local": "21:58:20.051000",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 3448,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 3429,
+          "tid": 1,
+          "cafe": false,
+          "local": "21:58:20.051000"
+        },
+        {
+          "frame": 3449,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x8b09",
+          "channel_open": 3429,
+          "tid": 2,
+          "cafe": false,
+          "local": "21:58:20.060000",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 3450,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 3429,
+          "tid": 2,
+          "cafe": true,
+          "local": "21:58:20.060000"
+        },
+        {
+          "frame": 3452,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x8b09",
+          "channel_open": 3429,
+          "tid": 3,
+          "cafe": false,
+          "local": "21:58:20.068000",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 3453,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 3429,
+          "tid": 3,
+          "cafe": false,
+          "local": "21:58:20.068000"
+        }
+      ],
+      "disconnected": 3637,
+      "disconnected_local": "21:58:25.679000",
+      "reason": "0x13",
+      "acl_connected_ms": 5869.0
+    },
+    "iphone15_return": {
+      "source": "bt15auto",
+      "dial_frame": 32302,
+      "initiator": "car",
+      "connected": 32305,
+      "connected_local": "13:46:42.221000",
+      "handle": "0x0023",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        32346
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 32375,
+          "channel": 1
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 32346,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0xaa08",
+          "channel_open": 32330,
+          "tid": 0,
+          "cafe": true,
+          "local": "13:46:42.351000",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 32347,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 32330,
+          "tid": 0,
+          "cafe": false,
+          "local": "13:46:42.353000"
+        },
+        {
+          "frame": 32396,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0xac09",
+          "channel_open": 32381,
+          "tid": 1,
+          "cafe": false,
+          "local": "13:46:42.492000",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 32397,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 32381,
+          "tid": 1,
+          "cafe": false,
+          "local": "13:46:42.492000"
+        },
+        {
+          "frame": 32399,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0xac09",
+          "channel_open": 32381,
+          "tid": 2,
+          "cafe": false,
+          "local": "13:46:42.501000",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 32400,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 32381,
+          "tid": 2,
+          "cafe": true,
+          "local": "13:46:42.501000"
+        },
+        {
+          "frame": 32403,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0xac09",
+          "channel_open": 32381,
+          "tid": 3,
+          "cafe": false,
+          "local": "13:46:42.508000",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 32404,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 32381,
+          "tid": 3,
+          "cafe": false,
+          "local": "13:46:42.509000"
+        }
+      ],
+      "disconnected": 32553,
+      "disconnected_local": "13:46:47.216000",
+      "reason": "0x13",
+      "acl_connected_ms": 4995.0
+    },
+    "200_first": {
+      "source": "bt200",
+      "dial_frame": 34781,
+      "initiator": "car",
+      "connected": 34786,
+      "connected_local": "18:50:29.077096",
+      "handle": "0x0010",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [],
+      "car_rfcomm_open": [
+        {
+          "frame": 34901,
+          "channel": 3
+        },
+        {
+          "frame": 35592,
+          "channel": 5
+        },
+        {
+          "frame": 35948,
+          "channel": 4
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 34860,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004f",
+          "channel_open": 34849,
+          "tid": 0,
+          "cafe": false,
+          "local": "18:50:29.262725",
+          "uuid16": [
+            "0x111f",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 34861,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 34849,
+          "tid": 0,
+          "cafe": false,
+          "local": "18:50:29.263154"
+        },
+        {
+          "frame": 34933,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004c",
+          "channel_open": 34906,
+          "tid": 1,
+          "cafe": false,
+          "local": "18:50:29.386446",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 34937,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 34903,
+          "tid": 0,
+          "cafe": false,
+          "local": "18:50:29.387953",
+          "uuid16": [
+            "0x111e"
+          ]
+        },
+        {
+          "frame": 34938,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 34906,
+          "tid": 1,
+          "cafe": true,
+          "local": "18:50:29.388757"
+        },
+        {
+          "frame": 34943,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0048",
+          "channel_open": 34903,
+          "tid": 0,
+          "cafe": false,
+          "local": "18:50:29.395440"
+        },
+        {
+          "frame": 34946,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004c",
+          "channel_open": 34906,
+          "tid": 2,
+          "cafe": false,
+          "local": "18:50:29.397865",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 34947,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 34906,
+          "tid": 2,
+          "cafe": false,
+          "local": "18:50:29.398259"
+        },
+        {
+          "frame": 35451,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x004e",
+          "channel_open": 35440,
+          "tid": 3,
+          "cafe": false,
+          "local": "18:50:32.395321",
+          "uuid16": [
+            "0x112f",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 35452,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 35440,
+          "tid": 3,
+          "cafe": false,
+          "local": "18:50:32.395720"
+        },
+        {
+          "frame": 35575,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0057",
+          "channel_open": 35565,
+          "tid": 4,
+          "cafe": false,
+          "local": "18:50:33.393449",
+          "uuid16": [
+            "0x112f",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 35576,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 35565,
+          "tid": 4,
+          "cafe": false,
+          "local": "18:50:33.393720"
+        },
+        {
+          "frame": 35742,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0058",
+          "channel_open": 35732,
+          "tid": 5,
+          "cafe": false,
+          "local": "18:50:34.425832",
+          "uuid16": [
+            "0x1132",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 35743,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 35732,
+          "tid": 5,
+          "cafe": false,
+          "local": "18:50:34.426143"
+        },
+        {
+          "frame": 35937,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0052",
+          "channel_open": 35927,
+          "tid": 6,
+          "cafe": false,
+          "local": "18:50:35.430316",
+          "uuid16": [
+            "0x1132",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 35938,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 35927,
+          "tid": 6,
+          "cafe": false,
+          "local": "18:50:35.430587"
+        },
+        {
+          "frame": 35970,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 35950,
+          "tid": 0,
+          "cafe": false,
+          "local": "18:50:35.451642",
+          "uuid16": [
+            "0x1133"
+          ]
+        },
+        {
+          "frame": 35975,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x005b",
+          "channel_open": 35950,
+          "tid": 0,
+          "cafe": false,
+          "local": "18:50:35.471873"
+        }
+      ],
+      "disconnected": 36187,
+      "disconnected_local": "18:50:37.133579",
+      "reason": "0x13",
+      "acl_connected_ms": 8056.483
+    },
+    "200_search": {
+      "source": "bt200",
+      "dial_frame": 36322,
+      "initiator": "car",
+      "connected": 36326,
+      "connected_local": "18:50:54.640786",
+      "handle": "0x0012",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        36400
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 36436,
+          "channel": 25
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 36400,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x005a",
+          "channel_open": 36390,
+          "tid": 7,
+          "cafe": true,
+          "local": "18:50:54.762711",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 36401,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 36390,
+          "tid": 7,
+          "cafe": false,
+          "local": "18:50:54.762938"
+        },
+        {
+          "frame": 36459,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x005c",
+          "channel_open": 36440,
+          "tid": 8,
+          "cafe": false,
+          "local": "18:50:54.841432",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 36460,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 36440,
+          "tid": 8,
+          "cafe": true,
+          "local": "18:50:54.842497"
+        },
+        {
+          "frame": 36464,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x005c",
+          "channel_open": 36440,
+          "tid": 9,
+          "cafe": false,
+          "local": "18:50:54.856568",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 36465,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 36440,
+          "tid": 9,
+          "cafe": false,
+          "local": "18:50:54.856858"
+        }
+      ],
+      "disconnected": 37325,
+      "disconnected_local": "18:51:00.326238",
+      "reason": "0x13",
+      "acl_connected_ms": 5685.452
+    },
+    "v15_first": {
+      "source": "a15",
+      "dial_frame": 53412,
+      "initiator": "car",
+      "connected": 53415,
+      "connected_local": "01:05:27.839789",
+      "handle": "0x0001",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [],
+      "car_rfcomm_open": [
+        {
+          "frame": 55225,
+          "channel": 4
+        },
+        {
+          "frame": 55541,
+          "channel": 5
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 53489,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0062",
+          "channel_open": 53479,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:27.966894",
+          "uuid16": [
+            "0x110a",
+            "0x0100",
+            "0x0019"
+          ]
+        },
+        {
+          "frame": 53490,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 53479,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:27.968184"
+        },
+        {
+          "frame": 53541,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0069",
+          "channel_open": 53530,
+          "tid": 1,
+          "cafe": false,
+          "local": "01:05:28.080812",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 53542,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 53530,
+          "tid": 1,
+          "cafe": true,
+          "local": "01:05:28.081491"
+        },
+        {
+          "frame": 53544,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0069",
+          "channel_open": 53530,
+          "tid": 2,
+          "cafe": false,
+          "local": "01:05:28.090752",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 53545,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 53530,
+          "tid": 2,
+          "cafe": false,
+          "local": "01:05:28.091015"
+        },
+        {
+          "frame": 53707,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0068",
+          "channel_open": 53696,
+          "tid": 3,
+          "cafe": false,
+          "local": "01:05:28.705746",
+          "uuid16": [
+            "0x110c",
+            "0x0100",
+            "0x0017"
+          ]
+        },
+        {
+          "frame": 53708,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 53696,
+          "tid": 3,
+          "cafe": false,
+          "local": "01:05:28.706586"
+        },
+        {
+          "frame": 53710,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0068",
+          "channel_open": 53696,
+          "tid": 4,
+          "cafe": false,
+          "local": "01:05:28.713170",
+          "uuid16": [
+            "0x110f",
+            "0x0100",
+            "0x0017"
+          ]
+        },
+        {
+          "frame": 53712,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 53696,
+          "tid": 4,
+          "cafe": false,
+          "local": "01:05:28.717291"
+        },
+        {
+          "frame": 53715,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0068",
+          "channel_open": 53696,
+          "tid": 5,
+          "cafe": false,
+          "local": "01:05:28.730752",
+          "uuid16": [
+            "0x7fad"
+          ]
+        },
+        {
+          "frame": 53716,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 53696,
+          "tid": 5,
+          "cafe": false,
+          "local": "01:05:28.730985"
+        },
+        {
+          "frame": 53721,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0068",
+          "channel_open": 53696,
+          "tid": 6,
+          "cafe": false,
+          "local": "01:05:28.746922",
+          "uuid16": [
+            "0x7fae"
+          ]
+        },
+        {
+          "frame": 53722,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 53696,
+          "tid": 6,
+          "cafe": false,
+          "local": "01:05:28.747138"
+        },
+        {
+          "frame": 53753,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 53737,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:28.771944",
+          "uuid16": [
+            "0x110e"
+          ]
+        },
+        {
+          "frame": 53759,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x005a",
+          "channel_open": 53737,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:28.780877"
+        },
+        {
+          "frame": 53760,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 53737,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:28.781617",
+          "uuid16": [
+            "0x110b"
+          ]
+        },
+        {
+          "frame": 53764,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x005a",
+          "channel_open": 53737,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:28.788214"
+        },
+        {
+          "frame": 54477,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0042",
+          "channel_open": 54464,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:34.764489",
+          "uuid16": [
+            "0x111e"
+          ]
+        },
+        {
+          "frame": 54481,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x0061",
+          "channel_open": 54464,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:34.768241"
+        },
+        {
+          "frame": 54644,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x005e",
+          "channel_open": 54609,
+          "tid": 7,
+          "cafe": false,
+          "local": "01:05:35.718259",
+          "uuid16": [
+            "0x111f",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 54645,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0044",
+          "channel_open": 54609,
+          "tid": 7,
+          "cafe": false,
+          "local": "01:05:35.719189"
+        },
+        {
+          "frame": 55094,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x006e",
+          "channel_open": 55082,
+          "tid": 8,
+          "cafe": false,
+          "local": "01:05:38.751143",
+          "uuid16": [
+            "0x112f",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 55095,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0044",
+          "channel_open": 55082,
+          "tid": 8,
+          "cafe": false,
+          "local": "01:05:38.751552"
+        },
+        {
+          "frame": 55215,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x006c",
+          "channel_open": 55205,
+          "tid": 9,
+          "cafe": false,
+          "local": "01:05:39.748846",
+          "uuid16": [
+            "0x112f",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 55216,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0044",
+          "channel_open": 55205,
+          "tid": 9,
+          "cafe": false,
+          "local": "01:05:39.749441"
+        },
+        {
+          "frame": 55364,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x006a",
+          "channel_open": 55352,
+          "tid": 10,
+          "cafe": false,
+          "local": "01:05:40.796911",
+          "uuid16": [
+            "0x1132",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 55365,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0044",
+          "channel_open": 55352,
+          "tid": 10,
+          "cafe": false,
+          "local": "01:05:40.797106"
+        },
+        {
+          "frame": 55531,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0071",
+          "channel_open": 55520,
+          "tid": 11,
+          "cafe": false,
+          "local": "01:05:41.750853",
+          "uuid16": [
+            "0x1132",
+            "0x0100",
+            "0x0003"
+          ]
+        },
+        {
+          "frame": 55532,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0044",
+          "channel_open": 55520,
+          "tid": 11,
+          "cafe": false,
+          "local": "01:05:41.751333"
+        },
+        {
+          "frame": 55564,
+          "pdu": "request",
+          "direction": "phone_to_car",
+          "cid": "0x0044",
+          "channel_open": 55546,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:41.778730",
+          "uuid16": [
+            "0x1133"
+          ]
+        },
+        {
+          "frame": 55567,
+          "pdu": "response",
+          "direction": "car_to_phone",
+          "cid": "0x006f",
+          "channel_open": 55546,
+          "tid": 0,
+          "cafe": false,
+          "local": "01:05:41.783517"
+        }
+      ],
+      "disconnected": 55837,
+      "disconnected_local": "01:05:43.620834",
+      "reason": "0x13",
+      "acl_connected_ms": 15781.045
+    },
+    "v15_search": {
+      "source": "a15",
+      "dial_frame": 56267,
+      "initiator": "car",
+      "connected": 56273,
+      "connected_local": "01:06:35.064781",
+      "handle": "0x0002",
+      "pairing_complete": [],
+      "phone_disconnect": [],
+      "directed_cafe": [
+        56351
+      ],
+      "car_rfcomm_open": [
+        {
+          "frame": 56435,
+          "channel": 25
+        }
+      ],
+      "sdp": [
+        {
+          "frame": 56351,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0075",
+          "channel_open": 56340,
+          "tid": 12,
+          "cafe": true,
+          "local": "01:06:35.233119",
+          "uuid16": [
+            "0x0003",
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 56352,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 56340,
+          "tid": 12,
+          "cafe": false,
+          "local": "01:06:35.233294"
+        },
+        {
+          "frame": 56458,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0070",
+          "channel_open": 56439,
+          "tid": 13,
+          "cafe": false,
+          "local": "01:06:35.410562",
+          "uuid16": [
+            "0x0100"
+          ]
+        },
+        {
+          "frame": 56459,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 56439,
+          "tid": 13,
+          "cafe": true,
+          "local": "01:06:35.412011"
+        },
+        {
+          "frame": 56464,
+          "pdu": "request",
+          "direction": "car_to_phone",
+          "cid": "0x0070",
+          "channel_open": 56439,
+          "tid": 14,
+          "cafe": false,
+          "local": "01:06:35.449528",
+          "uuid16": [
+            "0x1200"
+          ]
+        },
+        {
+          "frame": 56465,
+          "pdu": "response",
+          "direction": "phone_to_car",
+          "cid": "0x0040",
+          "channel_open": 56439,
+          "tid": 14,
+          "cafe": false,
+          "local": "01:06:35.450031"
+        }
+      ],
+      "disconnected": 65207,
+      "disconnected_local": "01:07:39.532809",
+      "reason": "0x13",
+      "acl_connected_ms": 64468.028
+    }
+  },
+  "networks": {
+    "204_first": {
+      "source": "baseline",
+      "start_local": "2026-11-22T20:09:52",
+      "end_local_exclusive": "2026-11-22T20:10:31",
+      "phone_ports": [
+        43593
+      ],
+      "get": [],
+      "syn": []
+    },
+    "204_add": {
+      "source": "baseline",
+      "start_local": "2026-11-22T20:10:31",
+      "end_local_exclusive": "2026-11-22T20:10:34.5",
+      "phone_ports": [
+        43593
+      ],
+      "get": [
+        101
+      ],
+      "syn": [
+        {
+          "frame": 99,
+          "port": 43593
+        }
+      ]
+    },
+    "204_return": {
+      "source": "return",
+      "start_local": "2026-11-22T20:12:17",
+      "end_local_exclusive": "2026-11-22T20:12:49.650",
+      "phone_ports": [
+        43593,
+        33697
+      ],
+      "get": [],
+      "syn": []
+    },
+    "194_add": {
+      "source": "net194",
+      "start_local": "2026-11-21T20:06:20",
+      "end_local_exclusive": "2026-11-21T20:06:30",
+      "phone_ports": [
+        40267
+      ],
+      "get": [
+        68
+      ],
+      "syn": [
+        {
+          "frame": 66,
+          "port": 40267
+        }
+      ]
+    },
+    "185_add": {
+      "source": "net185",
+      "start_local": "2026-11-21T01:45:20",
+      "end_local_exclusive": "2026-11-21T01:45:30",
+      "phone_ports": [
+        38765
+      ],
+      "get": [
+        471
+      ],
+      "syn": [
+        {
+          "frame": 469,
+          "port": 38765
+        }
+      ]
+    },
+    "200_first": {
+      "source": "net200",
+      "start_local": "2026-11-22T18:50:09",
+      "end_local_exclusive": "2026-11-22T18:50:54",
+      "phone_ports": [
+        40369,
+        44679
+      ],
+      "get": [],
+      "syn": []
+    },
+    "200_search": {
+      "source": "net200",
+      "start_local": "2026-11-22T18:50:54",
+      "end_local_exclusive": "2026-11-22T18:50:59.48",
+      "phone_ports": [
+        40369,
+        44679
+      ],
+      "get": [
+        25
+      ],
+      "syn": [
+        {
+          "frame": 15,
+          "port": 40369
+        },
+        {
+          "frame": 22,
+          "port": 44679
+        }
+      ]
+    },
+    "iphone15_return": {
+      "source": "iauto",
+      "start_local": "2026-11-15T13:46:40",
+      "end_local_exclusive": "2026-11-15T13:46:50",
+      "phone_ports": [
+        64046,
+        64289
+      ],
+      "get": [
+        170
+      ],
+      "syn": [
+        {
+          "frame": 121,
+          "port": 64046
+        },
+        {
+          "frame": 168,
+          "port": 64289
+        }
+      ]
+    },
+    "iphone14_return": {
+      "source": "core14",
+      "start_local": "2026-11-14T21:58:15",
+      "end_local_exclusive": "2026-11-14T21:58:28",
+      "phone_ports": [
+        57669,
+        57717
+      ],
+      "get": null,
+      "syn": [
+        {
+          "frame": 3557,
+          "port": 57669,
+          "original_frame": 89000
+        },
+        {
+          "frame": 3576,
+          "port": 57717,
+          "original_frame": 89172
+        }
+      ],
+      "limit": "CoreCapture 原记录核对到 TCP SYN，现有派生视角没有完整的控制 GET 请求行。",
+      "ios_log": [
+        {
+          "source": "ios14",
+          "line": 106509,
+          "event": "HandleControlServerEvent command 'connect'",
+          "utc": "2026-11-14T13:58:23.934804992Z"
+        },
+        {
+          "source": "ios14",
+          "line": 107359,
+          "event": "CarPlay session started",
+          "utc": "2026-11-14T13:58:24.625463296Z"
+        }
+      ]
+    },
+    "v15_first": {
+      "source": "app15",
+      "get": null,
+      "app_get_lines": [],
+      "limit": "同轮没有 Wi-Fi PCAP。此处从 APP 解码收件记录取证。"
+    },
+    "v15_search": {
+      "source": "app15",
+      "get": null,
+      "app_get_lines": [
+        9541
+      ],
+      "limit": "同轮没有 Wi-Fi PCAP。此处从 APP 解码收件记录取证。"
+    }
+  },
+  "directed_cafe_reference": {
+    "source": "bt15auto",
+    "frame": 32346,
+    "sdp_hex": "060000002135171c00000000decafadedecadeafdecacafe1900031901000064350309000400",
+    "bytes": 38,
+    "checked": {
+      "204_add": {
+        "frame": 6947,
+        "same_excluding_tid": true
+      },
+      "194_add": {
+        "frame": 40232,
+        "same_excluding_tid": true
+      },
+      "185_add": {
+        "frame": 27930,
+        "same_excluding_tid": true
+      },
+      "iphone14_return": {
+        "frame": 3395,
+        "same_excluding_tid": true
+      },
+      "iphone15_return": {
+        "frame": 32346,
+        "same_excluding_tid": true
+      },
+      "200_search": {
+        "frame": 36400,
+        "same_excluding_tid": true
+      },
+      "v15_search": {
+        "frame": 56351,
+        "same_excluding_tid": true
+      }
+    }
+  },
+  "request_equal_to_204_return_excluding_tid": {
+    "204_first": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "204_return": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "194_add": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "185_add": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "limits": [
+    "本报告读手机 HCI；连接请求方向只代表到达手机的请求或本机的寻呼命令。",
+    "车内目标设备、角色、待办和服务状态均不可见。等待与点已配对列表的合窗没有按键级时间戳。",
+    "194 与 185 的前一链配对完成并断开，后续普通 SDP 和宝马定向查询共用手机新建的服务链。",
+    "204 添加的定向查询在另一条宝马新建的 ACL。V15 搜索后恢复也属新链。",
+    "缺少同一 vivo、同一配对和车内初始状态，仅切换手机是否主动 SDP 的冷返回 A/B。"
+  ]
+}

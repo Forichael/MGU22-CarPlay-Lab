@@ -1,0 +1,834 @@
+{
+  "schema": 1,
+  "versions": {
+    "007_022_010": {
+      "car_ingress": {
+        "sdp_requests": 4,
+        "native_response_headers": 4,
+        "native_complete_response_bodies": 4,
+        "captured_catalogue_exact_sdp_responses": 4,
+        "outbound_client_sdp_queries_during_server_replay": 0,
+        "observed_complete_sdp_pdus": 4,
+        "immediate_device_notifications": 2,
+        "stored_pending_notifications": 2,
+        "field_cap5": null,
+        "field_reconnect_queue": null
+      },
+      "paired_results": {
+        "clean": {
+          "passive": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            },
+            "first_click": null
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            },
+            "first_click": null
+          },
+          "same_observed_results": true
+        },
+        "role3": {
+          "passive": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "auto-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "already-confirmed",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "auto-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "already-confirmed",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        },
+        "history43": {
+          "passive": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": null,
+              "outcome": "last-id-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": null,
+              "outcome": "last-id-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        },
+        "clean-list": {
+          "passive": {
+            "automatic": null,
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": null,
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        },
+        "empty-list": {
+          "passive": {
+            "automatic": {
+              "candidate_id": null,
+              "target_id": null,
+              "outcome": "no-candidate",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": null,
+              "target_id": null,
+              "outcome": "no-candidate",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        }
+      },
+      "matches_iphone_cafe_except_tid": true,
+      "independent_wifi_control": {
+        "iap2": null,
+        "http_attempts": 1,
+        "http_status": 200,
+        "invitation_callbacks": 1
+      }
+    },
+    "006_012_003": {
+      "car_ingress": {
+        "sdp_requests": 4,
+        "native_response_headers": 4,
+        "native_complete_response_bodies": 4,
+        "captured_catalogue_exact_sdp_responses": 4,
+        "outbound_client_sdp_queries_during_server_replay": 0,
+        "observed_complete_sdp_pdus": 4,
+        "immediate_device_notifications": 2,
+        "stored_pending_notifications": 2,
+        "field_cap5": null,
+        "field_reconnect_queue": null
+      },
+      "paired_results": {
+        "clean": {
+          "passive": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            },
+            "first_click": null
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            },
+            "first_click": null
+          },
+          "same_observed_results": true
+        },
+        "role3": {
+          "passive": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "auto-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "already-confirmed",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": 42,
+              "outcome": "auto-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "already-confirmed",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        },
+        "history43": {
+          "passive": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": null,
+              "outcome": "last-id-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": 42,
+              "target_id": null,
+              "outcome": "last-id-filtered",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        },
+        "clean-list": {
+          "passive": {
+            "automatic": null,
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": null,
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        },
+        "empty-list": {
+          "passive": {
+            "automatic": {
+              "candidate_id": null,
+              "target_id": null,
+              "outcome": "no-candidate",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "ordinary": {
+            "automatic": {
+              "candidate_id": null,
+              "target_id": null,
+              "outcome": "no-candidate",
+              "dial_requested": false,
+              "carrier_conditions": {
+                "no_request": {
+                  "native_data_link_requests": 0,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                }
+              }
+            },
+            "first_click": {
+              "candidate_id": null,
+              "target_id": 42,
+              "outcome": "dial-requested",
+              "dial_requested": true,
+              "carrier_conditions": {
+                "pending": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "failed": {
+                  "native_data_link_requests": 1,
+                  "cafe": 0,
+                  "rfcomm_channel": null,
+                  "http": null,
+                  "app_invitation_callbacks": 0
+                },
+                "ready": {
+                  "native_data_link_requests": 1,
+                  "cafe": 1,
+                  "rfcomm_channel": 25,
+                  "http": 200,
+                  "app_invitation_callbacks": 1
+                }
+              }
+            }
+          },
+          "same_observed_results": true
+        }
+      },
+      "matches_iphone_cafe_except_tid": true,
+      "independent_wifi_control": {
+        "iap2": null,
+        "http_attempts": 1,
+        "http_status": 200,
+        "invitation_callbacks": 1
+      }
+    }
+  },
+  "scope": "在固定的车内候选/旧记录条件下把 DM 的拨号输出关联到相应的异步建链对照。控制器完成回执、就绪的 SDP 通道、RFCOMM 后手机会话、跨进程投递均为显式台架条件。普通设备通知是否改变整车候选是未观察到的中间状态。两组同结果不能消除这个未知量。"
+}
