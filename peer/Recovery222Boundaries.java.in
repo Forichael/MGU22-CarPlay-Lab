@@ -1,0 +1,131 @@
+// The runner splits each package declaration into a separately compiled Java file.
+package android.os;
+public final class Build {
+    public static final class VERSION { public static int SDK_INT; }
+}
+package android.os;
+public final class SystemClock {
+    public static java.util.function.LongSupplier clock;
+    public static long elapsedRealtime() { return clock.getAsLong(); }
+    public static long elapsedRealtimeNanos() { return elapsedRealtime() * 1_000_000; }
+}
+package android.os;
+public final class PowerManager {
+    public boolean isInteractive() { return false; }
+}
+package android.content;
+public class Context {
+    public final java.util.Map<Class<?>, Object> services = new java.util.HashMap<>();
+    public BroadcastReceiver receiver;
+    public boolean fine = true;
+    public boolean btConnect = true;
+    public Context getApplicationContext() { return this; }
+    public java.util.concurrent.Executor getMainExecutor() { return Runnable::run; }
+    public <T> T getSystemService(Class<T> type) { return type.cast(services.get(type)); }
+    public void unregisterReceiver(BroadcastReceiver old) {
+        if (receiver != old) throw new IllegalStateException();
+        receiver = null;
+    }
+}
+package android.content;
+public abstract class BroadcastReceiver {
+    public abstract void onReceive(Context context, Intent intent);
+}
+package android.content;
+public class IntentFilter {
+    public IntentFilter(String action) { }
+    public void addAction(String action) { }
+}
+package android.content;
+public class Intent {
+    private final String action;
+    public Intent(String action) { this.action = action; }
+    public String getAction() { return action; }
+    public boolean getBooleanExtra(String key, boolean fallback) { return "resultsUpdated".equals(key) || fallback; }
+    public int getIntExtra(String key, int fallback) { return fallback; }
+    public <T> T getParcelableExtra(String key, Class<T> type) { return null; }
+}
+package androidx.core.content;
+import android.content.*;
+public final class ContextCompat {
+    public static Intent registerReceiver(Context context, BroadcastReceiver receiver, IntentFilter filter, int flags) {
+        context.receiver = receiver;
+        return null;
+    }
+    public static int checkSelfPermission(Context context, String permission) {
+        if (permission.equals("android.permission.ACCESS_FINE_LOCATION")) return context.fine ? 0 : -1;
+        if (permission.equals("android.permission.BLUETOOTH_CONNECT")) return context.btConnect ? 0 : -1;
+        throw new IllegalArgumentException(permission);
+    }
+}
+package android.net;
+public final class Network {
+    private final long handle;
+    public Network(long handle) { this.handle = handle; }
+    public long getNetworkHandle() { return handle; }
+}
+package android.net.wifi;
+public class ScanResult {
+    public String SSID, BSSID;
+    public long timestamp;
+    public ScanResult(String ssid, String bssid, long timestamp) {
+        this.SSID = ssid; this.BSSID = bssid; this.timestamp = timestamp;
+    }
+}
+package android.net.wifi;
+public class WifiManager {
+    public static class ScanResultsCallback { public void onScanResultsAvailable() { } }
+    public ScanResultsCallback callback;
+    public java.util.List<ScanResult> rows = java.util.List.of();
+    public java.util.List<ScanResult> getScanResults() { return rows; }
+    public boolean isWifiEnabled() { return true; }
+    public void registerScanResultsCallback(java.util.concurrent.Executor executor, ScanResultsCallback callback) {
+        this.callback = callback;
+    }
+    public void unregisterScanResultsCallback(ScanResultsCallback old) {
+        if (callback != old) throw new IllegalStateException();
+        callback = null;
+    }
+}
+package android.bluetooth;
+public class BluetoothManager {
+    public final BluetoothAdapter adapter = new BluetoothAdapter();
+    public BluetoothAdapter getAdapter() { return adapter; }
+}
+package android.bluetooth;
+public class BluetoothAdapter {
+    public final BluetoothDevice device = new BluetoothDevice();
+    public BluetoothDevice getRemoteDevice(String address) { device.address = address; return device; }
+}
+package android.bluetooth;
+public class BluetoothDevice {
+    public String address;
+    public boolean accept = true;
+    public int sdp, profiles;
+    public long firstSdpMs = -1;
+    public String getAddress() { return address; }
+    public boolean fetchUuidsWithSdp() {
+        if (sdp++ == 0) firstSdpMs = android.os.SystemClock.elapsedRealtime();
+        return accept;
+    }
+    public boolean isConnected(int transport) { return false; }
+    public int connect() { profiles++; return 0; }
+}
+package io.github.hypercar.settings;
+public class SettingsStore {
+    public static final SettingsStore INSTANCE = new SettingsStore();
+    public String bssid, ssid;
+    public java.util.List<String> bmwBssids$app_debug(String target) { return java.util.List.of(bssid.toUpperCase(java.util.Locale.ROOT)); }
+    public java.util.Set<String> carSsids$app_debug(String target) { return java.util.Set.of(ssid); }
+    public boolean getStandbyNotification() { return true; }
+    public boolean getProactiveWifiSession() { return false; }
+}
+package io.github.hypercar.autowake;
+import android.content.Context;
+public final class CarCompanionWake {
+    public static final CarCompanionWake INSTANCE = new CarCompanionWake();
+    public boolean bonded = true;
+    public boolean associated = true;
+    public boolean bonded$app_debug(Context context, String target) { return bonded; }
+    public boolean isAssociated(Context context) { return associated; }
+}

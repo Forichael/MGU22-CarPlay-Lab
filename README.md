@@ -52,3 +52,5 @@ wsl -- bash -lc 'cd /mnt/k/code/MGU22-CarPlay-Lab && python3 tools/media_smoke.p
 ## 221 返车事件链与 APP 分支覆盖
 
 见[实验结论与离线复跑](docs/221-返车事件链与APP分支覆盖.md)、[两版逐场景对照](docs/221-双固件逐场景.md)及[独立窗口复核](docs/221-实车窗口复核.md)。源码清点另需在台架虚拟环境安装 `requirements-inventory.txt`。复跑后可用浏览器打开 [APP 与台架分支对比图](out/221/branch-map.html)。
+
+222 单独把 204 走远返车的真实时序输入 215 生产类，区分手机主动 SDP、宝马的定向查询、普通 ACL 退场和新端口的所有权。见[返车回放、现场结果及复跑命令](docs/222-204返车时序回放215手机协调器.md)。

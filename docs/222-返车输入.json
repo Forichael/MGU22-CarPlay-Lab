@@ -1,0 +1,2286 @@
+{
+  "schema_version": 1,
+  "sample": "204",
+  "origin": {
+    "kind": "dhcp_ack",
+    "source": "return",
+    "frame": 5628,
+    "local_time": "2026-11-22T20:12:17.230528+08:00"
+  },
+  "clock": {
+    "zone": "Asia/Shanghai",
+    "rel_ms": "相对原点的毫秒，同一来源保留微秒；APP 时间仅精确到毫秒。",
+    "bt204": "CFA 解码 epoch 减 28800 秒。不同来源数毫秒内次序可能包含主机栈或调度延迟。",
+    "anchors": [
+      {
+        "packet_source": "bt204",
+        "packet_frame": 6983,
+        "app_source": "app204",
+        "app_line": 1142,
+        "paired_events": [
+          "rfcomm_open",
+          "app_iap_accept"
+        ],
+        "app_minus_wire_ms": 1.74
+      },
+      {
+        "packet_source": "bt204",
+        "packet_frame": 7539,
+        "app_source": "app204",
+        "app_line": 1690,
+        "paired_events": [
+          "rfcomm_disc",
+          "app_rfcomm_end"
+        ],
+        "app_minus_wire_ms": 2.427
+      },
+      {
+        "packet_source": "baseline",
+        "packet_frame": 101,
+        "app_source": "app204",
+        "app_line": 1316,
+        "paired_events": [
+          "get",
+          "app_get"
+        ],
+        "app_minus_wire_ms": 2.035
+      },
+      {
+        "packet_source": "return",
+        "packet_frame": 5065,
+        "app_source": "app204",
+        "app_line": 1842,
+        "paired_events": [
+          "first_observed_tcp_close",
+          "app_eof"
+        ],
+        "app_minus_wire_ms": 0.271
+      }
+    ]
+  },
+  "sources": {
+    "baseline": {
+      "file": "wifi/baseline-pcap0",
+      "sha256": "9e6265f5bf18724bd7bb5e4172e3cb762a98943a573dbcbd66c6f23036e6a911",
+      "first_frame": 1,
+      "last_frame": 313,
+      "first_time": "2026-11-22T20:09:16.919130+08:00",
+      "last_time": "2026-11-22T20:10:34.556498+08:00",
+      "wlan_ifindex": 24
+    },
+    "return": {
+      "file": "wifi/wifi.pcap0",
+      "sha256": "69d50ffae4220a0e846a7bedee7377bc6c425f4b86ee3789cc72c8a014b623f8",
+      "first_frame": 1,
+      "last_frame": 5706,
+      "first_time": "2026-11-22T20:10:35.000434+08:00",
+      "last_time": "2026-11-22T20:12:49.652150+08:00",
+      "wlan_ifindex": 24
+    },
+    "entry": {
+      "file": "wifi/entry.pcap0",
+      "sha256": "1bfe55516c9192934fedb7ee08b47e7e9118f6ec168cd904d6600667eb3f56d4",
+      "first_frame": 1,
+      "last_frame": 4303,
+      "first_time": "2026-11-22T20:09:14.249395+08:00",
+      "last_time": "2026-11-22T20:12:50.519862+08:00",
+      "wlan_ifindex": 24
+    },
+    "bt204": {
+      "file": "bluetooth/hci-279268.cfa",
+      "sha256": "5a8129b0521c9077aca0785d28f8301cd74b5492d0bf0f2e9070e50d52aa88a9",
+      "first_frame": 1,
+      "last_frame": 10176,
+      "raw_epoch_minus_s": 28800,
+      "first_time": "2026-11-22T20:04:52.558496+08:00",
+      "last_time": "2026-11-22T20:12:51.115056+08:00"
+    },
+    "app204": {
+      "file": "app/hypercar-session.log",
+      "sha256": "974ee1d9448d5c2e2d2c747a1b9fb4923aefe75b04e174a0b6b2bfb4dd57f61e"
+    }
+  },
+  "return_packet_audits": {
+    "entry": {
+      "start": "2026-11-22T20:12:17.000000+08:00",
+      "end_exclusive": "2026-11-22T20:12:49.650000+08:00",
+      "ipv4_and_ipv6": true,
+      "ptr_frames": [
+        3731,
+        3778,
+        3844,
+        3965,
+        4188
+      ],
+      "qu_reply_frames": [
+        3782
+      ],
+      "inbound_initial_syn": {
+        "43593": [],
+        "33697": []
+      },
+      "get_frames": null
+    },
+    "return": {
+      "start": "2026-11-22T20:12:17.000000+08:00",
+      "end_exclusive": "2026-11-22T20:12:49.650000+08:00",
+      "ipv4_and_ipv6": true,
+      "ptr_frames": [
+        5679,
+        5684,
+        5692,
+        5697,
+        5702
+      ],
+      "qu_reply_frames": [
+        5688
+      ],
+      "inbound_initial_syn": {
+        "43593": [],
+        "33697": []
+      },
+      "get_frames": []
+    }
+  },
+  "positive_control": {
+    "syn": {
+      "source": "entry",
+      "frame": 1824
+    },
+    "get": {
+      "source": "baseline",
+      "frame": 101
+    },
+    "ok_200": {
+      "source": "baseline",
+      "frame": 105
+    }
+  },
+  "return_counts": {
+    "ptr": 5,
+    "phone_acl_create": 1,
+    "car_acl_request": 0,
+    "acl_connected": 1,
+    "phone_disconnect_command": 1,
+    "completed_disconnect": 1,
+    "phone_sdp_request_pdus": 4,
+    "car_targeted_cafe": 0,
+    "car_rfcomm_open": 0,
+    "internal_car_business_attempts": null,
+    "hmi_click_timestamp": null
+  },
+  "phases": {
+    "first_combined": "初次上车自动等待和首次点列表共窗",
+    "add_and_projection": "添加设备和后续正常投屏",
+    "teardown_and_away": "上次会话收尾及离车",
+    "return_combined": "返车自动等待和首次点列表共窗；外部观测不能逐条归属操作"
+  },
+  "boundaries": [
+    "手机的 HCI Create Connection 表示本机主机命令，未记录空口每次寻呼；一个 ACL 可以携带多个普通 SDP PDU。",
+    "定向 cafe 查询、RFCOMM 业务通道、控制 SYN 和 GET 分别计量。车机内部的业务重试次数、投递顺序和 HMI 首次点击时刻未知。",
+    "已知答案 PTR 可携带实例名，不能证明车机控制进程采用该 SRV。核对新旧 SYN 的视角为手机 wlan0；无到包不能证明车内没有发送意图。",
+    "APP 导出标记是手机观测结束附近的标记。自动等待和首次点列表的操作顺序来自现场反馈，原件没有可用的车机同钟按键标记。"
+  ],
+  "events": [
+    {
+      "kind": "capture_ready",
+      "source": "app204",
+      "time_epoch": 1795349354.198,
+      "local_time": "2026-11-22T20:09:14.198000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1034,
+      "details": {},
+      "rel_ms": -183032.528
+    },
+    {
+      "kind": "dhcp_ack",
+      "source": "baseline",
+      "time_epoch": 1795349392.09185,
+      "local_time": "2026-11-22T20:09:52.091850+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 24,
+      "details": {},
+      "rel_ms": -145138.678
+    },
+    {
+      "kind": "app_listener",
+      "source": "app204",
+      "time_epoch": 1795349392.909,
+      "local_time": "2026-11-22T20:09:52.909000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1040,
+      "details": {
+        "network": 192,
+        "port": 43593
+      },
+      "rel_ms": -144321.528
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "baseline",
+      "time_epoch": 1795349393.034562,
+      "local_time": "2026-11-22T20:09:53.034562+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_phone",
+      "frame": 45,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -144195.966
+    },
+    {
+      "kind": "app_sdp_submitted",
+      "source": "app204",
+      "time_epoch": 1795349393.605,
+      "local_time": "2026-11-22T20:09:53.605000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1044,
+      "details": {
+        "visit": 0
+      },
+      "rel_ms": -143625.528
+    },
+    {
+      "kind": "phone_acl_create",
+      "source": "bt204",
+      "time_epoch": 1795349393.60821,
+      "local_time": "2026-11-22T20:09:53.608210+08:00",
+      "phase": "first_combined",
+      "direction": "phone_host_to_controller",
+      "frame": 4919,
+      "details": {},
+      "rel_ms": -143622.318
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "baseline",
+      "time_epoch": 1795349393.773632,
+      "local_time": "2026-11-22T20:09:53.773632+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_network",
+      "frame": 57,
+      "details": {
+        "family": "IPv4",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -143456.896
+    },
+    {
+      "kind": "app_ready",
+      "source": "app204",
+      "time_epoch": 1795349393.774,
+      "local_time": "2026-11-22T20:09:53.774000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1045,
+      "details": {
+        "network": 192,
+        "port": 43593
+      },
+      "rel_ms": -143456.528
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "baseline",
+      "time_epoch": 1795349393.774313,
+      "local_time": "2026-11-22T20:09:53.774313+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_network",
+      "frame": 58,
+      "details": {
+        "family": "IPv6",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -143456.215
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "baseline",
+      "time_epoch": 1795349394.49026,
+      "local_time": "2026-11-22T20:09:54.490260+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 62,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -142740.268
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "baseline",
+      "time_epoch": 1795349394.775538,
+      "local_time": "2026-11-22T20:09:54.775538+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_network",
+      "frame": 63,
+      "details": {
+        "family": "IPv4",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -142454.99
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "baseline",
+      "time_epoch": 1795349394.776344,
+      "local_time": "2026-11-22T20:09:54.776344+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_network",
+      "frame": 64,
+      "details": {
+        "family": "IPv6",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -142454.184
+    },
+    {
+      "kind": "acl_connected",
+      "source": "bt204",
+      "time_epoch": 1795349395.769494,
+      "local_time": "2026-11-22T20:09:55.769494+08:00",
+      "phase": "first_combined",
+      "direction": "phone_controller_to_host",
+      "frame": 5000,
+      "details": {},
+      "rel_ms": -141461.034
+    },
+    {
+      "kind": "app_acl_up",
+      "source": "app204",
+      "time_epoch": 1795349395.786,
+      "local_time": "2026-11-22T20:09:55.786000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1047,
+      "details": {
+        "visit": 0
+      },
+      "rel_ms": -141444.528
+    },
+    {
+      "kind": "app_attempt_wait",
+      "source": "app204",
+      "time_epoch": 1795349395.792,
+      "local_time": "2026-11-22T20:09:55.792000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1051,
+      "details": {
+        "attempt": 1,
+        "elapsed_ms": 0,
+        "milestone": "REQUESTED"
+      },
+      "rel_ms": -141438.528
+    },
+    {
+      "kind": "app_reuse",
+      "source": "app204",
+      "time_epoch": 1795349395.797,
+      "local_time": "2026-11-22T20:09:55.797000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1059,
+      "details": {
+        "attempt": 1,
+        "port": 43593
+      },
+      "rel_ms": -141433.528
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349395.83037,
+      "local_time": "2026-11-22T20:09:55.830370+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_car",
+      "frame": 5066,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x1200"
+        ]
+      },
+      "rel_ms": -141400.158
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349395.835359,
+      "local_time": "2026-11-22T20:09:55.835359+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_phone",
+      "frame": 5072,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": -141395.169
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349395.848995,
+      "local_time": "2026-11-22T20:09:55.848995+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_car",
+      "frame": 5088,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x0100"
+        ]
+      },
+      "rel_ms": -141381.533
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349395.858608,
+      "local_time": "2026-11-22T20:09:55.858608+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_phone",
+      "frame": 5091,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": -141371.92
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349395.858858,
+      "local_time": "2026-11-22T20:09:55.858858+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_car",
+      "frame": 5092,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0001",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x0100"
+        ]
+      },
+      "rel_ms": -141371.67
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349395.866412,
+      "local_time": "2026-11-22T20:09:55.866412+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_phone",
+      "frame": 5094,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0001",
+        "cafe": false,
+        "caff": true
+      },
+      "rel_ms": -141364.116
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349395.866738,
+      "local_time": "2026-11-22T20:09:55.866738+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_car",
+      "frame": 5095,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x112e"
+        ]
+      },
+      "rel_ms": -141363.79
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349395.873694,
+      "local_time": "2026-11-22T20:09:55.873694+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_phone",
+      "frame": 5098,
+      "details": {
+        "handle": "0x0004",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": -141356.834
+    },
+    {
+      "kind": "phone_disconnect_command",
+      "source": "bt204",
+      "time_epoch": 1795349399.877339,
+      "local_time": "2026-11-22T20:09:59.877339+08:00",
+      "phase": "first_combined",
+      "direction": "phone_host_to_controller",
+      "frame": 5554,
+      "details": {
+        "reason": "0x13"
+      },
+      "rel_ms": -137353.189
+    },
+    {
+      "kind": "acl_disconnect",
+      "source": "bt204",
+      "time_epoch": 1795349400.037617,
+      "local_time": "2026-11-22T20:10:00.037617+08:00",
+      "phase": "first_combined",
+      "direction": "phone_controller_to_host",
+      "frame": 5571,
+      "details": {
+        "reason": "0x22"
+      },
+      "rel_ms": -137192.911
+    },
+    {
+      "kind": "app_acl_down",
+      "source": "app204",
+      "time_epoch": 1795349400.055,
+      "local_time": "2026-11-22T20:10:00.055000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1110,
+      "details": {
+        "visit": 0
+      },
+      "rel_ms": -137175.528
+    },
+    {
+      "kind": "app_no_iap_this_attempt",
+      "source": "app204",
+      "time_epoch": 1795349400.057,
+      "local_time": "2026-11-22T20:10:00.057000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1111,
+      "details": {
+        "attempt": 1,
+        "iap_total": 0
+      },
+      "rel_ms": -137173.528
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "baseline",
+      "time_epoch": 1795349400.562466,
+      "local_time": "2026-11-22T20:10:00.562466+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 73,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4495
+        ]
+      },
+      "rel_ms": -136668.062
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "baseline",
+      "time_epoch": 1795349402.572622,
+      "local_time": "2026-11-22T20:10:02.572622+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 78,
+      "details": {
+        "family": "IPv4",
+        "qu": true,
+        "known_sender": false,
+        "known_answers": 0,
+        "known_ttl_s": []
+      },
+      "rel_ms": -134657.906
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "baseline",
+      "time_epoch": 1795349402.572719,
+      "local_time": "2026-11-22T20:10:02.572719+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 79,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -134657.809
+    },
+    {
+      "kind": "app_reply",
+      "source": "app204",
+      "time_epoch": 1795349402.578,
+      "local_time": "2026-11-22T20:10:02.578000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1117,
+      "details": {
+        "network": 192
+      },
+      "rel_ms": -134652.528
+    },
+    {
+      "kind": "ctrl_reply",
+      "source": "baseline",
+      "time_epoch": 1795349402.582912,
+      "local_time": "2026-11-22T20:10:02.582912+08:00",
+      "phase": "first_combined",
+      "direction": "phone_to_car",
+      "frame": 82,
+      "details": {
+        "family": "IPv4",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -134647.616
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "baseline",
+      "time_epoch": 1795349403.571152,
+      "local_time": "2026-11-22T20:10:03.571152+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 84,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -133659.376
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "baseline",
+      "time_epoch": 1795349403.671139,
+      "local_time": "2026-11-22T20:10:03.671139+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 85,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4499
+        ]
+      },
+      "rel_ms": -133559.389
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "baseline",
+      "time_epoch": 1795349405.572944,
+      "local_time": "2026-11-22T20:10:05.572944+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 88,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -131657.584
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "baseline",
+      "time_epoch": 1795349406.677844,
+      "local_time": "2026-11-22T20:10:06.677844+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 89,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4496
+        ]
+      },
+      "rel_ms": -130552.684
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "baseline",
+      "time_epoch": 1795349409.572922,
+      "local_time": "2026-11-22T20:10:09.572922+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 93,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -127657.606
+    },
+    {
+      "kind": "app_attempt_wait",
+      "source": "app204",
+      "time_epoch": 1795349410.97,
+      "local_time": "2026-11-22T20:10:10.970000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1130,
+      "details": {
+        "attempt": 1,
+        "elapsed_ms": 15177,
+        "milestone": "BLUETOOTH_LISTENING"
+      },
+      "rel_ms": -126260.528
+    },
+    {
+      "kind": "app_await_invite",
+      "source": "app204",
+      "time_epoch": 1795349410.97,
+      "local_time": "2026-11-22T20:10:10.970000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1131,
+      "details": {
+        "wait_s": 15,
+        "iap_total": 0
+      },
+      "rel_ms": -126260.528
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "baseline",
+      "time_epoch": 1795349415.69562,
+      "local_time": "2026-11-22T20:10:15.695620+08:00",
+      "phase": "first_combined",
+      "direction": "car_to_network",
+      "frame": 94,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4487
+        ]
+      },
+      "rel_ms": -121534.908
+    },
+    {
+      "kind": "app_attempt_wait",
+      "source": "app204",
+      "time_epoch": 1795349426.093,
+      "local_time": "2026-11-22T20:10:26.093000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1136,
+      "details": {
+        "attempt": 1,
+        "elapsed_ms": 30301,
+        "milestone": "BLUETOOTH_LISTENING"
+      },
+      "rel_ms": -111137.528
+    },
+    {
+      "kind": "app_await_invite",
+      "source": "app204",
+      "time_epoch": 1795349426.093,
+      "local_time": "2026-11-22T20:10:26.093000+08:00",
+      "phase": "first_combined",
+      "direction": "phone_log",
+      "line": 1137,
+      "details": {
+        "wait_s": 30,
+        "iap_total": 0
+      },
+      "rel_ms": -111137.528
+    },
+    {
+      "kind": "car_acl_request",
+      "source": "bt204",
+      "time_epoch": 1795349431.608836,
+      "local_time": "2026-11-22T20:10:31.608836+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 6875,
+      "details": {},
+      "rel_ms": -105621.692
+    },
+    {
+      "kind": "acl_connected",
+      "source": "bt204",
+      "time_epoch": 1795349431.615401,
+      "local_time": "2026-11-22T20:10:31.615401+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_controller_to_host",
+      "frame": 6879,
+      "details": {},
+      "rel_ms": -105615.127
+    },
+    {
+      "kind": "app_acl_up",
+      "source": "app204",
+      "time_epoch": 1795349431.625,
+      "local_time": "2026-11-22T20:10:31.625000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1139,
+      "details": {
+        "visit": 0
+      },
+      "rel_ms": -105605.528
+    },
+    {
+      "kind": "cafe",
+      "source": "bt204",
+      "time_epoch": 1795349431.696334,
+      "local_time": "2026-11-22T20:10:31.696334+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 6947,
+      "details": {},
+      "rel_ms": -105534.194
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349431.696334,
+      "local_time": "2026-11-22T20:10:31.696334+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 6947,
+      "details": {
+        "handle": "0x0005",
+        "tid": "0x0000",
+        "cafe": true,
+        "caff": false,
+        "uuid16": [
+          "0x0003",
+          "0x0100"
+        ]
+      },
+      "rel_ms": -105534.194
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349431.696572,
+      "local_time": "2026-11-22T20:10:31.696572+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_to_car",
+      "frame": 6948,
+      "details": {
+        "handle": "0x0005",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": -105533.956
+    },
+    {
+      "kind": "rfcomm_open",
+      "source": "bt204",
+      "time_epoch": 1795349431.74626,
+      "local_time": "2026-11-22T20:10:31.746260+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 6983,
+      "details": {
+        "channel": 25
+      },
+      "rel_ms": -105484.268
+    },
+    {
+      "kind": "app_iap_accept",
+      "source": "app204",
+      "time_epoch": 1795349431.748,
+      "local_time": "2026-11-22T20:10:31.748000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1142,
+      "details": {
+        "generation": 1
+      },
+      "rel_ms": -105482.528
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349431.763718,
+      "local_time": "2026-11-22T20:10:31.763718+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 7006,
+      "details": {
+        "handle": "0x0005",
+        "tid": "0x0001",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x0100"
+        ]
+      },
+      "rel_ms": -105466.81
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349431.764546,
+      "local_time": "2026-11-22T20:10:31.764546+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_to_car",
+      "frame": 7007,
+      "details": {
+        "handle": "0x0005",
+        "tid": "0x0001",
+        "cafe": true,
+        "caff": false
+      },
+      "rel_ms": -105465.982
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349431.772615,
+      "local_time": "2026-11-22T20:10:31.772615+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 7010,
+      "details": {
+        "handle": "0x0005",
+        "tid": "0x0002",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x1200"
+        ]
+      },
+      "rel_ms": -105457.913
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349431.772892,
+      "local_time": "2026-11-22T20:10:31.772892+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_to_car",
+      "frame": 7011,
+      "details": {
+        "handle": "0x0005",
+        "tid": "0x0002",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": -105457.636
+    },
+    {
+      "kind": "syn",
+      "source": "baseline",
+      "time_epoch": 1795349432.462495,
+      "local_time": "2026-11-22T20:10:32.462495+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 99,
+      "details": {
+        "port": 43593,
+        "stream": 1
+      },
+      "rel_ms": -104768.033
+    },
+    {
+      "kind": "get",
+      "source": "baseline",
+      "time_epoch": 1795349432.467965,
+      "local_time": "2026-11-22T20:10:32.467965+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 101,
+      "details": {
+        "port": 43593,
+        "stream": 1
+      },
+      "rel_ms": -104762.563
+    },
+    {
+      "kind": "app_get",
+      "source": "app204",
+      "time_epoch": 1795349432.47,
+      "local_time": "2026-11-22T20:10:32.470000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1316,
+      "details": {},
+      "rel_ms": -104760.528
+    },
+    {
+      "kind": "app_receipt",
+      "source": "app204",
+      "time_epoch": 1795349432.472,
+      "local_time": "2026-11-22T20:10:32.472000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1319,
+      "details": {
+        "receipt": 1,
+        "attempt": 1
+      },
+      "rel_ms": -104758.528
+    },
+    {
+      "kind": "ok_200",
+      "source": "baseline",
+      "time_epoch": 1795349432.473098,
+      "local_time": "2026-11-22T20:10:32.473098+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_to_car",
+      "frame": 105,
+      "details": {
+        "port": 43593,
+        "stream": 1,
+        "request_frame": 101
+      },
+      "rel_ms": -104757.43
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "baseline",
+      "time_epoch": 1795349432.633184,
+      "local_time": "2026-11-22T20:10:32.633184+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_to_network",
+      "frame": 110,
+      "details": {
+        "family": "IPv4",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -104597.344
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "baseline",
+      "time_epoch": 1795349432.633931,
+      "local_time": "2026-11-22T20:10:32.633931+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_to_network",
+      "frame": 111,
+      "details": {
+        "family": "IPv6",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": -104596.597
+    },
+    {
+      "kind": "app_consumed",
+      "source": "app204",
+      "time_epoch": 1795349433.664,
+      "local_time": "2026-11-22T20:10:33.664000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1359,
+      "details": {
+        "receipt": 1,
+        "attempt": 1
+      },
+      "rel_ms": -103566.528
+    },
+    {
+      "kind": "app_record",
+      "source": "app204",
+      "time_epoch": 1795349434.202,
+      "local_time": "2026-11-22T20:10:34.202000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1428,
+      "details": {},
+      "rel_ms": -103028.528
+    },
+    {
+      "kind": "rfcomm_disc",
+      "source": "bt204",
+      "time_epoch": 1795349435.035573,
+      "local_time": "2026-11-22T20:10:35.035573+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_phone",
+      "frame": 7539,
+      "details": {
+        "channel": 25
+      },
+      "rel_ms": -102194.955
+    },
+    {
+      "kind": "app_rfcomm_end",
+      "source": "app204",
+      "time_epoch": 1795349435.038,
+      "local_time": "2026-11-22T20:10:35.038000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1690,
+      "details": {},
+      "rel_ms": -102192.528
+    },
+    {
+      "kind": "acl_disconnect",
+      "source": "bt204",
+      "time_epoch": 1795349435.133952,
+      "local_time": "2026-11-22T20:10:35.133952+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_controller_to_host",
+      "frame": 7561,
+      "details": {
+        "reason": "0x13"
+      },
+      "rel_ms": -102096.576
+    },
+    {
+      "kind": "app_acl_down",
+      "source": "app204",
+      "time_epoch": 1795349435.145,
+      "local_time": "2026-11-22T20:10:35.145000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1700,
+      "details": {
+        "visit": 0
+      },
+      "rel_ms": -102085.528
+    },
+    {
+      "kind": "app_video_written",
+      "source": "app204",
+      "time_epoch": 1795349435.863,
+      "local_time": "2026-11-22T20:10:35.863000+08:00",
+      "phase": "add_and_projection",
+      "direction": "phone_log",
+      "line": 1766,
+      "details": {},
+      "rel_ms": -101367.528
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349442.756249,
+      "local_time": "2026-11-22T20:10:42.756249+08:00",
+      "phase": "add_and_projection",
+      "direction": "car_to_network",
+      "frame": 1395,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4490
+        ]
+      },
+      "rel_ms": -94474.279
+    },
+    {
+      "kind": "app_eof",
+      "source": "app204",
+      "time_epoch": 1795349464.038,
+      "local_time": "2026-11-22T20:11:04.038000+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_log",
+      "line": 1840,
+      "details": {
+        "session": 1
+      },
+      "rel_ms": -73192.528
+    },
+    {
+      "kind": "first_observed_tcp_close",
+      "source": "return",
+      "time_epoch": 1795349464.038055,
+      "local_time": "2026-11-22T20:11:04.038055+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_phone",
+      "frame": 5060,
+      "details": {
+        "role": "main",
+        "port": 7000,
+        "flags": "0x0011",
+        "endpoint_app_line": 1340
+      },
+      "rel_ms": -73192.473
+    },
+    {
+      "kind": "first_observed_tcp_close",
+      "source": "return",
+      "time_epoch": 1795349464.038782,
+      "local_time": "2026-11-22T20:11:04.038782+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_phone",
+      "frame": 5061,
+      "details": {
+        "role": "video",
+        "port": 6030,
+        "flags": "0x0011",
+        "endpoint_app_line": 1468
+      },
+      "rel_ms": -73191.746
+    },
+    {
+      "kind": "first_observed_tcp_close",
+      "source": "return",
+      "time_epoch": 1795349464.051729,
+      "local_time": "2026-11-22T20:11:04.051729+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_phone",
+      "frame": 5065,
+      "details": {
+        "role": "events",
+        "port": 5001,
+        "flags": "0x0011",
+        "endpoint_app_line": 1392
+      },
+      "rel_ms": -73178.799
+    },
+    {
+      "kind": "app_eof",
+      "source": "app204",
+      "time_epoch": 1795349464.052,
+      "local_time": "2026-11-22T20:11:04.052000+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_log",
+      "line": 1842,
+      "details": {
+        "session": 2
+      },
+      "rel_ms": -73178.528
+    },
+    {
+      "kind": "app_retained",
+      "source": "app204",
+      "time_epoch": 1795349464.067,
+      "local_time": "2026-11-22T20:11:04.067000+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_log",
+      "line": 1861,
+      "details": {
+        "port": 43593,
+        "network": 192
+      },
+      "rel_ms": -73163.528
+    },
+    {
+      "kind": "ctrl_goodbye",
+      "source": "return",
+      "time_epoch": 1795349470.056318,
+      "local_time": "2026-11-22T20:11:10.056318+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_to_network",
+      "frame": 5088,
+      "details": {
+        "family": "IPv4",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rel_ms": -67174.21
+    },
+    {
+      "kind": "ctrl_goodbye",
+      "source": "return",
+      "time_epoch": 1795349470.057383,
+      "local_time": "2026-11-22T20:11:10.057383+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_to_network",
+      "frame": 5089,
+      "details": {
+        "family": "IPv6",
+        "port": 43593,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rel_ms": -67173.145
+    },
+    {
+      "kind": "app_retired",
+      "source": "app204",
+      "time_epoch": 1795349470.059,
+      "local_time": "2026-11-22T20:11:10.059000+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_log",
+      "line": 1872,
+      "details": {
+        "network": 192,
+        "port": 43593
+      },
+      "rel_ms": -67171.528
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349470.180276,
+      "local_time": "2026-11-22T20:11:10.180276+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_network",
+      "frame": 5090,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -67050.252
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349470.282348,
+      "local_time": "2026-11-22T20:11:10.282348+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_network",
+      "frame": 5091,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": false,
+        "known_answers": 0,
+        "known_ttl_s": []
+      },
+      "rel_ms": -66948.18
+    },
+    {
+      "kind": "dhcp_ack",
+      "source": "return",
+      "time_epoch": 1795349471.126727,
+      "local_time": "2026-11-22T20:11:11.126727+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_network",
+      "frame": 5106,
+      "details": {},
+      "rel_ms": -66103.801
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349472.230103,
+      "local_time": "2026-11-22T20:11:12.230103+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_network",
+      "frame": 5166,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -65000.425
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349476.19014,
+      "local_time": "2026-11-22T20:11:16.190140+08:00",
+      "phase": "teardown_and_away",
+      "direction": "car_to_network",
+      "frame": 5305,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": -61040.388
+    },
+    {
+      "kind": "wifi_lost",
+      "source": "app204",
+      "time_epoch": 1795349495.541,
+      "local_time": "2026-11-22T20:11:35.541000+08:00",
+      "phase": "teardown_and_away",
+      "direction": "phone_log",
+      "line": 1874,
+      "details": {},
+      "rel_ms": -41689.528
+    },
+    {
+      "kind": "scan_match_bssid",
+      "source": "app204",
+      "time_epoch": 1795349536.752,
+      "local_time": "2026-11-22T20:12:16.752000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1875,
+      "details": {},
+      "rel_ms": -478.528
+    },
+    {
+      "kind": "dhcp_ack",
+      "source": "return",
+      "time_epoch": 1795349537.230528,
+      "local_time": "2026-11-22T20:12:17.230528+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5628,
+      "details": {},
+      "rel_ms": 0.0
+    },
+    {
+      "kind": "app_listener",
+      "source": "app204",
+      "time_epoch": 1795349538.026,
+      "local_time": "2026-11-22T20:12:18.026000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1879,
+      "details": {
+        "network": 193,
+        "port": 33697
+      },
+      "rel_ms": 795.472
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349538.075367,
+      "local_time": "2026-11-22T20:12:18.075367+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_phone",
+      "frame": 5646,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": 844.839
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349538.075942,
+      "local_time": "2026-11-22T20:12:18.075942+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5647,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": 845.414
+    },
+    {
+      "kind": "app_sdp_submitted",
+      "source": "app204",
+      "time_epoch": 1795349538.759,
+      "local_time": "2026-11-22T20:12:18.759000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1884,
+      "details": {
+        "visit": 1
+      },
+      "rel_ms": 1528.472
+    },
+    {
+      "kind": "phone_acl_create",
+      "source": "bt204",
+      "time_epoch": 1795349538.760755,
+      "local_time": "2026-11-22T20:12:18.760755+08:00",
+      "phase": "return_combined",
+      "direction": "phone_host_to_controller",
+      "frame": 8310,
+      "details": {},
+      "rel_ms": 1530.227
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "return",
+      "time_epoch": 1795349538.909509,
+      "local_time": "2026-11-22T20:12:18.909509+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_network",
+      "frame": 5662,
+      "details": {
+        "family": "IPv4",
+        "port": 33697,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": 1678.981
+    },
+    {
+      "kind": "app_ready",
+      "source": "app204",
+      "time_epoch": 1795349538.911,
+      "local_time": "2026-11-22T20:12:18.911000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1885,
+      "details": {
+        "network": 193,
+        "port": 33697
+      },
+      "rel_ms": 1680.472
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "return",
+      "time_epoch": 1795349538.911011,
+      "local_time": "2026-11-22T20:12:18.911011+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_network",
+      "frame": 5663,
+      "details": {
+        "family": "IPv6",
+        "port": 33697,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": 1680.483
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "return",
+      "time_epoch": 1795349539.909876,
+      "local_time": "2026-11-22T20:12:19.909876+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_network",
+      "frame": 5667,
+      "details": {
+        "family": "IPv4",
+        "port": 33697,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": 2679.348
+    },
+    {
+      "kind": "ctrl_announcement",
+      "source": "return",
+      "time_epoch": 1795349539.910899,
+      "local_time": "2026-11-22T20:12:19.910899+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_network",
+      "frame": 5668,
+      "details": {
+        "family": "IPv6",
+        "port": 33697,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ]
+      },
+      "rel_ms": 2680.371
+    },
+    {
+      "kind": "acl_connected",
+      "source": "bt204",
+      "time_epoch": 1795349540.430835,
+      "local_time": "2026-11-22T20:12:20.430835+08:00",
+      "phase": "return_combined",
+      "direction": "phone_controller_to_host",
+      "frame": 8389,
+      "details": {},
+      "rel_ms": 3200.307
+    },
+    {
+      "kind": "app_acl_up",
+      "source": "app204",
+      "time_epoch": 1795349540.445,
+      "local_time": "2026-11-22T20:12:20.445000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1886,
+      "details": {
+        "visit": 1
+      },
+      "rel_ms": 3214.472
+    },
+    {
+      "kind": "app_attempt_wait",
+      "source": "app204",
+      "time_epoch": 1795349540.451,
+      "local_time": "2026-11-22T20:12:20.451000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1889,
+      "details": {
+        "attempt": 2,
+        "elapsed_ms": 0,
+        "milestone": "REQUESTED"
+      },
+      "rel_ms": 3220.472
+    },
+    {
+      "kind": "app_reuse",
+      "source": "app204",
+      "time_epoch": 1795349540.456,
+      "local_time": "2026-11-22T20:12:20.456000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1897,
+      "details": {
+        "attempt": 2,
+        "port": 33697
+      },
+      "rel_ms": 3225.472
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349540.559102,
+      "local_time": "2026-11-22T20:12:20.559102+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_car",
+      "frame": 8452,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x1200"
+        ]
+      },
+      "rel_ms": 3328.574
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349540.564252,
+      "local_time": "2026-11-22T20:12:20.564252+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_phone",
+      "frame": 8456,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": 3333.724
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349540.577841,
+      "local_time": "2026-11-22T20:12:20.577841+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_car",
+      "frame": 8470,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x0100"
+        ]
+      },
+      "rel_ms": 3347.313
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349540.587418,
+      "local_time": "2026-11-22T20:12:20.587418+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_phone",
+      "frame": 8474,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": 3356.89
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349540.587683,
+      "local_time": "2026-11-22T20:12:20.587683+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_car",
+      "frame": 8475,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0001",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x0100"
+        ]
+      },
+      "rel_ms": 3357.155
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349540.59522,
+      "local_time": "2026-11-22T20:12:20.595220+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_phone",
+      "frame": 8477,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0001",
+        "cafe": false,
+        "caff": true
+      },
+      "rel_ms": 3364.692
+    },
+    {
+      "kind": "sdp_request",
+      "source": "bt204",
+      "time_epoch": 1795349540.595599,
+      "local_time": "2026-11-22T20:12:20.595599+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_car",
+      "frame": 8478,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false,
+        "uuid16": [
+          "0x112e"
+        ]
+      },
+      "rel_ms": 3365.071
+    },
+    {
+      "kind": "sdp_response",
+      "source": "bt204",
+      "time_epoch": 1795349540.600657,
+      "local_time": "2026-11-22T20:12:20.600657+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_phone",
+      "frame": 8481,
+      "details": {
+        "handle": "0x0008",
+        "tid": "0x0000",
+        "cafe": false,
+        "caff": false
+      },
+      "rel_ms": 3370.129
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349544.119083,
+      "local_time": "2026-11-22T20:12:24.119083+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5679,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4496
+        ],
+        "ordinal": 1,
+        "since_previous_ms": null
+      },
+      "rel_ms": 6888.555
+    },
+    {
+      "kind": "phone_disconnect_command",
+      "source": "bt204",
+      "time_epoch": 1795349544.605283,
+      "local_time": "2026-11-22T20:12:24.605283+08:00",
+      "phase": "return_combined",
+      "direction": "phone_host_to_controller",
+      "frame": 8931,
+      "details": {
+        "reason": "0x13"
+      },
+      "rel_ms": 7374.755
+    },
+    {
+      "kind": "acl_disconnect",
+      "source": "bt204",
+      "time_epoch": 1795349544.76678,
+      "local_time": "2026-11-22T20:12:24.766780+08:00",
+      "phase": "return_combined",
+      "direction": "phone_controller_to_host",
+      "frame": 8953,
+      "details": {
+        "reason": "0x22"
+      },
+      "rel_ms": 7536.252
+    },
+    {
+      "kind": "app_acl_down",
+      "source": "app204",
+      "time_epoch": 1795349544.889,
+      "local_time": "2026-11-22T20:12:24.889000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1954,
+      "details": {
+        "visit": 1
+      },
+      "rel_ms": 7658.472
+    },
+    {
+      "kind": "app_no_iap_this_attempt",
+      "source": "app204",
+      "time_epoch": 1795349544.893,
+      "local_time": "2026-11-22T20:12:24.893000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1955,
+      "details": {
+        "attempt": 2,
+        "iap_total": 1
+      },
+      "rel_ms": 7662.472
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349546.447809,
+      "local_time": "2026-11-22T20:12:26.447809+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5684,
+      "details": {
+        "family": "IPv4",
+        "qu": true,
+        "known_sender": false,
+        "known_answers": 0,
+        "known_ttl_s": [],
+        "ordinal": 2,
+        "since_previous_ms": 2328.726
+      },
+      "rel_ms": 9217.281
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349546.448458,
+      "local_time": "2026-11-22T20:12:26.448458+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5685,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": 9217.93
+    },
+    {
+      "kind": "app_reply",
+      "source": "app204",
+      "time_epoch": 1795349546.46,
+      "local_time": "2026-11-22T20:12:26.460000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1957,
+      "details": {
+        "network": 193
+      },
+      "rel_ms": 9229.472
+    },
+    {
+      "kind": "ctrl_reply",
+      "source": "return",
+      "time_epoch": 1795349546.489253,
+      "local_time": "2026-11-22T20:12:26.489253+08:00",
+      "phase": "return_combined",
+      "direction": "phone_to_car",
+      "frame": 5688,
+      "details": {
+        "family": "IPv4",
+        "port": 33697,
+        "rr_types": [
+          "PTR",
+          "SRV",
+          "TXT",
+          "AAAA",
+          "A"
+        ],
+        "ttls_s": [
+          4500,
+          120,
+          4500,
+          120,
+          120
+        ],
+        "query_frame": 5684,
+        "after_query_ms": 41.444
+      },
+      "rel_ms": 9258.725
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349547.456073,
+      "local_time": "2026-11-22T20:12:27.456073+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5691,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": 10225.545
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349547.548578,
+      "local_time": "2026-11-22T20:12:27.548578+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5692,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4499
+        ],
+        "ordinal": 3,
+        "since_previous_ms": 1100.769
+      },
+      "rel_ms": 10318.05
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349549.449546,
+      "local_time": "2026-11-22T20:12:29.449546+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5695,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": 12219.018
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349550.555275,
+      "local_time": "2026-11-22T20:12:30.555275+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5697,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4496
+        ],
+        "ordinal": 4,
+        "since_previous_ms": 3006.697
+      },
+      "rel_ms": 13324.747
+    },
+    {
+      "kind": "receiver_airplay_srv",
+      "source": "return",
+      "time_epoch": 1795349553.451223,
+      "local_time": "2026-11-22T20:12:33.451223+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5698,
+      "details": {
+        "port": 7000
+      },
+      "rel_ms": 16220.695
+    },
+    {
+      "kind": "app_bt_listener_health",
+      "source": "app204",
+      "time_epoch": 1795349555.669,
+      "local_time": "2026-11-22T20:12:35.669000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1964,
+      "details": {
+        "attempt": 2,
+        "accepted_total": 1,
+        "rejected_total": 0
+      },
+      "rel_ms": 18438.472
+    },
+    {
+      "kind": "app_attempt_wait",
+      "source": "app204",
+      "time_epoch": 1795349555.669,
+      "local_time": "2026-11-22T20:12:35.669000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1965,
+      "details": {
+        "attempt": 2,
+        "elapsed_ms": 15218,
+        "milestone": "BLUETOOTH_LISTENING"
+      },
+      "rel_ms": 18438.472
+    },
+    {
+      "kind": "app_await_invite",
+      "source": "app204",
+      "time_epoch": 1795349555.67,
+      "local_time": "2026-11-22T20:12:35.670000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1966,
+      "details": {
+        "wait_s": 15,
+        "iap_total": 1
+      },
+      "rel_ms": 18439.472
+    },
+    {
+      "kind": "ctrl_ptr",
+      "source": "return",
+      "time_epoch": 1795349559.577794,
+      "local_time": "2026-11-22T20:12:39.577794+08:00",
+      "phase": "return_combined",
+      "direction": "car_to_network",
+      "frame": 5702,
+      "details": {
+        "family": "IPv4",
+        "qu": false,
+        "known_sender": true,
+        "known_answers": 1,
+        "known_ttl_s": [
+          4487
+        ],
+        "ordinal": 5,
+        "since_previous_ms": 9022.519
+      },
+      "rel_ms": 22347.266
+    },
+    {
+      "kind": "app_mark",
+      "source": "app204",
+      "time_epoch": 1795349569.82,
+      "local_time": "2026-11-22T20:12:49.820000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1970,
+      "details": {},
+      "rel_ms": 32589.472
+    },
+    {
+      "kind": "app_bt_listener_health",
+      "source": "app204",
+      "time_epoch": 1795349570.803,
+      "local_time": "2026-11-22T20:12:50.803000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1972,
+      "details": {
+        "attempt": 2,
+        "accepted_total": 1,
+        "rejected_total": 0
+      },
+      "rel_ms": 33572.472
+    },
+    {
+      "kind": "app_attempt_wait",
+      "source": "app204",
+      "time_epoch": 1795349570.804,
+      "local_time": "2026-11-22T20:12:50.804000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1973,
+      "details": {
+        "attempt": 2,
+        "elapsed_ms": 30353,
+        "milestone": "BLUETOOTH_LISTENING"
+      },
+      "rel_ms": 33573.472
+    },
+    {
+      "kind": "app_await_invite",
+      "source": "app204",
+      "time_epoch": 1795349570.804,
+      "local_time": "2026-11-22T20:12:50.804000+08:00",
+      "phase": "return_combined",
+      "direction": "phone_log",
+      "line": 1974,
+      "details": {
+        "wait_s": 30,
+        "iap_total": 1
+      },
+      "rel_ms": 33573.472
+    }
+  ]
+}
