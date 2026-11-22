@@ -1,0 +1,592 @@
+{
+  "started_utc": "2026-11-22T16:30:48.464642+00:00",
+  "raw_report_sha256": {
+    "acceptance.json": "9723cea50f596bed755138f6d059de968ff4e99b70286ad7632e31ef2e858e10",
+    "media.json": "67031d15543513c59b6dbc45c1f3ebf40a04cf85e45262de119a65f65f20672f"
+  },
+  "verification": {
+    "versions": 2,
+    "visits_per_version": 20,
+    "consecutive_pairs_per_version": 4,
+    "passed": true
+  },
+  "cases": {
+    "007_022_010": [
+      {
+        "case": "manual_auto",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "manual_list",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_auto",
+        "role": null,
+        "outcome": "auto-filtered",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_list",
+        "role": null,
+        "outcome": "already-confirmed",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_auto_early",
+        "role": null,
+        "outcome": "auto-filtered",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_auto_idle",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_auto_reload",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_list_early",
+        "role": null,
+        "outcome": "already-confirmed",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_list_idle",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_list_reload",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "missing_proxy",
+        "role": 2,
+        "outcome": "missing-proxy",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "no_sdp_service",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "no_iap_ready",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "already_live_cap5",
+        "role": 2,
+        "outcome": "cap5-connected",
+        "cafe": 0,
+        "channel": null,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "wrong_bt_key",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "no_advertisement",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "wifi_independent",
+        "role": null,
+        "outcome": "auto-filtered",
+        "cafe": 0,
+        "channel": null,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "old_new_port",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "stale_network_ticket",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "another_last_target",
+        "role": null,
+        "outcome": "next_device",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      }
+    ],
+    "006_012_003": [
+      {
+        "case": "manual_auto",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "manual_list",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_auto",
+        "role": null,
+        "outcome": "auto-filtered",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_list",
+        "role": null,
+        "outcome": "already-confirmed",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_auto_early",
+        "role": null,
+        "outcome": "auto-filtered",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_auto_idle",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_auto_reload",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_list_early",
+        "role": null,
+        "outcome": "already-confirmed",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "lock_list_idle",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "lock_list_reload",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "missing_proxy",
+        "role": 2,
+        "outcome": "missing-proxy",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "no_sdp_service",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "no_iap_ready",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "already_live_cap5",
+        "role": 2,
+        "outcome": "cap5-connected",
+        "cafe": 0,
+        "channel": null,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "wrong_bt_key",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "no_advertisement",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "wifi_independent",
+        "role": null,
+        "outcome": "auto-filtered",
+        "cafe": 0,
+        "channel": null,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "old_new_port",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": 200,
+        "receipts": 1
+      },
+      {
+        "case": "stale_network_ticket",
+        "role": 2,
+        "outcome": "dial-requested",
+        "cafe": 1,
+        "channel": 25,
+        "http": null,
+        "receipts": 0
+      },
+      {
+        "case": "another_last_target",
+        "role": null,
+        "outcome": "next_device",
+        "cafe": 0,
+        "channel": null,
+        "http": null,
+        "receipts": 0
+      }
+    ]
+  },
+  "sample_sha256": {
+    "a15": "d73753111a65b4487c3d31c8a0d192f5d48e921e9d2bb328cd08aeccc29d86d8",
+    "b15": "fcf8257d28bea9d174a8bf6eb9645c1406b8f3de4f7e4ef8d4257f24c95f5d07",
+    "b17": "6dd2e41df8ad551a496ddce598a8a711e0d54af07d086d668f589763fac7fa15",
+    "bt204": "5a8129b0521c9077aca0785d28f8301cd74b5492d0bf0f2e9070e50d52aa88a9",
+    "entry": "1bfe55516c9192934fedb7ee08b47e7e9118f6ec168cd904d6600667eb3f56d4",
+    "baseline": "9e6265f5bf18724bd7bb5e4172e3cb762a98943a573dbcbd66c6f23036e6a911",
+    "return": "69d50ffae4220a0e846a7bedee7377bc6c425f4b86ee3789cc72c8a014b623f8",
+    "ibt": "4c5c37f31ecd1a326a6c5be1c82e03f1def0ed0af35aa97aedd4e587584d34f0",
+    "iprev": "4b23467f7d31276e5d214bbb89ccfe2a184a7a13a67ee2ffda3e196985d47046",
+    "iauto": "ed07be4e9da48edc8572dcb2029e854a23e81b60c02bb9053bc8418dcd4bafec",
+    "app17": "8677df9de15867575978f75d7c3f13601bc35153bad9263b32ee4ea1835728ff"
+  },
+  "phone": {
+    "class_sha256": {
+      "control": "9b9b365c75a1046ba18ef21831419d47d6a3ab1703967a074e4f339d55506bac",
+      "mailbox": "1a4648f20a62a12e670d00b8d0f098224783ffd044498fb7c89c5f6155119680",
+      "iap2": "789ca5e43530cb80a875c136846e0373fb6b3387e709d404d9e3d898ab411e6e",
+      "trust": "f0ac5205047fc7a040991d73ea41ff1054d13b2246b353f8e4eb4ca5afbfe827"
+    },
+    "historical_bluetooth_samples": {
+      "identifications": 11,
+      "verified_proofs": 5
+    }
+  },
+  "v17_comparison": [
+    {
+      "version": "007_022_010",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "cafe",
+      "predicted": true,
+      "observed": 1,
+      "result": "match"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "get",
+      "predicted": true,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "ok_200",
+      "predicted": true,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "app_get",
+      "predicted": true,
+      "observed": 1,
+      "result": "match"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "cafe",
+      "predicted": false,
+      "observed": 0,
+      "result": "match"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "get",
+      "predicted": false,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "ok_200",
+      "predicted": false,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "007_022_010",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "app_get",
+      "predicted": false,
+      "observed": 0,
+      "result": "match"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "cafe",
+      "predicted": true,
+      "observed": 1,
+      "result": "match"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "get",
+      "predicted": true,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "ok_200",
+      "predicted": true,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "manual_list",
+      "window": "v17_manual_return",
+      "quantity": "app_get",
+      "predicted": true,
+      "observed": 1,
+      "result": "match"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "cafe",
+      "predicted": false,
+      "observed": 0,
+      "result": "match"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "get",
+      "predicted": false,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "ok_200",
+      "predicted": false,
+      "observed": null,
+      "result": "unobserved"
+    },
+    {
+      "version": "006_012_003",
+      "scenario": "lock_list",
+      "window": "v17_lock_return",
+      "quantity": "app_get",
+      "predicted": false,
+      "observed": 0,
+      "result": "match"
+    }
+  ],
+  "media_revision": "cf62cdb9941d6edc5b9dc203cd30b492e696a147",
+  "media_cases": [
+    {
+      "entry_fixture": "cold-return-acl",
+      "arm": "allow",
+      "events": [
+        "LAB215 receiver_lookup=live_fixture_dns loopback=true delayed_ms>=10000 visit_claims=1",
+        "LAB215 firmware_sendconnect=1 app_receipt_claimed=1 peer_host_matched=1",
+        "LAB215 peer_verified_controller_signature=true",
+        "LAB215 sap_verify test_root=1 shipping_root=-1",
+        "LAB215 ffmpeg_decoded_frames=61 first_last_decoded_ms=65147 gray_pixels=62464 size=32x32",
+        "LAB215 receiver_main_accepts=1 extra_accepts_300ms=0",
+        "LAB215 stored_pairing_preserved=true pending=false"
+      ]
+    },
+    {
+      "entry_fixture": "cold-return-acl",
+      "arm": "reject-record",
+      "events": [
+        "LAB215 receiver_lookup=live_fixture_dns loopback=true delayed_ms>=10000 visit_claims=1",
+        "LAB215 firmware_sendconnect=1 app_receipt_claimed=1 peer_host_matched=1",
+        "LAB215 peer_verified_controller_signature=true",
+        "LAB215 sap_verify test_root=1 shipping_root=-1",
+        "LAB215 peer_decision=deny authenticated_RECORD_status=455",
+        "LAB215 receiver_main_accepts=1 extra_accepts_300ms=0",
+        "LAB215 stored_pairing_preserved=true pending=false"
+      ]
+    },
+    {
+      "entry_fixture": "cold-return-acl",
+      "arm": "shipping-root",
+      "events": [
+        "LAB215 receiver_lookup=live_fixture_dns loopback=true delayed_ms>=10000 visit_claims=1",
+        "LAB215 firmware_sendconnect=1 app_receipt_claimed=1 peer_host_matched=1",
+        "LAB215 peer_verified_controller_signature=true",
+        "LAB215 sap_verify test_root=1 shipping_root=-1",
+        "LAB215 terminated_after=SAP no_SETUP=true",
+        "LAB215 receiver_main_accepts=1 extra_accepts_300ms=0",
+        "LAB215 stored_pairing_preserved=true pending=false"
+      ]
+    }
+  ]
+}
