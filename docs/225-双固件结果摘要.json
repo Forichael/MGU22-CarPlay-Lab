@@ -1,0 +1,239 @@
+{
+  "versions": {
+    "007_022_010": {
+      "release_cases": 12,
+      "device_routes": 16,
+      "service_routes": 4,
+      "conditional_instance_lookups": 6,
+      "teardown": {
+        "screen": {
+          "stream_types_read": [
+            110
+          ],
+          "cleared_receiver_session_ref": false,
+          "completion_flag": 0,
+          "native_branch": "0x8db4c",
+          "rtsp_dispatch_call": "0xd38c0"
+        },
+        "screen_audio": {
+          "stream_types_read": [
+            110,
+            100
+          ],
+          "cleared_receiver_session_ref": false,
+          "completion_flag": 0,
+          "native_branch": "0x8db4c",
+          "rtsp_dispatch_call": "0xd38c0"
+        },
+        "empty_streams": {
+          "stream_types_read": [],
+          "cleared_receiver_session_ref": true,
+          "completion_flag": 1,
+          "native_branch": "0x8dabc",
+          "rtsp_dispatch_call": "0xd38c0"
+        },
+        "empty_dict": {
+          "stream_types_read": [],
+          "cleared_receiver_session_ref": true,
+          "completion_flag": 1,
+          "native_branch": "0x8dabc",
+          "rtsp_dispatch_call": "0xd38c0"
+        },
+        "no_body": {
+          "stream_types_read": [],
+          "cleared_receiver_session_ref": true,
+          "completion_flag": 1,
+          "native_branch": "0x8dabc",
+          "rtsp_dispatch_call": "0xd38c0"
+        }
+      },
+      "disable_command": {
+        "with_device_id": {
+          "delegate_called_with_device_id": true,
+          "command_dispatch": "0xa2abc"
+        },
+        "missing_device_id": {
+          "delegate_called_with_device_id": false,
+          "command_dispatch": "0xa2abc"
+        }
+      },
+      "action_rows": 38,
+      "distinct_direct_schedules": 10,
+      "outcomes": {
+        "property_already_delivered": {
+          "peer_closes": "auto",
+          "215_screen": "auto",
+          "215_screen_audio": "auto",
+          "whole_while_live_prompt_callback": "auto",
+          "whole_while_live_no_early_callback": "auto",
+          "attempt_after_peer_close": "auto"
+        },
+        "property_between_phone_and_peer": {
+          "peer_closes": "auto",
+          "215_screen": "auto",
+          "215_screen_audio": "auto",
+          "whole_while_live_prompt_callback": "none",
+          "whole_while_live_no_early_callback": "auto",
+          "attempt_after_peer_close": "auto"
+        },
+        "idle_overtakes_ack": {
+          "peer_closes": "none",
+          "215_screen": "none",
+          "215_screen_audio": "none",
+          "whole_while_live_prompt_callback": "none",
+          "whole_while_live_no_early_callback": "none",
+          "attempt_after_peer_close": "none"
+        },
+        "ack_between_auto_and_click": {
+          "peer_closes": "click",
+          "215_screen": "click",
+          "215_screen_audio": "click",
+          "whole_while_live_prompt_callback": "click",
+          "whole_while_live_no_early_callback": "click",
+          "attempt_after_peer_close": "click"
+        },
+        "peer_report_missing": {
+          "peer_closes": "none",
+          "215_screen": "none",
+          "215_screen_audio": "none",
+          "whole_while_live_prompt_callback": "auto",
+          "whole_while_live_no_early_callback": "none",
+          "attempt_after_peer_close": "none",
+          "whole_while_live_callback_after_auto": "click"
+        },
+        "peer_report_after_click": {
+          "peer_closes": "none",
+          "215_screen": "none",
+          "215_screen_audio": "none",
+          "whole_while_live_prompt_callback": "auto",
+          "whole_while_live_no_early_callback": "none",
+          "attempt_after_peer_close": "none",
+          "whole_while_live_callback_after_auto": "click"
+        }
+      },
+      "hmi_manual_control": "auto"
+    },
+    "006_012_003": {
+      "release_cases": 12,
+      "device_routes": 16,
+      "service_routes": 4,
+      "conditional_instance_lookups": 6,
+      "teardown": {
+        "screen": {
+          "stream_types_read": [
+            110
+          ],
+          "cleared_receiver_session_ref": false,
+          "completion_flag": 0,
+          "native_branch": "0x8da6c",
+          "rtsp_dispatch_call": "0xd37c0"
+        },
+        "screen_audio": {
+          "stream_types_read": [
+            110,
+            100
+          ],
+          "cleared_receiver_session_ref": false,
+          "completion_flag": 0,
+          "native_branch": "0x8da6c",
+          "rtsp_dispatch_call": "0xd37c0"
+        },
+        "empty_streams": {
+          "stream_types_read": [],
+          "cleared_receiver_session_ref": true,
+          "completion_flag": 1,
+          "native_branch": "0x8d9dc",
+          "rtsp_dispatch_call": "0xd37c0"
+        },
+        "empty_dict": {
+          "stream_types_read": [],
+          "cleared_receiver_session_ref": true,
+          "completion_flag": 1,
+          "native_branch": "0x8d9dc",
+          "rtsp_dispatch_call": "0xd37c0"
+        },
+        "no_body": {
+          "stream_types_read": [],
+          "cleared_receiver_session_ref": true,
+          "completion_flag": 1,
+          "native_branch": "0x8d9dc",
+          "rtsp_dispatch_call": "0xd37c0"
+        }
+      },
+      "disable_command": {
+        "with_device_id": {
+          "delegate_called_with_device_id": true,
+          "command_dispatch": "0xa29dc"
+        },
+        "missing_device_id": {
+          "delegate_called_with_device_id": false,
+          "command_dispatch": "0xa29dc"
+        }
+      },
+      "action_rows": 38,
+      "distinct_direct_schedules": 10,
+      "outcomes": {
+        "property_already_delivered": {
+          "peer_closes": "auto",
+          "215_screen": "auto",
+          "215_screen_audio": "auto",
+          "whole_while_live_prompt_callback": "auto",
+          "whole_while_live_no_early_callback": "auto",
+          "attempt_after_peer_close": "auto"
+        },
+        "property_between_phone_and_peer": {
+          "peer_closes": "auto",
+          "215_screen": "auto",
+          "215_screen_audio": "auto",
+          "whole_while_live_prompt_callback": "none",
+          "whole_while_live_no_early_callback": "auto",
+          "attempt_after_peer_close": "auto"
+        },
+        "idle_overtakes_ack": {
+          "peer_closes": "none",
+          "215_screen": "none",
+          "215_screen_audio": "none",
+          "whole_while_live_prompt_callback": "none",
+          "whole_while_live_no_early_callback": "none",
+          "attempt_after_peer_close": "none"
+        },
+        "ack_between_auto_and_click": {
+          "peer_closes": "click",
+          "215_screen": "click",
+          "215_screen_audio": "click",
+          "whole_while_live_prompt_callback": "click",
+          "whole_while_live_no_early_callback": "click",
+          "attempt_after_peer_close": "click"
+        },
+        "peer_report_missing": {
+          "peer_closes": "none",
+          "215_screen": "none",
+          "215_screen_audio": "none",
+          "whole_while_live_prompt_callback": "auto",
+          "whole_while_live_no_early_callback": "none",
+          "attempt_after_peer_close": "none",
+          "whole_while_live_callback_after_auto": "click"
+        },
+        "peer_report_after_click": {
+          "peer_closes": "none",
+          "215_screen": "none",
+          "215_screen_audio": "none",
+          "whole_while_live_prompt_callback": "auto",
+          "whole_while_live_no_early_callback": "none",
+          "attempt_after_peer_close": "none",
+          "whole_while_live_callback_after_auto": "click"
+        }
+      },
+      "hmi_manual_control": "auto"
+    }
+  },
+  "phone_classes": {
+    "control": "9b9b365c75a1046ba18ef21831419d47d6a3ab1703967a074e4f339d55506bac",
+    "mailbox": "1a4648f20a62a12e670d00b8d0f098224783ffd044498fb7c89c5f6155119680",
+    "iap2": "789ca5e43530cb80a875c136846e0373fb6b3387e709d404d9e3d898ab411e6e",
+    "trust": "f0ac5205047fc7a040991d73ea41ff1054d13b2246b353f8e4eb4ca5afbfe827"
+  },
+  "field_windows": 19,
+  "disc_ua_pairs": 10,
+  "iphone14_tcp_streams": 7
+}
