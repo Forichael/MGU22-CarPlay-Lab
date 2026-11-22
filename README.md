@@ -4,6 +4,8 @@
 
 [219 号验收报告](docs/219-双版本返车仿真验收.md) 包含两版结果、与 V15/V17/204/iPhone 的对照及覆盖边界。
 
+追踪结束通知请使用 `tools/replay_teardown_delivery.py`。历史 `--callback early` 只检查第一个 Idle 分支；车端在其他状态仍可完成清理。[220 号投屏收尾与 215 APP 复核](docs/220-投屏结束通知与215复核.md)
+
 ## 在原工作站运行
 
 本工程使用 Python 3.13、JDK 17、TShark，以及楼上既有的只读固件、APP 编译类和抓包夹具。所有 TCP/UDP 对端使用 IPv4 回环。没有 APK 或 USB 步骤。

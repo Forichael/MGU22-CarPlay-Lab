@@ -1,0 +1,4295 @@
+{
+  "subject": "00009FC6 双版本投屏结束通知与 215 楼上核查",
+  "artifacts": {
+    "delivery-order.json": "24e1681a5bd90364909c0d9721c8debf65187ade9211085a30a6b66101bdb18a",
+    "producer/producer-evidence.json": "19f77c17edfdaa211667cdafaadc177ceb7664dd948c5525426ab9c8212ba32c",
+    "receiver/receiver.json": "a39dee9c369994fa122e9a40f2342e867331fd935dd50bcab681c49055363d59",
+    "receiver/native-cases.json": "3d3713dc0a8f57ce1eaa8f6a7e4c3e42240333a8c43b76f40c388a4a758ad259",
+    "app215/pcap.json": "ba8814f257ca75b3145d0201c4ae942b0e990e99dd00ddde8e1e95abf4f462bb",
+    "app215/loopback-ownership.json": "beae69cb9100d75a4b917c2b7b7da49cd579cec0bfc44da053fd8c65c4b5160d",
+    "app215/junit.txt": "3fb443a08f4e8f4cfd4bd86afe93c7195ab3fa3421366d726238210ee07b2e66",
+    "app215/rust-control-close.txt": "f98febc1eb91afe2630857e3c5ba586b4b22f5619e55995ed6858eeabde1f099",
+    "producer/transport-007.json": "4a018d2b164e5c99951b308e84b4c87c9b17235a53cb3fc646c3feb3429f0d2c"
+  },
+  "producer": {
+    "scope": "离线静态分支、实际 ELF 指令与重定位；仅数值映射和参数打包作独立原生指令回放，未启动 Qt 或 CommonAPI。",
+    "interpretation": {
+      "network": "接口变化事件2且接口信息查询失败、接口所需标志不齐或接口不活跃时，SDK 会提交 sessionDied。HTTP 读状态为 0xb 时等待，其他非零终止错误可进入关闭。会话还须关联、已装回调，最后一个会话引用释放才运行最终回调。双向 FIN 不能直接赋值 result。",
+      "signal": "Cinemo 会话回调 +8 发 Qt signal 11，ServicePrivate 用 AutoConnection 绑定。服务构造清零 started，本次 onSessionStarted 置一。Finalize 时门限为真才发带 SessionFinalized 类型的事件，之后清零。不同线程的调度由 Qt 决定。",
+      "state": "Connected 收到 DisconnectRequest 先设置 reason=1 进入 Disconnecting；此后收到 SessionFinalized 进入 Idle，该转移不安装改写原因的动作。Connected 直接收到 SessionFinalized 先设置 reason=3 再进入 Idle。setter 自身无首次写入保护。",
+      "report": "carplay 自己的 Idle::onEntry 在活动设备 ID 非零时停连接定时器、报告已存原因，随后 prepareForNewConnection 清 ID。所用设备号来自 EstablishConnectionRequest 的 uint16；BT MAC 独立保存。注册成功的处理器字节、角色2、结果类型和值随异步方法一同提交。",
+      "stop": "ServicePrivate::stop 先停 carplay 状态机，再按成员有效性调 SDK Stop。状态机设 2、请求 Qt stop、清当时的候选事件队列。迟来的事件在包装器非零时重新入队；运行状态恢复的回调存在投递这些队列项的路径。能否活到下次启动须另证。",
+      "boundary": "Qt 状态机进入 Idle、申请异步代理调用、DM 线程收到以及 DM 状态为 Idle 是四个不同的事实。该原件未运行跨进程总线、未观察应用层成功回执，未从任何实车 FIN 推定接口事件、DM ID、handler 或到达先后。"
+    },
+    "versions": {
+      "007_022_010": {
+        "carplay": {
+          "sha256": "40e6fa6e09222add968aa4f6743033c14adb12afaf1501ec20a7a339ad1fec1a",
+          "sites": {
+            "SetCallbacks_session_argument": [
+              [
+                "0xecba8",
+                "64620091",
+                "add x4, x19, #0x18"
+              ],
+              [
+                "0xecbc4",
+                "e0003fd6",
+                "blr x7"
+              ]
+            ],
+            "session_callback_thunk_to_signal": [
+              [
+                "0xed804",
+                "006000d1",
+                "sub x0, x0, #0x18"
+              ],
+              [
+                "0xed810",
+                "3d740e14",
+                "b #0x48a904"
+              ]
+            ],
+            "Qt_signal_11_to_finalize_slot": [
+              [
+                "0x48a950",
+                "62018052",
+                "mov w2, #0xb"
+              ],
+              [
+                "0x48a960",
+                "34d2ef17",
+                "b #0x7f230",
+                "_ZN11QMetaObject8activateEP7QObjectPKS_iPPv"
+              ],
+              [
+                "0xf4380",
+                "420046f9",
+                "ldr x2, [x2, #0xc00]"
+              ],
+              [
+                "0xf4388",
+                "210445f9",
+                "ldr x1, [x1, #0xa08]"
+              ],
+              [
+                "0xf43d4",
+                "05008052",
+                "mov w5, #0"
+              ],
+              [
+                "0xf43d8",
+                "3229fe97",
+                "bl #0x7e8a0",
+                "_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject"
+              ]
+            ],
+            "session_started_latch": [
+              [
+                "0xf42bc",
+                "7f720939",
+                "strb wzr, [x19, #0x25c]"
+              ],
+              [
+                "0xf65c0",
+                "60720939",
+                "strb w0, [x19, #0x25c]"
+              ],
+              [
+                "0xf675c",
+                "a0010035",
+                "cbnz w0, #0xf6790"
+              ],
+              [
+                "0xf688c",
+                "85d30b94",
+                "bl #0x3eb6a0"
+              ],
+              [
+                "0xf6898",
+                "7f720939",
+                "strb wzr, [x19, #0x25c]"
+              ]
+            ],
+            "service_stop_before_sdk_stop": [
+              [
+                "0xf1c3c",
+                "39590b94",
+                "bl #0x3c8120"
+              ],
+              [
+                "0x3c8170",
+                "c4950014",
+                "b #0x3ed880"
+              ],
+              [
+                "0x3ed9ec",
+                "804a00b9",
+                "str w0, [x20, #0x48]"
+              ],
+              [
+                "0x3ed9f4",
+                "e745f297",
+                "bl #0x7f190",
+                "_ZN13QStateMachine4stopEv"
+              ],
+              [
+                "0x3eda30",
+                "811e00f9",
+                "str x1, [x20, #0x38]"
+              ],
+              [
+                "0xf1d30",
+                "212040f9",
+                "ldr x1, [x1, #0x40]"
+              ],
+              [
+                "0xf1d44",
+                "00021fd6",
+                "br x16"
+              ]
+            ],
+            "post_or_queue_and_replay": [
+              [
+                "0x3eb6dc",
+                "d54ef297",
+                "bl #0x7f230",
+                "_ZN11QMetaObject8activateEP7QObjectPKS_iPPv"
+              ],
+              [
+                "0x3ecfa8",
+                "3e46f297",
+                "bl #0x7e8a0",
+                "_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject"
+              ],
+              [
+                "0x3edc30",
+                "e0090034",
+                "cbz w0, #0x3edd6c"
+              ],
+              [
+                "0x3eddb0",
+                "d440f217",
+                "b #0x7e100",
+                "_ZN13QStateMachine9postEventEP6QEventNS_13EventPriorityE"
+              ],
+              [
+                "0x3edd1c",
+                "228400f8",
+                "str x2, [x1], #8"
+              ],
+              [
+                "0x3ed728",
+                "9f4a00b9",
+                "str wzr, [x20, #0x48]"
+              ],
+              [
+                "0x3ed758",
+                "6a42f297",
+                "bl #0x7e100",
+                "_ZN13QStateMachine9postEventEP6QEventNS_13EventPriorityE"
+              ]
+            ],
+            "Connected_DisconnectRequest_Disconnecting": [
+              [
+                "0x3ca6b4",
+                "23802291",
+                "add x3, x1, #0x8a0"
+              ],
+              [
+                "0x3ca700",
+                "08640094",
+                "bl #0x3e3720"
+              ],
+              [
+                "0x3e375c",
+                "b1f4ff97",
+                "bl #0x3e0a20"
+              ],
+              [
+                "0x3e3768",
+                "aefbff97",
+                "bl #0x3e2620"
+              ],
+              [
+                "0x3e3824",
+                "6b6cf297",
+                "bl #0x7e9d0",
+                "_ZN19QAbstractTransition14setTargetStateEP14QAbstractState"
+              ],
+              [
+                "0x3e3830",
+                "c068f297",
+                "bl #0x7db30",
+                "_ZN6QState13addTransitionEP19QAbstractTransition"
+              ],
+              [
+                "0x3d592c",
+                "21008052",
+                "mov w1, #1"
+              ],
+              [
+                "0x3c8560",
+                "130000b9",
+                "str w19, [x0]"
+              ]
+            ],
+            "Disconnecting_onEntry_DisconnectRequest": [
+              [
+                "0x3e861c",
+                "e15af297",
+                "bl #0x7f1a0",
+                "_ZN6QTimer5startEv"
+              ],
+              [
+                "0x3e8638",
+                "c1010054",
+                "b.ne #0x3e8670"
+              ],
+              [
+                "0x3e868c",
+                "357440f9",
+                "ldr x21, [x1, #0xe8]"
+              ],
+              [
+                "0x3e86a8",
+                "a0023fd6",
+                "blr x21"
+              ]
+            ],
+            "Connected_SessionFinalized_Idle": [
+              [
+                "0x3ca7d4",
+                "63801391",
+                "add x3, x3, #0x4e0"
+              ],
+              [
+                "0x3ca800",
+                "c86c0094",
+                "bl #0x3e5b20"
+              ],
+              [
+                "0x3e5b98",
+                "a2ebff97",
+                "bl #0x3e0a20"
+              ],
+              [
+                "0x3e5ba4",
+                "3ffbff97",
+                "bl #0x3e48a0"
+              ],
+              [
+                "0x3e5c60",
+                "5c63f297",
+                "bl #0x7e9d0",
+                "_ZN19QAbstractTransition14setTargetStateEP14QAbstractState"
+              ],
+              [
+                "0x3e5c6c",
+                "b15ff297",
+                "bl #0x7db30",
+                "_ZN6QState13addTransitionEP19QAbstractTransition"
+              ],
+              [
+                "0x3d556c",
+                "61008052",
+                "mov w1, #3"
+              ]
+            ],
+            "Disconnecting_SessionFinalized_Idle_empty_action": [
+              [
+                "0x3ca880",
+                "7ffc30a9",
+                "stp xzr, xzr, [x3, #-0xf8]"
+              ],
+              [
+                "0x3ca888",
+                "7ffc32a9",
+                "stp xzr, xzr, [x3, #-0xd8]"
+              ],
+              [
+                "0x3ca88c",
+                "ff7c00a9",
+                "stp xzr, xzr, [x7]"
+              ],
+              [
+                "0x3ca890",
+                "ff7c02a9",
+                "stp xzr, xzr, [x7, #0x20]"
+              ],
+              [
+                "0x3ca894",
+                "e36a0094",
+                "bl #0x3e5420"
+              ],
+              [
+                "0x3e5498",
+                "62f4ff97",
+                "bl #0x3e2620"
+              ],
+              [
+                "0x3e54a4",
+                "fffcff97",
+                "bl #0x3e48a0"
+              ],
+              [
+                "0x3e5560",
+                "1c65f297",
+                "bl #0x7e9d0",
+                "_ZN19QAbstractTransition14setTargetStateEP14QAbstractState"
+              ],
+              [
+                "0x3e556c",
+                "7161f297",
+                "bl #0x7db30",
+                "_ZN6QState13addTransitionEP19QAbstractTransition"
+              ]
+            ],
+            "carplay_Idle_onEntry_SessionFinalized": [
+              [
+                "0x3d6140",
+                "10c8ff97",
+                "bl #0x3c8180"
+              ],
+              [
+                "0x3d6148",
+                "01020054",
+                "b.ne #0x3d6188"
+              ],
+              [
+                "0x3d6190",
+                "9cc9ff97",
+                "bl #0x3c8800"
+              ],
+              [
+                "0x3d61fc",
+                "edc8ff97",
+                "bl #0x3c85b0"
+              ],
+              [
+                "0x3d62a8",
+                "6ecaff17",
+                "b #0x3c8c60"
+              ],
+              [
+                "0x3c8e4c",
+                "1f0c0079",
+                "strh wzr, [x0, #6]"
+              ]
+            ],
+            "device_ID_in_EstablishConnectionRequest": [
+              [
+                "0x3d5b1c",
+                "b5024079",
+                "ldrh w21, [x21]"
+              ],
+              [
+                "0x3d5b2c",
+                "350c0079",
+                "strh w21, [x1, #6]"
+              ],
+              [
+                "0x3d5b3c",
+                "85a2f297",
+                "bl #0x7e550",
+                "_ZN7QStringaSERKS_"
+              ],
+              [
+                "0x3c81ac",
+                "000c4079",
+                "ldrh w0, [x0, #6]"
+              ],
+              [
+                "0x3c81bc",
+                "e0079f1a",
+                "cset w0, ne"
+              ],
+              [
+                "0x3c82c4",
+                "800b0054",
+                "b.eq #0x3c8434"
+              ],
+              [
+                "0x3c82e8",
+                "02180091",
+                "add x2, x0, #6"
+              ],
+              [
+                "0x3c82f0",
+                "c0023fd6",
+                "blr x22"
+              ]
+            ],
+            "CommonAPI_v2_proxy_and_handler": [
+              [
+                "0x3b4c7c",
+                "84c00291",
+                "add x4, x4, #0xb0"
+              ],
+              [
+                "0x3b4cf0",
+                "ac23f397",
+                "bl #0x7dba0",
+                "_ZN9CommonAPI7Runtime11createProxyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_St10shared_ptrINS_15MainLoopContextEE"
+              ],
+              [
+                "0x3b850c",
+                "42008052",
+                "mov w2, #2"
+              ],
+              [
+                "0x3b8510",
+                "7c820191",
+                "add x28, x19, #0x60"
+              ],
+              [
+                "0x3b8598",
+                "a0003fd6",
+                "blr x5"
+              ],
+              [
+                "0x3b78ec",
+                "40030039",
+                "strb w0, [x26]"
+              ],
+              [
+                "0x3b898c",
+                "e0003fd6",
+                "blr x7"
+              ],
+              [
+                "0x3b5f68",
+                "80033fd6",
+                "blr x28"
+              ],
+              [
+                "0x3b761c",
+                "01080035",
+                "cbnz w1, #0x3b771c"
+              ],
+              [
+                "0x3b7620",
+                "41204039",
+                "ldrb w1, [x2, #8]"
+              ],
+              [
+                "0x3b7628",
+                "e1030034",
+                "cbz w1, #0x3b76a4"
+              ]
+            ]
+          },
+          "native_proxy_arguments": [
+            {
+              "stored_reason": 1,
+              "internal_status": 1,
+              "device": 4660,
+              "handler": 25,
+              "role": 2,
+              "result": 5,
+              "stopped_before_proxy_call": "0x3b898c"
+            },
+            {
+              "stored_reason": 3,
+              "internal_status": 2,
+              "device": 4660,
+              "handler": 25,
+              "role": 2,
+              "result": 3,
+              "stopped_before_proxy_call": "0x3b898c"
+            }
+          ],
+          "relative_relocations": {
+            "0x76bc00": "0x48a904",
+            "0x76aa08": "0xf672c",
+            "0x743b20": "0xed7c0",
+            "0x75b840": "0x3b87a0"
+          }
+        },
+        "libNmeCarPlay.so": {
+          "sha256": "040efbd11f8223c1d78ab093018ab52e29c6a9277dd4788ebd4429c48e0918c2",
+          "sites": {
+            "network_change_and_sessionDied": [
+              [
+                "0xd5970",
+                "7f0a0071",
+                "cmp w19, #2"
+              ],
+              [
+                "0xd59e8",
+                "60030035",
+                "cbnz w0, #0xd5a54"
+              ],
+              [
+                "0xd5a04",
+                "60070054",
+                "b.eq #0xd5af0"
+              ],
+              [
+                "0xd5af4",
+                "a1000037",
+                "tbnz w1, #0, #0xd5b08"
+              ],
+              [
+                "0xd5a48",
+                "f2feff97",
+                "bl #0xd5610"
+              ],
+              [
+                "0xd5880",
+                "c2ecff97",
+                "bl #0xd0b88"
+              ]
+            ],
+            "HTTP_callback_and_full_session_release": [
+              [
+                "0xd0b3c",
+                "84101a91",
+                "add x4, x4, #0x684"
+              ],
+              [
+                "0xd0b4c",
+                "e41700f9",
+                "str x4, [sp, #0x28]"
+              ],
+              [
+                "0xeb5d0",
+                "02600091",
+                "add x2, x0, #0x18"
+              ],
+              [
+                "0xeb6d4",
+                "622240f9",
+                "ldr x2, [x19, #0x40]"
+              ],
+              [
+                "0xeb6f4",
+                "00021fd6",
+                "br x16"
+              ],
+              [
+                "0xd0694",
+                "330840f9",
+                "ldr x19, [x1, #0x10]"
+              ],
+              [
+                "0xd0698",
+                "3f0800f9",
+                "str xzr, [x1, #0x10]"
+              ],
+              [
+                "0xd06c4",
+                "a3f4fe97",
+                "bl #0x8d950"
+              ],
+              [
+                "0x8db00",
+                "f8f0ff97",
+                "bl #0x89ee0"
+              ],
+              [
+                "0xd0710",
+                "f850fe17",
+                "b #0x64af0"
+              ]
+            ],
+            "HTTP_read_failure_conditional_close": [
+              [
+                "0xec1e8",
+                "af40ff97",
+                "bl #0xbc4a4"
+              ],
+              [
+                "0xec1f8",
+                "adfaff97",
+                "bl #0xeacac"
+              ],
+              [
+                "0xec200",
+                "200d0054",
+                "b.eq #0xec3a4"
+              ],
+              [
+                "0xec204",
+                "60070035",
+                "cbnz w0, #0xec2f0"
+              ],
+              [
+                "0xec2f4",
+                "dbfcff97",
+                "bl #0xeb660"
+              ]
+            ],
+            "last_reference_to_registered_finalizer": [
+              [
+                "0x672c8",
+                "0100e1b8",
+                "ldaddal w1, w1, [x0]"
+              ],
+              [
+                "0x672cc",
+                "3f040071",
+                "cmp w1, #1"
+              ],
+              [
+                "0x67310",
+                "20003fd6",
+                "blr x1"
+              ],
+              [
+                "0x87a54",
+                "1f7bff97",
+                "bl #0x666d0"
+              ],
+              [
+                "0x87b58",
+                "621e40f9",
+                "ldr x2, [x19, #0x38]"
+              ],
+              [
+                "0x87b68",
+                "40003fd6",
+                "blr x2"
+              ]
+            ],
+            "session_delegate_OnFinalize_and_external_callback": [
+              [
+                "0x25d9c",
+                "51110294",
+                "bl #0xaa2e0"
+              ],
+              [
+                "0xaa34c",
+                "ad811891",
+                "add x13, x13, #0x620"
+              ],
+              [
+                "0xaa3c8",
+                "ed2f01a9",
+                "stp x13, x11, [sp, #0x10]"
+              ],
+              [
+                "0xaa3f0",
+                "878bff97",
+                "bl #0x8d20c"
+              ],
+              [
+                "0x8d214",
+                "00a00091",
+                "add x0, x0, #0x28"
+              ],
+              [
+                "0xa36a4",
+                "20003fd6",
+                "blr x1"
+              ],
+              [
+                "0x23d88",
+                "8effff17",
+                "b #0x23bc0"
+              ],
+              [
+                "0x23c20",
+                "400300b4",
+                "cbz x0, #0x23c88"
+              ],
+              [
+                "0x23c6c",
+                "20003fd6",
+                "blr x1"
+              ]
+            ],
+            "SDK_SetCallbacks_Stop_Disconnect": [
+              [
+                "0x19ec8",
+                "f7db03a9",
+                "stp x23, x22, [sp, #0x38]"
+              ],
+              [
+                "0x19ed0",
+                "4f290094",
+                "bl #0x2440c"
+              ],
+              [
+                "0x245bc",
+                "62aa00f9",
+                "str x2, [x19, #0x150]"
+              ],
+              [
+                "0x1b58c",
+                "902a0094",
+                "bl #0x25fcc"
+              ]
+            ]
+          },
+          "relative_relocations": {
+            "0x166910": "0x87b2c",
+            "0x1633d0": "0x23d80",
+            "0x1674f0": "0x166a0",
+            "0x167570": "0x19d8c",
+            "0x167598": "0x1b4a0"
+          }
+        }
+      },
+      "006_012_003": {
+        "carplay": {
+          "sha256": "1653e6f3efc64f27176fcb4a3baf23c0817edc49a54fe8dd936b2ba8dffe3d28",
+          "sites": {
+            "SetCallbacks_session_argument": [
+              [
+                "0xebf08",
+                "64620091",
+                "add x4, x19, #0x18"
+              ],
+              [
+                "0xebf24",
+                "e0003fd6",
+                "blr x7"
+              ]
+            ],
+            "session_callback_thunk_to_signal": [
+              [
+                "0xecb64",
+                "006000d1",
+                "sub x0, x0, #0x18"
+              ],
+              [
+                "0xecb70",
+                "2d720e14",
+                "b #0x489424"
+              ]
+            ],
+            "Qt_signal_11_to_finalize_slot": [
+              [
+                "0x489470",
+                "62018052",
+                "mov w2, #0xb"
+              ],
+              [
+                "0x489480",
+                "24d6ef17",
+                "b #0x7ed10",
+                "_ZN11QMetaObject8activateEP7QObjectPKS_iPPv"
+              ],
+              [
+                "0xf35c0",
+                "420046f9",
+                "ldr x2, [x2, #0xc00]"
+              ],
+              [
+                "0xf35c8",
+                "210845f9",
+                "ldr x1, [x1, #0xa10]"
+              ],
+              [
+                "0xf3614",
+                "05008052",
+                "mov w5, #0"
+              ],
+              [
+                "0xf3618",
+                "562bfe97",
+                "bl #0x7e370",
+                "_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject"
+              ]
+            ],
+            "session_started_latch": [
+              [
+                "0xf34fc",
+                "7f720939",
+                "strb wzr, [x19, #0x25c]"
+              ],
+              [
+                "0xf5800",
+                "60720939",
+                "strb w0, [x19, #0x25c]"
+              ],
+              [
+                "0xf599c",
+                "a0010035",
+                "cbnz w0, #0xf59d0"
+              ],
+              [
+                "0xf5acc",
+                "2dd30b94",
+                "bl #0x3ea780"
+              ],
+              [
+                "0xf5ad8",
+                "7f720939",
+                "strb wzr, [x19, #0x25c]"
+              ]
+            ],
+            "service_stop_before_sdk_stop": [
+              [
+                "0xf0f9c",
+                "99580b94",
+                "bl #0x3c7200"
+              ],
+              [
+                "0x3c7250",
+                "c4950014",
+                "b #0x3ec960"
+              ],
+              [
+                "0x3ecacc",
+                "804a00b9",
+                "str w0, [x20, #0x48]"
+              ],
+              [
+                "0x3ecad4",
+                "6748f297",
+                "bl #0x7ec70",
+                "_ZN13QStateMachine4stopEv"
+              ],
+              [
+                "0x3ecb10",
+                "811e00f9",
+                "str x1, [x20, #0x38]"
+              ],
+              [
+                "0xf1090",
+                "212040f9",
+                "ldr x1, [x1, #0x40]"
+              ],
+              [
+                "0xf10a4",
+                "00021fd6",
+                "br x16"
+              ]
+            ],
+            "post_or_queue_and_replay": [
+              [
+                "0x3ea7bc",
+                "5551f297",
+                "bl #0x7ed10",
+                "_ZN11QMetaObject8activateEP7QObjectPKS_iPPv"
+              ],
+              [
+                "0x3ec088",
+                "ba48f297",
+                "bl #0x7e370",
+                "_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject"
+              ],
+              [
+                "0x3ecd10",
+                "e0090034",
+                "cbz w0, #0x3ece4c"
+              ],
+              [
+                "0x3ece90",
+                "5043f217",
+                "b #0x7dbd0",
+                "_ZN13QStateMachine9postEventEP6QEventNS_13EventPriorityE"
+              ],
+              [
+                "0x3ecdfc",
+                "228400f8",
+                "str x2, [x1], #8"
+              ],
+              [
+                "0x3ec808",
+                "9f4a00b9",
+                "str wzr, [x20, #0x48]"
+              ],
+              [
+                "0x3ec838",
+                "e644f297",
+                "bl #0x7dbd0",
+                "_ZN13QStateMachine9postEventEP6QEventNS_13EventPriorityE"
+              ]
+            ],
+            "Connected_DisconnectRequest_Disconnecting": [
+              [
+                "0x3c9794",
+                "23002691",
+                "add x3, x1, #0x980"
+              ],
+              [
+                "0x3c97e0",
+                "08640094",
+                "bl #0x3e2800"
+              ],
+              [
+                "0x3e283c",
+                "b1f4ff97",
+                "bl #0x3dfb00"
+              ],
+              [
+                "0x3e2848",
+                "aefbff97",
+                "bl #0x3e1700"
+              ],
+              [
+                "0x3e2904",
+                "e76ef297",
+                "bl #0x7e4a0",
+                "_ZN19QAbstractTransition14setTargetStateEP14QAbstractState"
+              ],
+              [
+                "0x3e2910",
+                "406bf297",
+                "bl #0x7d610",
+                "_ZN6QState13addTransitionEP19QAbstractTransition"
+              ],
+              [
+                "0x3d4a0c",
+                "21008052",
+                "mov w1, #1"
+              ],
+              [
+                "0x3c7640",
+                "130000b9",
+                "str w19, [x0]"
+              ]
+            ],
+            "Disconnecting_onEntry_DisconnectRequest": [
+              [
+                "0x3e76fc",
+                "615df297",
+                "bl #0x7ec80",
+                "_ZN6QTimer5startEv"
+              ],
+              [
+                "0x3e7718",
+                "c1010054",
+                "b.ne #0x3e7750"
+              ],
+              [
+                "0x3e776c",
+                "357440f9",
+                "ldr x21, [x1, #0xe8]"
+              ],
+              [
+                "0x3e7788",
+                "a0023fd6",
+                "blr x21"
+              ]
+            ],
+            "Connected_SessionFinalized_Idle": [
+              [
+                "0x3c98b4",
+                "63001791",
+                "add x3, x3, #0x5c0"
+              ],
+              [
+                "0x3c98e0",
+                "c86c0094",
+                "bl #0x3e4c00"
+              ],
+              [
+                "0x3e4c78",
+                "a2ebff97",
+                "bl #0x3dfb00"
+              ],
+              [
+                "0x3e4c84",
+                "3ffbff97",
+                "bl #0x3e3980"
+              ],
+              [
+                "0x3e4d40",
+                "d865f297",
+                "bl #0x7e4a0",
+                "_ZN19QAbstractTransition14setTargetStateEP14QAbstractState"
+              ],
+              [
+                "0x3e4d4c",
+                "3162f297",
+                "bl #0x7d610",
+                "_ZN6QState13addTransitionEP19QAbstractTransition"
+              ],
+              [
+                "0x3d464c",
+                "61008052",
+                "mov w1, #3"
+              ]
+            ],
+            "Disconnecting_SessionFinalized_Idle_empty_action": [
+              [
+                "0x3c9960",
+                "7ffc30a9",
+                "stp xzr, xzr, [x3, #-0xf8]"
+              ],
+              [
+                "0x3c9968",
+                "7ffc32a9",
+                "stp xzr, xzr, [x3, #-0xd8]"
+              ],
+              [
+                "0x3c996c",
+                "ff7c00a9",
+                "stp xzr, xzr, [x7]"
+              ],
+              [
+                "0x3c9970",
+                "ff7c02a9",
+                "stp xzr, xzr, [x7, #0x20]"
+              ],
+              [
+                "0x3c9974",
+                "e36a0094",
+                "bl #0x3e4500"
+              ],
+              [
+                "0x3e4578",
+                "62f4ff97",
+                "bl #0x3e1700"
+              ],
+              [
+                "0x3e4584",
+                "fffcff97",
+                "bl #0x3e3980"
+              ],
+              [
+                "0x3e4640",
+                "9867f297",
+                "bl #0x7e4a0",
+                "_ZN19QAbstractTransition14setTargetStateEP14QAbstractState"
+              ],
+              [
+                "0x3e464c",
+                "f163f297",
+                "bl #0x7d610",
+                "_ZN6QState13addTransitionEP19QAbstractTransition"
+              ]
+            ],
+            "carplay_Idle_onEntry_SessionFinalized": [
+              [
+                "0x3d5220",
+                "10c8ff97",
+                "bl #0x3c7260"
+              ],
+              [
+                "0x3d5228",
+                "01020054",
+                "b.ne #0x3d5268"
+              ],
+              [
+                "0x3d5270",
+                "9cc9ff97",
+                "bl #0x3c78e0"
+              ],
+              [
+                "0x3d52dc",
+                "edc8ff97",
+                "bl #0x3c7690"
+              ],
+              [
+                "0x3d5388",
+                "6ecaff17",
+                "b #0x3c7d40"
+              ],
+              [
+                "0x3c7f2c",
+                "1f0c0079",
+                "strh wzr, [x0, #6]"
+              ]
+            ],
+            "device_ID_in_EstablishConnectionRequest": [
+              [
+                "0x3d4bfc",
+                "b5024079",
+                "ldrh w21, [x21]"
+              ],
+              [
+                "0x3d4c0c",
+                "350c0079",
+                "strh w21, [x1, #6]"
+              ],
+              [
+                "0x3d4c1c",
+                "01a5f297",
+                "bl #0x7e020",
+                "_ZN7QStringaSERKS_"
+              ],
+              [
+                "0x3c728c",
+                "000c4079",
+                "ldrh w0, [x0, #6]"
+              ],
+              [
+                "0x3c729c",
+                "e0079f1a",
+                "cset w0, ne"
+              ],
+              [
+                "0x3c73a4",
+                "800b0054",
+                "b.eq #0x3c7514"
+              ],
+              [
+                "0x3c73c8",
+                "02180091",
+                "add x2, x0, #6"
+              ],
+              [
+                "0x3c73d0",
+                "c0023fd6",
+                "blr x22"
+              ]
+            ],
+            "CommonAPI_v2_proxy_and_handler": [
+              [
+                "0x3b3d5c",
+                "84402191",
+                "add x4, x4, #0x850"
+              ],
+              [
+                "0x3b3dd0",
+                "2c26f397",
+                "bl #0x7d680",
+                "_ZN9CommonAPI7Runtime11createProxyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_St10shared_ptrINS_15MainLoopContextEE"
+              ],
+              [
+                "0x3b75ec",
+                "42008052",
+                "mov w2, #2"
+              ],
+              [
+                "0x3b75f0",
+                "7c820191",
+                "add x28, x19, #0x60"
+              ],
+              [
+                "0x3b7678",
+                "a0003fd6",
+                "blr x5"
+              ],
+              [
+                "0x3b69cc",
+                "40030039",
+                "strb w0, [x26]"
+              ],
+              [
+                "0x3b7a6c",
+                "e0003fd6",
+                "blr x7"
+              ],
+              [
+                "0x3b5048",
+                "80033fd6",
+                "blr x28"
+              ],
+              [
+                "0x3b66fc",
+                "01080035",
+                "cbnz w1, #0x3b67fc"
+              ],
+              [
+                "0x3b6700",
+                "41204039",
+                "ldrb w1, [x2, #8]"
+              ],
+              [
+                "0x3b6708",
+                "e1030034",
+                "cbz w1, #0x3b6784"
+              ]
+            ]
+          },
+          "native_proxy_arguments": [
+            {
+              "stored_reason": 1,
+              "internal_status": 1,
+              "device": 4660,
+              "handler": 25,
+              "role": 2,
+              "result": 5,
+              "stopped_before_proxy_call": "0x3b7a6c"
+            },
+            {
+              "stored_reason": 3,
+              "internal_status": 2,
+              "device": 4660,
+              "handler": 25,
+              "role": 2,
+              "result": 3,
+              "stopped_before_proxy_call": "0x3b7a6c"
+            }
+          ],
+          "relative_relocations": {
+            "0x769c00": "0x489424",
+            "0x768a10": "0xf596c",
+            "0x741b68": "0xecb20",
+            "0x759888": "0x3b7880"
+          }
+        },
+        "libNmeCarPlay.so": {
+          "sha256": "05fd54148f8d2d9e70d9821ba38ae88934b176a56c05be4d9ec0743aee26b95d",
+          "sites": {
+            "network_change_and_sessionDied": [
+              [
+                "0xd5850",
+                "7f0a0071",
+                "cmp w19, #2"
+              ],
+              [
+                "0xd58c8",
+                "60030035",
+                "cbnz w0, #0xd5934"
+              ],
+              [
+                "0xd58e4",
+                "60070054",
+                "b.eq #0xd59d0"
+              ],
+              [
+                "0xd59d4",
+                "a1000037",
+                "tbnz w1, #0, #0xd59e8"
+              ],
+              [
+                "0xd5928",
+                "f2feff97",
+                "bl #0xd54f0"
+              ],
+              [
+                "0xd5760",
+                "caecff97",
+                "bl #0xd0a88"
+              ]
+            ],
+            "HTTP_callback_and_full_session_release": [
+              [
+                "0xd0a3c",
+                "84101691",
+                "add x4, x4, #0x584"
+              ],
+              [
+                "0xd0a4c",
+                "e41700f9",
+                "str x4, [sp, #0x28]"
+              ],
+              [
+                "0xeb4b0",
+                "02600091",
+                "add x2, x0, #0x18"
+              ],
+              [
+                "0xeb5b4",
+                "622240f9",
+                "ldr x2, [x19, #0x40]"
+              ],
+              [
+                "0xeb5d4",
+                "00021fd6",
+                "br x16"
+              ],
+              [
+                "0xd0594",
+                "330840f9",
+                "ldr x19, [x1, #0x10]"
+              ],
+              [
+                "0xd0598",
+                "3f0800f9",
+                "str xzr, [x1, #0x10]"
+              ],
+              [
+                "0xd05c4",
+                "abf4fe97",
+                "bl #0x8d870"
+              ],
+              [
+                "0x8da20",
+                "f8f0ff97",
+                "bl #0x89e00"
+              ],
+              [
+                "0xd0610",
+                "3851fe17",
+                "b #0x64af0"
+              ]
+            ],
+            "HTTP_read_failure_conditional_close": [
+              [
+                "0xec0c8",
+                "b740ff97",
+                "bl #0xbc3a4"
+              ],
+              [
+                "0xec0d8",
+                "adfaff97",
+                "bl #0xeab8c"
+              ],
+              [
+                "0xec0e0",
+                "200d0054",
+                "b.eq #0xec284"
+              ],
+              [
+                "0xec0e4",
+                "60070035",
+                "cbnz w0, #0xec1d0"
+              ],
+              [
+                "0xec1d4",
+                "dbfcff97",
+                "bl #0xeb540"
+              ]
+            ],
+            "last_reference_to_registered_finalizer": [
+              [
+                "0x67228",
+                "0100e1b8",
+                "ldaddal w1, w1, [x0]"
+              ],
+              [
+                "0x6722c",
+                "3f040071",
+                "cmp w1, #1"
+              ],
+              [
+                "0x67270",
+                "20003fd6",
+                "blr x1"
+              ],
+              [
+                "0x87974",
+                "2f7bff97",
+                "bl #0x66630"
+              ],
+              [
+                "0x87a78",
+                "621e40f9",
+                "ldr x2, [x19, #0x38]"
+              ],
+              [
+                "0x87a88",
+                "40003fd6",
+                "blr x2"
+              ]
+            ],
+            "session_delegate_OnFinalize_and_external_callback": [
+              [
+                "0x25d9c",
+                "19110294",
+                "bl #0xaa200"
+              ],
+              [
+                "0xaa26c",
+                "ad011591",
+                "add x13, x13, #0x540"
+              ],
+              [
+                "0xaa2e8",
+                "ed2f01a9",
+                "stp x13, x11, [sp, #0x10]"
+              ],
+              [
+                "0xaa310",
+                "878bff97",
+                "bl #0x8d12c"
+              ],
+              [
+                "0x8d134",
+                "00a00091",
+                "add x0, x0, #0x28"
+              ],
+              [
+                "0xa35c4",
+                "20003fd6",
+                "blr x1"
+              ],
+              [
+                "0x23d88",
+                "8effff17",
+                "b #0x23bc0"
+              ],
+              [
+                "0x23c20",
+                "400300b4",
+                "cbz x0, #0x23c88"
+              ],
+              [
+                "0x23c6c",
+                "20003fd6",
+                "blr x1"
+              ]
+            ],
+            "SDK_SetCallbacks_Stop_Disconnect": [
+              [
+                "0x19ec8",
+                "f7db03a9",
+                "stp x23, x22, [sp, #0x38]"
+              ],
+              [
+                "0x19ed0",
+                "4f290094",
+                "bl #0x2440c"
+              ],
+              [
+                "0x245bc",
+                "62aa00f9",
+                "str x2, [x19, #0x150]"
+              ],
+              [
+                "0x1b58c",
+                "902a0094",
+                "bl #0x25fcc"
+              ]
+            ]
+          },
+          "relative_relocations": {
+            "0x166910": "0x87a4c",
+            "0x1633d0": "0x23d80",
+            "0x1674f0": "0x166a0",
+            "0x167570": "0x19d8c",
+            "0x167598": "0x1b4a0"
+          }
+        }
+      }
+    }
+  },
+  "receiver": {
+    "007_022_010": {
+      "sha256": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060",
+      "symbols": {
+        "registration_stub": "0xfcade0",
+        "registration_front": "0xfb3d7c",
+        "registration_store": "0xf8ea24",
+        "registration_test": "0xf8ee68",
+        "status_stub": "0xfcb284",
+        "front": "0xfb351c",
+        "command": "0x13a746c",
+        "sequencer": "0x11d3ebc",
+        "handler": "0x10efc68",
+        "timeout": "0x10f333c",
+        "disable": "0x10f40d0",
+        "manual_disconnect": "0x10ee62c",
+        "broadcast": "0x10f549c"
+      },
+      "calls": {
+        "registration_stub": [
+          {
+            "site": "0xfcaec0",
+            "callee": "DeviceManagementFrontend::registerHandler"
+          },
+          {
+            "site": "0xfcaffc",
+            "callee": "DeviceManagementFrontend::sendEventsOnRegister"
+          }
+        ],
+        "registration_front": [
+          {
+            "site": "0xfb3df0",
+            "callee": "ClientApplicationData::registerHandler"
+          }
+        ],
+        "registration_store": [
+          {
+            "site": "0xf8ebac",
+            "callee": "ClientApplicationData::generateID"
+          }
+        ],
+        "registration_test": [],
+        "status_stub": [
+          {
+            "site": "0xfcb3e4",
+            "callee": "DeviceManagementFrontend::connectionStatus"
+          }
+        ],
+        "front": [
+          {
+            "site": "0xfb359c",
+            "callee": "ClientApplicationData::isHandlerRegistered"
+          }
+        ],
+        "command": [
+          {
+            "site": "0x13a7544",
+            "callee": "GlobalSequencer::connectionStatus"
+          }
+        ],
+        "sequencer": [
+          {
+            "site": "0x11d40bc",
+            "callee": "GlobalSequencer::queueRequest"
+          },
+          {
+            "site": "0x11d4208",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11d429c",
+            "callee": "GlobalDeviceList::getIDMatchOld"
+          },
+          {
+            "site": "0x11d433c",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11d45bc",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          },
+          {
+            "site": "0x11d4688",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11d46c0",
+            "callee": "GlobalDeviceRecord::setConnectionStatus"
+          },
+          {
+            "site": "0x11d4a64",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          },
+          {
+            "site": "0x11d4d08",
+            "callee": "TaskManager::startTimedTask"
+          },
+          {
+            "site": "0x11d54e8",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11d5520",
+            "callee": "GlobalDeviceRecord::setConnectionStatus"
+          },
+          {
+            "site": "0x11d5e60",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11d614c",
+            "callee": "GlobalDeviceList::getRecordById"
+          }
+        ],
+        "handler": [
+          {
+            "site": "0x10efec8",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x10f0498",
+            "callee": "TaskManager::startTimedTask"
+          },
+          {
+            "site": "0x10f0554",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10f0578",
+            "callee": "CarPlayHandler::disableDevice"
+          },
+          {
+            "site": "0x10f06e8",
+            "callee": "TaskManager::startTimedTask"
+          },
+          {
+            "site": "0x10f0e68",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10f11ec",
+            "callee": "CarPlayHandler::disableDevice"
+          },
+          {
+            "site": "0x10f1324",
+            "callee": "TaskManager::startTimedTask"
+          }
+        ],
+        "timeout": [
+          {
+            "site": "0x10f33f0",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x10f3440",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          },
+          {
+            "site": "0x10f3490",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          }
+        ],
+        "disable": [
+          {
+            "site": "0x10f4148",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x10f4540",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10f455c",
+            "callee": "CarPlayHandler::disableDevice"
+          },
+          {
+            "site": "0x10f4974",
+            "callee": "GlobalDeviceList::getRecordById"
+          }
+        ],
+        "manual_disconnect": [
+          {
+            "site": "0x10eea04",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10eeaf8",
+            "callee": "TaskManager::startTimedTask"
+          }
+        ],
+        "broadcast": [
+          {
+            "site": "0x10f5634",
+            "callee": "TaskManager::startTimedTask"
+          }
+        ]
+      },
+      "relocated_vtable": {
+        "MainGlobalCommandInterface+0xf8": {
+          "relocation": "0x1d83bd0",
+          "target": "0x13a746c",
+          "symbol": "MainGlobalCommandInterface::connectionStatus"
+        },
+        "MainGlobalCommandInterface+0x1b0": {
+          "relocation": "0x1d83c88",
+          "target": "0x13a9be8",
+          "symbol": "MainGlobalCommandInterface::updateDataBtDisconnected"
+        },
+        "BluetoothBackend+0x98": {
+          "relocation": "0x1d4f988",
+          "target": "0x6d2970",
+          "symbol": "BluetoothBackend::disconnect"
+        },
+        "GlobalState::CarPlayConnection+0x1d8": {
+          "relocation": "0x1d7f520",
+          "target": "0x1372db8",
+          "symbol": "GlobalState::CarPlayConnection::exitCarPlayConnection"
+        }
+      },
+      "member_pointer_use": {
+        "handler": {
+          "0x1d91788": [
+            [
+              "0x10f03e4",
+              "CarPlayHandler::connStatusCarPlay"
+            ],
+            [
+              "0x10f0634",
+              "CarPlayHandler::connStatusCarPlay"
+            ],
+            [
+              "0x10f1270",
+              "CarPlayHandler::connStatusCarPlay"
+            ]
+          ]
+        },
+        "timeout": {
+          "0x1d92b70": [
+            [
+              "0x10eea48",
+              "CarPlayHandler::disconnectCarPlay"
+            ],
+            [
+              "0x10f5580",
+              "CarPlayHandler::broadcastCarPlayConnection"
+            ]
+          ]
+        },
+        "sequencer": {
+          "0x1d8f798": [
+            [
+              "0x11d401c",
+              "GlobalSequencer::connectionStatus"
+            ]
+          ]
+        }
+      },
+      "direct_handler_callers": [
+        [
+          "0x10f3440",
+          "CarPlayHandler::connStatusTimeout(bool)+0x104"
+        ],
+        [
+          "0x10f3490",
+          "CarPlayHandler::connStatusTimeout(bool)+0x154"
+        ],
+        [
+          "0x11d45bc",
+          "GlobalSequencer::connectionStatus(unsigned short, unsigned char, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Role, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Results, std::function<void (connectivity::types::CommandResults)>)+0x700"
+        ],
+        [
+          "0x11d4a64",
+          "GlobalSequencer::connectionStatus(unsigned short, unsigned char, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Role, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Results, std::function<void (connectivity::types::CommandResults)>)+0xba8"
+        ]
+      ],
+      "queue_gate": [
+        {
+          "idle": true,
+          "connect_id": 43,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11d40ec"
+        },
+        {
+          "idle": false,
+          "connect_id": 0,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11d40ec"
+        },
+        {
+          "idle": false,
+          "connect_id": 42,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11d40ec"
+        },
+        {
+          "idle": false,
+          "connect_id": 43,
+          "disconnect_id": 42,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11d40ec"
+        },
+        {
+          "idle": false,
+          "connect_id": 43,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": true,
+          "pc": "0x11d3fd0"
+        }
+      ],
+      "missing_id": [
+        {
+          "lookup_result_id": 0,
+          "role": 2,
+          "can_try_old_id": false,
+          "pc": "0x11d436c"
+        },
+        {
+          "lookup_result_id": 0,
+          "role": 50,
+          "can_try_old_id": true,
+          "pc": "0x11d4260"
+        },
+        {
+          "lookup_result_id": 42,
+          "role": 2,
+          "can_try_old_id": false,
+          "pc": "0x11d436c"
+        }
+      ],
+      "variant61": [
+        "0x10eea2c",
+        "0x10eea40"
+      ],
+      "source_notes": [
+        "A uint16 record id and a one-byte handler token occupy distinct arguments in CommonAPI.",
+        "A failed handler registration gate returns via completion without reaching the sequencer.",
+        "Non-Idle queues only when a nonzero active connect id differs from the request and the disconnect id differs too.",
+        "Timeout(true) reads handler+0x40 at firing, then enters with false,5,2; timeout(false) enters with false,1,0. Manual disconnect arms a timer with a variant-0x61 bool; broadcast arms false. A surviving timer and selected variant on the vehicle are unknown.",
+        "In CarPlayConnection, disableDevice on cap5-down issues exitCarPlayConnection, checks role2 > 1 and submits updateDataBtDisconnected(cap6,reason1). For cap5-up it asks BluetoothBackend::disconnect(cap5).",
+        "006 also invokes WifiBackend::setCarplayWacpProperty(false) after disable; 007 leaves immediately.",
+        "Simulated asynchronous scheduler, IPC, supplied state strings and containers do not establish actual vehicle order or successful peer delivery."
+      ]
+    },
+    "006_012_003": {
+      "sha256": "87e85c25461ee17750ad27f58671e82fe3ab617c32ebb224181453834d36ab00",
+      "symbols": {
+        "registration_stub": "0xfa1394",
+        "registration_front": "0xf8a330",
+        "registration_store": "0xf64fd8",
+        "registration_test": "0xf6541c",
+        "status_stub": "0xfa1838",
+        "front": "0xf89ad0",
+        "command": "0x1371cf8",
+        "sequencer": "0x11a888c",
+        "handler": "0x10c48f4",
+        "timeout": "0x10c80b4",
+        "disable": "0x10c8e48",
+        "manual_disconnect": "0x10c322c",
+        "broadcast": "0x10ca2a0"
+      },
+      "calls": {
+        "registration_stub": [
+          {
+            "site": "0xfa1474",
+            "callee": "DeviceManagementFrontend::registerHandler"
+          },
+          {
+            "site": "0xfa15b0",
+            "callee": "DeviceManagementFrontend::sendEventsOnRegister"
+          }
+        ],
+        "registration_front": [
+          {
+            "site": "0xf8a3a4",
+            "callee": "ClientApplicationData::registerHandler"
+          }
+        ],
+        "registration_store": [
+          {
+            "site": "0xf65160",
+            "callee": "ClientApplicationData::generateID"
+          }
+        ],
+        "registration_test": [],
+        "status_stub": [
+          {
+            "site": "0xfa1998",
+            "callee": "DeviceManagementFrontend::connectionStatus"
+          }
+        ],
+        "front": [
+          {
+            "site": "0xf89b50",
+            "callee": "ClientApplicationData::isHandlerRegistered"
+          }
+        ],
+        "command": [
+          {
+            "site": "0x1371dd0",
+            "callee": "GlobalSequencer::connectionStatus"
+          }
+        ],
+        "sequencer": [
+          {
+            "site": "0x11a8a8c",
+            "callee": "GlobalSequencer::queueRequest"
+          },
+          {
+            "site": "0x11a8bd8",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11a8c6c",
+            "callee": "GlobalDeviceList::getIDMatchOld"
+          },
+          {
+            "site": "0x11a8d0c",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11a8f8c",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          },
+          {
+            "site": "0x11a9058",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11a9090",
+            "callee": "GlobalDeviceRecord::setConnectionStatus"
+          },
+          {
+            "site": "0x11a9434",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          },
+          {
+            "site": "0x11a96d8",
+            "callee": "TaskManager::startTimedTask"
+          },
+          {
+            "site": "0x11a9eb8",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11a9ef0",
+            "callee": "GlobalDeviceRecord::setConnectionStatus"
+          },
+          {
+            "site": "0x11aa830",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x11aab1c",
+            "callee": "GlobalDeviceList::getRecordById"
+          }
+        ],
+        "handler": [
+          {
+            "site": "0x10c4b54",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x10c5124",
+            "callee": "TaskManager::startTimedTask"
+          },
+          {
+            "site": "0x10c51e0",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10c5204",
+            "callee": "CarPlayHandler::disableDevice"
+          },
+          {
+            "site": "0x10c5374",
+            "callee": "TaskManager::startTimedTask"
+          },
+          {
+            "site": "0x10c5af4",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10c5ec0",
+            "callee": "CarPlayHandler::disableDevice"
+          },
+          {
+            "site": "0x10c5f10",
+            "callee": "WifiBackend::setCarplayWacpProperty"
+          },
+          {
+            "site": "0x10c6058",
+            "callee": "TaskManager::startTimedTask"
+          }
+        ],
+        "timeout": [
+          {
+            "site": "0x10c8168",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x10c81b8",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          },
+          {
+            "site": "0x10c8208",
+            "callee": "CarPlayHandler::connStatusCarPlay"
+          }
+        ],
+        "disable": [
+          {
+            "site": "0x10c8ec0",
+            "callee": "GlobalDeviceList::getRecordById"
+          },
+          {
+            "site": "0x10c92b8",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10c92d4",
+            "callee": "CarPlayHandler::disableDevice"
+          },
+          {
+            "site": "0x10c96ec",
+            "callee": "GlobalDeviceList::getRecordById"
+          }
+        ],
+        "manual_disconnect": [
+          {
+            "site": "0x10c3604",
+            "callee": "CarPlayHandler::disconnectCarPlayRoles"
+          },
+          {
+            "site": "0x10c36f8",
+            "callee": "TaskManager::startTimedTask"
+          }
+        ],
+        "broadcast": [
+          {
+            "site": "0x10ca438",
+            "callee": "TaskManager::startTimedTask"
+          }
+        ]
+      },
+      "relocated_vtable": {
+        "MainGlobalCommandInterface+0xf8": {
+          "relocation": "0x1d37c90",
+          "target": "0x1371cf8",
+          "symbol": "MainGlobalCommandInterface::connectionStatus"
+        },
+        "MainGlobalCommandInterface+0x1b0": {
+          "relocation": "0x1d37d48",
+          "target": "0x1374474",
+          "symbol": "MainGlobalCommandInterface::updateDataBtDisconnected"
+        },
+        "BluetoothBackend+0x98": {
+          "relocation": "0x1d04698",
+          "target": "0x6c1554",
+          "symbol": "BluetoothBackend::disconnect"
+        },
+        "GlobalState::CarPlayConnection+0x1d8": {
+          "relocation": "0x1d335e0",
+          "target": "0x133d760",
+          "symbol": "GlobalState::CarPlayConnection::exitCarPlayConnection"
+        }
+      },
+      "member_pointer_use": {
+        "handler": {
+          "0x1d457e0": [
+            [
+              "0x10c5070",
+              "CarPlayHandler::connStatusCarPlay"
+            ],
+            [
+              "0x10c52c0",
+              "CarPlayHandler::connStatusCarPlay"
+            ],
+            [
+              "0x10c5fa4",
+              "CarPlayHandler::connStatusCarPlay"
+            ]
+          ]
+        },
+        "timeout": {
+          "0x1d46b98": [
+            [
+              "0x10c3648",
+              "CarPlayHandler::disconnectCarPlay"
+            ],
+            [
+              "0x10ca384",
+              "CarPlayHandler::broadcastCarPlayConnection"
+            ]
+          ]
+        },
+        "sequencer": {
+          "0x1d43818": [
+            [
+              "0x11a89ec",
+              "GlobalSequencer::connectionStatus"
+            ]
+          ]
+        }
+      },
+      "direct_handler_callers": [
+        [
+          "0x10c81b8",
+          "CarPlayHandler::connStatusTimeout(bool)+0x104"
+        ],
+        [
+          "0x10c8208",
+          "CarPlayHandler::connStatusTimeout(bool)+0x154"
+        ],
+        [
+          "0x11a8f8c",
+          "GlobalSequencer::connectionStatus(unsigned short, unsigned char, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Role, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Results, std::function<void (connectivity::types::CommandResults)>)+0x700"
+        ],
+        [
+          "0x11a9434",
+          "GlobalSequencer::connectionStatus(unsigned short, unsigned char, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Role, v1::de::bmw::infotainment::devicemanager::devicemanagertypes::Types::Results, std::function<void (connectivity::types::CommandResults)>)+0xba8"
+        ]
+      ],
+      "queue_gate": [
+        {
+          "idle": true,
+          "connect_id": 43,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11a8abc"
+        },
+        {
+          "idle": false,
+          "connect_id": 0,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11a8abc"
+        },
+        {
+          "idle": false,
+          "connect_id": 42,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11a8abc"
+        },
+        {
+          "idle": false,
+          "connect_id": 43,
+          "disconnect_id": 42,
+          "request_id": 42,
+          "queued": false,
+          "pc": "0x11a8abc"
+        },
+        {
+          "idle": false,
+          "connect_id": 43,
+          "disconnect_id": 0,
+          "request_id": 42,
+          "queued": true,
+          "pc": "0x11a89a0"
+        }
+      ],
+      "missing_id": [
+        {
+          "lookup_result_id": 0,
+          "role": 2,
+          "can_try_old_id": false,
+          "pc": "0x11a8d3c"
+        },
+        {
+          "lookup_result_id": 0,
+          "role": 50,
+          "can_try_old_id": true,
+          "pc": "0x11a8c30"
+        },
+        {
+          "lookup_result_id": 42,
+          "role": 2,
+          "can_try_old_id": false,
+          "pc": "0x11a8d3c"
+        }
+      ],
+      "variant61": [
+        "0x10c362c",
+        "0x10c3640"
+      ],
+      "source_notes": [
+        "A uint16 record id and a one-byte handler token occupy distinct arguments in CommonAPI.",
+        "A failed handler registration gate returns via completion without reaching the sequencer.",
+        "Non-Idle queues only when a nonzero active connect id differs from the request and the disconnect id differs too.",
+        "Timeout(true) reads handler+0x40 at firing, then enters with false,5,2; timeout(false) enters with false,1,0. Manual disconnect arms a timer with a variant-0x61 bool; broadcast arms false. A surviving timer and selected variant on the vehicle are unknown.",
+        "In CarPlayConnection, disableDevice on cap5-down issues exitCarPlayConnection, checks role2 > 1 and submits updateDataBtDisconnected(cap6,reason1). For cap5-up it asks BluetoothBackend::disconnect(cap5).",
+        "006 also invokes WifiBackend::setCarplayWacpProperty(false) after disable; 007 leaves immediately.",
+        "Simulated asynchronous scheduler, IPC, supplied state strings and containers do not establish actual vehicle order or successful peer delivery."
+      ]
+    }
+  },
+  "non_idle": {
+    "007_022_010": [
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "cap6 cleared and role2 downgraded",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtConnecting",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "set-cancel; no immediate role cleanup",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 1
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": true,
+        "disable_already_pending": false,
+        "outcome": "submit Bluetooth disconnect(cap5); callback outstanding",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": true,
+        "outcome": "disable already pending",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayWiFiConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "timer-200ms",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "ANSearching",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "no loss cleanup in this handler branch",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "cap6 cleared and role2 downgraded",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtConnecting",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "set-cancel; no immediate role cleanup",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 1
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": true,
+        "disable_already_pending": false,
+        "outcome": "submit Bluetooth disconnect(cap5); callback outstanding",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": true,
+        "outcome": "disable already pending",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayWiFiConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "timer-200ms",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "ANSearching",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "no loss cleanup in this handler branch",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      }
+    ],
+    "006_012_003": [
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "cap6 cleared and role2 downgraded",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtConnecting",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "set-cancel; no immediate role cleanup",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 1
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": true,
+        "disable_already_pending": false,
+        "outcome": "submit Bluetooth disconnect(cap5); callback outstanding",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": true,
+        "outcome": "disable already pending",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "CarPlayWiFiConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "timer-200ms",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 3,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 3,
+          "role": 2
+        },
+        "state": "ANSearching",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "no loss cleanup in this handler branch",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "cap6 cleared and role2 downgraded",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtConnecting",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "set-cancel; no immediate role cleanup",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 1
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": true,
+        "disable_already_pending": false,
+        "outcome": "submit Bluetooth disconnect(cap5); callback outstanding",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": true,
+        "outcome": "disable already pending",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "CarPlayWiFiConnection",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "timer-200ms",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      },
+      {
+        "result": 5,
+        "role": 2,
+        "forwarded": {
+          "device_id": 42,
+          "status": 0,
+          "result": 5,
+          "role": 2
+        },
+        "state": "ANSearching",
+        "bt": "BtIdle",
+        "cap5": false,
+        "disable_already_pending": false,
+        "outcome": "no loss cleanup in this handler branch",
+        "record": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "cancel_flag": 0
+      }
+    ]
+  },
+  "delivery_order": {
+    "007_022_010": [
+      {
+        "case": "manual",
+        "mode": "manual",
+        "action": "none",
+        "result": null,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "lock-only",
+        "mode": "lock",
+        "action": "none",
+        "result": null,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "finalize-in-idle",
+        "mode": "lock",
+        "action": "direct",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "disconnect-in-idle",
+        "mode": "lock",
+        "action": "direct",
+        "result": 5,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "expired-id",
+        "mode": "lock",
+        "action": "missing-id",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 43,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": false,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "busy-other-before-delivery",
+        "mode": "lock",
+        "action": "queued",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": false,
+            "incoming": 42,
+            "active": 43,
+            "alternate": 0,
+            "schedule": "queued",
+            "lookup": null,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "busy-other-delivery-in-idle",
+        "mode": "lock",
+        "action": "queued-and-delivered",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": false,
+            "incoming": 42,
+            "active": 43,
+            "alternate": 0,
+            "schedule": "queued",
+            "lookup": null,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          },
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "delivered-between-auto-and-click",
+        "mode": "lock",
+        "action": "after-auto",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "automatic": "auto-filtered",
+        "first_click": "dial-requested"
+      },
+      {
+        "case": "inconsistent-cap6",
+        "mode": "lock",
+        "action": "direct",
+        "result": 3,
+        "starting_cap6": false,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": false
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": false
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "invalid-bt-subrecord",
+        "mode": "lock",
+        "action": "direct",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": false,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "idle-repeat-while-bt-cancel-pending",
+        "mode": "lock",
+        "action": "repeat-pending-cancel",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "cleaned-but-sequence-active",
+        "mode": "lock",
+        "action": "direct-with-active-target",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 42,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "automatic": "sequence-active",
+        "first_click": "sequence-active"
+      }
+    ],
+    "006_012_003": [
+      {
+        "case": "manual",
+        "mode": "manual",
+        "action": "none",
+        "result": null,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "lock-only",
+        "mode": "lock",
+        "action": "none",
+        "result": null,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "finalize-in-idle",
+        "mode": "lock",
+        "action": "direct",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "disconnect-in-idle",
+        "mode": "lock",
+        "action": "direct",
+        "result": 5,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "expired-id",
+        "mode": "lock",
+        "action": "missing-id",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 43,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": false,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "busy-other-before-delivery",
+        "mode": "lock",
+        "action": "queued",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": false,
+            "incoming": 42,
+            "active": 43,
+            "alternate": 0,
+            "schedule": "queued",
+            "lookup": null,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "busy-other-delivery-in-idle",
+        "mode": "lock",
+        "action": "queued-and-delivered",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": false,
+            "incoming": 42,
+            "active": 43,
+            "alternate": 0,
+            "schedule": "queued",
+            "lookup": null,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          },
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": null,
+        "automatic": "dial-requested",
+        "first_click": null
+      },
+      {
+        "case": "delivered-between-auto-and-click",
+        "mode": "lock",
+        "action": "after-auto",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "automatic": "auto-filtered",
+        "first_click": "dial-requested"
+      },
+      {
+        "case": "inconsistent-cap6",
+        "mode": "lock",
+        "action": "direct",
+        "result": 3,
+        "starting_cap6": false,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": false
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": false
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "invalid-bt-subrecord",
+        "mode": "lock",
+        "action": "direct",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": false,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "idle-repeat-while-bt-cancel-pending",
+        "mode": "lock",
+        "action": "repeat-pending-cancel",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 0,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 3,
+              "cap6_connected": true
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 3,
+          "cap6_connected": true
+        },
+        "automatic": "auto-filtered",
+        "first_click": "already-confirmed"
+      },
+      {
+        "case": "cleaned-but-sequence-active",
+        "mode": "lock",
+        "action": "direct-with-active-target",
+        "result": 3,
+        "starting_cap6": true,
+        "valid_bt": true,
+        "events": [
+          {
+            "idle": true,
+            "incoming": 42,
+            "active": 42,
+            "alternate": 0,
+            "schedule": "direct",
+            "lookup": true,
+            "snapshot": {
+              "device_id": 42,
+              "role2_grade": 1,
+              "cap6_connected": false
+            }
+          }
+        ],
+        "before_auto": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "before_click": {
+          "device_id": 42,
+          "role2_grade": 1,
+          "cap6_connected": false
+        },
+        "automatic": "sequence-active",
+        "first_click": "sequence-active"
+      }
+    ]
+  },
+  "last_active": {
+    "007_022_010": [
+      {
+        "manual_pending": false,
+        "before": 43,
+        "after": 43,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": true
+      },
+      {
+        "manual_pending": true,
+        "before": 43,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": false,
+        "before": 42,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": true,
+        "before": 42,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": false,
+        "before": 0,
+        "after": 0,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": true,
+        "before": 0,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": false,
+        "before": 43,
+        "after": 43,
+        "candidate": 42,
+        "phase": 2,
+        "skip_candidate_here": false
+      }
+    ],
+    "006_012_003": [
+      {
+        "manual_pending": false,
+        "before": 43,
+        "after": 43,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": true
+      },
+      {
+        "manual_pending": true,
+        "before": 43,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": false,
+        "before": 42,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": true,
+        "before": 42,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": false,
+        "before": 0,
+        "after": 0,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": true,
+        "before": 0,
+        "after": 42,
+        "candidate": 42,
+        "phase": 1,
+        "skip_candidate_here": false
+      },
+      {
+        "manual_pending": false,
+        "before": 43,
+        "after": 43,
+        "candidate": 42,
+        "phase": 2,
+        "skip_candidate_here": false
+      }
+    ]
+  },
+  "app215": {
+    "head": "c6111466ecd3728e3f3ef630d85fb6b55a1ad253",
+    "pcap": {
+      "204": {
+        "pcap_sha256": "18c047030d2d9d0597f8bde17daf9e817eee536adf4265c9a576400e44771579",
+        "frames": 70,
+        "get_200_port": [
+          [
+            19,
+            21,
+            36473
+          ]
+        ],
+        "first_main_close_frame_by_stream": {
+          "1": 43
+        },
+        "original_bmw_query_frames": [
+          13,
+          46,
+          48,
+          54
+        ],
+        "own_goodbye_frames": [
+          52,
+          53
+        ],
+        "retired_port_rst_ack": [
+          [
+            56,
+            36473
+          ],
+          [
+            58,
+            36473
+          ]
+        ]
+      },
+      "ship-215": {
+        "pcap_sha256": "b51824fdf3fdecf390bbac81f3181c0efd2ac79bf47fd64634269cff60f5a0a6",
+        "frames": 66,
+        "get_200_port": [
+          [
+            19,
+            21,
+            39519
+          ],
+          [
+            50,
+            52,
+            39519
+          ]
+        ],
+        "first_main_close_frame_by_stream": {
+          "1": 37,
+          "3": 66
+        },
+        "original_bmw_query_frames": [
+          13,
+          38,
+          40,
+          42,
+          44
+        ],
+        "own_goodbye_frames": [],
+        "retired_port_rst_ack": []
+      },
+      "ship-215-dhcp": {
+        "pcap_sha256": "45e0549086c7f2e48cd8edde3a23380aaa1784afa3e2a224f3a455e6e86ded5e",
+        "frames": 97,
+        "get_200_port": [
+          [
+            19,
+            21,
+            36001
+          ],
+          [
+            77,
+            79,
+            36001
+          ]
+        ],
+        "first_main_close_frame_by_stream": {
+          "1": 35,
+          "3": 97
+        },
+        "original_bmw_query_frames": [
+          13,
+          36,
+          38,
+          71
+        ],
+        "own_goodbye_frames": [],
+        "retired_port_rst_ack": [],
+        "same_host_positive_query_answer": [
+          69,
+          71,
+          72
+        ],
+        "query_latency_ms": "3.011000000"
+      },
+      "ship-215-physical": {
+        "pcap_sha256": "639ce81e7c6bfd451ad33c8693401582b581e8376f168bd5d00c94df6217b16f",
+        "frames": 96,
+        "get_200_port": [
+          [
+            25,
+            27,
+            43133
+          ],
+          [
+            78,
+            80,
+            39363
+          ]
+        ],
+        "first_main_close_frame_by_stream": {
+          "1": 43,
+          "4": 96
+        },
+        "original_bmw_query_frames": [
+          19,
+          44,
+          46,
+          70
+        ],
+        "own_goodbye_frames": [],
+        "retired_port_rst_ack": [
+          [
+            73,
+            43133
+          ]
+        ]
+      },
+      "ship-215-edges": {
+        "pcap_sha256": "9c5eb476aa2d9d46ea52e3e898345ddcdb5136758856d1a174b1ed999125d92f",
+        "frames": 114,
+        "get_200_port": [
+          [
+            19,
+            21,
+            42589
+          ],
+          [
+            81,
+            83,
+            45773
+          ]
+        ],
+        "first_main_close_frame_by_stream": {
+          "1": 35,
+          "6": 99
+        },
+        "original_bmw_query_frames": [
+          13,
+          36,
+          40,
+          42,
+          59,
+          75,
+          100
+        ],
+        "own_goodbye_frames": [],
+        "retired_port_rst_ack": [
+          [
+            72,
+            42589
+          ],
+          [
+            74,
+            42589
+          ],
+          [
+            102,
+            45773
+          ],
+          [
+            104,
+            45773
+          ]
+        ],
+        "suspended_get_rst_no_200": [
+          46,
+          48
+        ]
+      }
+    },
+    "loopback": {
+      "classes": {
+        "control": "9b9b365c75a1046ba18ef21831419d47d6a3ab1703967a074e4f339d55506bac",
+        "mailbox": "1a4648f20a62a12e670d00b8d0f098224783ffd044498fb7c89c5f6155119680",
+        "iap2": "789ca5e43530cb80a875c136846e0373fb6b3387e709d404d9e3d898ab411e6e",
+        "trust": "f0ac5205047fc7a040991d73ea41ff1054d13b2246b353f8e4eb4ca5afbfe827"
+      },
+      "fresh": {
+        "http": "HTTP/1.1 200 OK",
+        "tcp_accepted": 1,
+        "invitation_callbacks": 1,
+        "mailbox_receipts": 1,
+        "claimed_receiver": 1122334455
+      },
+      "stale": {
+        "http": null,
+        "tcp_accepted": 1,
+        "invitation_callbacks": 0,
+        "mailbox_receipts": 0,
+        "claimed_receiver": null
+      }
+    },
+    "jvm_directed": 20,
+    "rust_directed": 3,
+    "new_build": false
+  },
+  "vehicle204": {
+    "wifi_sha256": "69d50ffae4220a0e846a7bedee7377bc6c425f4b86ee3789cc72c8a014b623f8",
+    "fin_frame_relative_seconds": {
+      "5060": 29.037621,
+      "5061": 29.038348,
+      "5065": 29.051295
+    },
+    "log_lines": [
+      1840,
+      1841,
+      1842,
+      1843,
+      1844,
+      1858
+    ],
+    "vehicle_ipc": "unobserved"
+  },
+  "idle_link_lost": {
+    "007_022_010": [
+      {
+        "result": 3,
+        "enabled": false,
+        "add_role2_to_link_lost": false
+      },
+      {
+        "result": 3,
+        "enabled": true,
+        "add_role2_to_link_lost": true
+      },
+      {
+        "result": 5,
+        "enabled": false,
+        "add_role2_to_link_lost": false
+      },
+      {
+        "result": 5,
+        "enabled": true,
+        "add_role2_to_link_lost": false
+      }
+    ],
+    "006_012_003": [
+      {
+        "result": 3,
+        "enabled": false,
+        "add_role2_to_link_lost": false
+      },
+      {
+        "result": 3,
+        "enabled": true,
+        "add_role2_to_link_lost": true
+      },
+      {
+        "result": 5,
+        "enabled": false,
+        "add_role2_to_link_lost": false
+      },
+      {
+        "result": 5,
+        "enabled": true,
+        "add_role2_to_link_lost": false
+      }
+    ]
+  },
+  "verification": {
+    "native_sender_argument_variants": 4,
+    "native_delivery_return": 24,
+    "native_last_active": 14,
+    "native_idle_marker": 8,
+    "native_non_idle": 24,
+    "native_receiver_admission": 16,
+    "existing_target_tests": 3,
+    "215_existing_jvm_tests": 20,
+    "215_existing_rust_tests": 3,
+    "scope": "交叉用例存在重叠，各项目不可视为独立实车次数。"
+  },
+  "transport_007": {
+    "kind": "static ELF binding; no live message or reply observed",
+    "wire_address": {
+      "service": "0xb019",
+      "instance": 1,
+      "major": 2,
+      "minor": 0,
+      "method": 3
+    },
+    "request_fields": [
+      "uint16 assigned device ID",
+      "uint8 handler ID",
+      "Role enum",
+      "Results enum"
+    ],
+    "endpoint": "local:de.bmw.infotainment.devicemanager.devicemanagement.DeviceManagement:v2_0:1",
+    "images": {
+      "proxy": {
+        "file": "K:\\code\\carplay-research\\firmware-analysis\\20261117\\donor-mgu22\\ROOT_rootfs\\usr\\lib\\libde.bmw.infotainment.devicemanager.devicemanagement.proxy.someip.so.3.2.3-54.1.1",
+        "sha256": "8c7cab142a2a1936f9eca3c0a2ce3d8ba769ddf6f1b6faa0d78d1e41c5e83481",
+        "sites": {
+          "register_service_instance_version": [
+            [
+              "0xaf38",
+              "c20000f0",
+              "adrp x2, #0x25000"
+            ],
+            [
+              "0xaf3c",
+              "42c01591",
+              "add x2, x2, #0x570"
+            ],
+            [
+              "0xaf5c",
+              "05008052",
+              "mov w5, #0"
+            ],
+            [
+              "0xaf68",
+              "44008052",
+              "mov w4, #2"
+            ],
+            [
+              "0xaf70",
+              "23008052",
+              "mov w3, #1"
+            ],
+            [
+              "0xaf74",
+              "c2fc8912",
+              "mov w2, #-0x4fe7"
+            ],
+            [
+              "0xaf90",
+              "38f7ff97",
+              "bl #0x8c70",
+              "_ZN9CommonAPI6SomeIP17AddressTranslator6insertERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEtthj"
+            ],
+            [
+              "0xb028",
+              "1ef9ff97",
+              "bl #0x94a0",
+              "_ZN9CommonAPI6SomeIP7Factory25registerProxyCreateMethodERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFSt10shared_ptrINS0_5ProxyEERKNS0_7AddressERKSA_INS0_15ProxyConnectionEEE"
+            ]
+          ],
+          "read_typed_arguments": [
+            [
+              "0xed48",
+              "29004079",
+              "ldrh w9, [x1]"
+            ],
+            [
+              "0xed5c",
+              "47004039",
+              "ldrb w7, [x2]"
+            ],
+            [
+              "0xed60",
+              "66204039",
+              "ldrb w6, [x3, #8]"
+            ],
+            [
+              "0xed68",
+              "83204039",
+              "ldrb w3, [x4, #8]"
+            ]
+          ],
+          "construct_method_and_write_payload": [
+            [
+              "0xede4",
+              "22008052",
+              "mov w2, #1"
+            ],
+            [
+              "0xede8",
+              "61008052",
+              "mov w1, #3"
+            ],
+            [
+              "0xedf4",
+              "b3e7ff97",
+              "bl #0x8cc0",
+              "_ZNK9CommonAPI6SomeIP9ProxyBase16createMethodCallEtb"
+            ],
+            [
+              "0xee6c",
+              "9de8ff97",
+              "bl #0x90e0",
+              "_ZN9CommonAPI6SomeIP12OutputStream10writeValueERKtPKNS0_17IntegerDeploymentItEE"
+            ],
+            [
+              "0xefd8",
+              "9ae7ff97",
+              "bl #0x8e40",
+              "_ZN9CommonAPI6SomeIP12OutputStream10writeValueERKhPKNS0_17IntegerDeploymentIhEE"
+            ],
+            [
+              "0xeff8",
+              "1aedff97",
+              "bl #0xa460"
+            ],
+            [
+              "0xf018",
+              "12edff97",
+              "bl #0xa460"
+            ],
+            [
+              "0xf030",
+              "f0e8ff97",
+              "bl #0x93f0",
+              "_ZN9CommonAPI6SomeIP12OutputStream5flushEv"
+            ]
+          ],
+          "available_proxy_connection_indirect_dispatch": [
+            [
+              "0xf1cc",
+              "211840f9",
+              "ldr x1, [x1, #0x30]"
+            ],
+            [
+              "0xf1d0",
+              "20003fd6",
+              "blr x1"
+            ],
+            [
+              "0xf1d8",
+              "60050054",
+              "b.eq #0xf284"
+            ],
+            [
+              "0xf1fc",
+              "001440f9",
+              "ldr x0, [x0, #0x28]"
+            ],
+            [
+              "0xf204",
+              "841840f9",
+              "ldr x4, [x4, #0x30]"
+            ],
+            [
+              "0xf20c",
+              "80003fd6",
+              "blr x4"
+            ]
+          ]
+        },
+        "soname": "libde.bmw.infotainment.devicemanager.devicemanagement.proxy.someip.so.3.2.3-54.1",
+        "relocations": {
+          "0x414d0": "0xed00"
+        }
+      },
+      "stub": {
+        "file": "K:\\code\\carplay-research\\firmware-analysis\\20261117\\donor-mgu22\\ROOT_rootfs\\usr\\lib\\libde.bmw.infotainment.devicemanager.devicemanagement.stub.someip.so.3.2.3-54.1.1",
+        "sha256": "2a7a94096ad2a6de798a47fd890689e143699aaa6dac0a82c3e91a6803cc2fbb",
+        "sites": {
+          "register_service_instance_version_and_factory": [
+            [
+              "0x85a8",
+              "820000d0",
+              "adrp x2, #0x1a000"
+            ],
+            [
+              "0x85ac",
+              "42800791",
+              "add x2, x2, #0x1e0"
+            ],
+            [
+              "0x85cc",
+              "05008052",
+              "mov w5, #0"
+            ],
+            [
+              "0x85d8",
+              "44008052",
+              "mov w4, #2"
+            ],
+            [
+              "0x85e0",
+              "23008052",
+              "mov w3, #1"
+            ],
+            [
+              "0x85e4",
+              "c2fc8912",
+              "mov w2, #-0x4fe7"
+            ],
+            [
+              "0x8600",
+              "44faff97",
+              "bl #0x6f10",
+              "_ZN9CommonAPI6SomeIP17AddressTranslator6insertERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEtthj"
+            ],
+            [
+              "0x8684",
+              "42b01991",
+              "add x2, x2, #0x66c"
+            ],
+            [
+              "0x8698",
+              "32fbff97",
+              "bl #0x7360",
+              "_ZN9CommonAPI6SomeIP7Factory31registerStubAdapterCreateMethodERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFSt10shared_ptrINS0_11StubAdapterEERKNS0_7AddressERKSA_INS0_15ProxyConnectionEERKSA_INS_8StubBaseEEE"
+            ],
+            [
+              "0x9744",
+              "57fdff97",
+              "bl #0x8ca0"
+            ]
+          ],
+          "construct_method_dispatcher": [
+            [
+              "0x8e4c",
+              "7ca20391",
+              "add x28, x19, #0xe8"
+            ],
+            [
+              "0x8e90",
+              "41010090",
+              "adrp x1, #0x30000"
+            ],
+            [
+              "0x8e94",
+              "21c02191",
+              "add x1, x1, #0x870"
+            ],
+            [
+              "0x8e98",
+              "617600f9",
+              "str x1, [x19, #0xe8]"
+            ],
+            [
+              "0x8ec4",
+              "050480d2",
+              "mov x5, #0x20"
+            ],
+            [
+              "0x8ed4",
+              "210080d2",
+              "mov x1, #1"
+            ],
+            [
+              "0x8f18",
+              "65861ba9",
+              "stp x5, x1, [x19, #0x1b8]"
+            ]
+          ],
+          "bind_key_3_to_dispatcher": [
+            [
+              "0x9188",
+              "69008052",
+              "mov w9, #3"
+            ],
+            [
+              "0x91f4",
+              "e9830079",
+              "strh w9, [sp, #0x40]"
+            ],
+            [
+              "0x91f8",
+              "fc2700f9",
+              "str x28, [sp, #0x48]"
+            ],
+            [
+              "0x91fc",
+              "b9fdff97",
+              "bl #0x88e0"
+            ]
+          ],
+          "request_decode_in_parameter_order": [
+            [
+              "0x15d88",
+              "5efeff97",
+              "bl #0x15700"
+            ],
+            [
+              "0x15748",
+              "06c6ff97",
+              "bl #0x6f60",
+              "_ZNK9CommonAPI6SomeIP7Message13isRequestTypeEv"
+            ],
+            [
+              "0x157cc",
+              "4dc7ff97",
+              "bl #0x7500",
+              "_ZN9CommonAPI6SomeIP11InputStream9readValueERtPKNS0_17IntegerDeploymentItEE"
+            ],
+            [
+              "0x158b8",
+              "02c6ff97",
+              "bl #0x70c0",
+              "_ZN9CommonAPI6SomeIP11InputStream9readValueERhPKNS0_17IntegerDeploymentIhEE"
+            ],
+            [
+              "0x158d8",
+              "2ad0ff97",
+              "bl #0x9980"
+            ],
+            [
+              "0x158f8",
+              "22d0ff97",
+              "bl #0x9980"
+            ]
+          ],
+          "invoke_bound_stub_member": [
+            [
+              "0x15a68",
+              "7c0a4da9",
+              "ldp x28, x2, [x19, #0xd0]"
+            ],
+            [
+              "0x15a70",
+              "820b0037",
+              "tbnz w2, #0, #0x15be0"
+            ],
+            [
+              "0x15be0",
+              "e20240f9",
+              "ldr x2, [x23]"
+            ],
+            [
+              "0x15be4",
+              "5c687cf8",
+              "ldr x28, [x2, x28]"
+            ],
+            [
+              "0x15b34",
+              "80033fd6",
+              "blr x28"
+            ]
+          ]
+        },
+        "soname": "libde.bmw.infotainment.devicemanager.devicemanagement.stub.someip.so.3.2.3-54.1",
+        "relocations": {
+          "0x30868": "0x314a0",
+          "0x314a8": "0x1b6d0",
+          "0x30880": "0x15d20"
+        },
+        "dispatcher_rtti_name": "N9CommonAPI6SomeIP29MethodWithReplyStubDispatcherIN2v22de3bmw12infotainment13devicemanager16devicemanagement20DeviceManagementStubESt5tupleIJthN2v12de3bmw12infotainment13devicemanager18devicemanagertypes5Types4RoleENSG_7ResultsEEES9_IJSI_EES9_IJNS0_17IntegerDeploymentItEENSL_IhEENS0_21EnumerationDeploymentIhEESP_EEJS9_IJSP_EEEEE"
+      },
+      "devicemanager": {
+        "file": "devicemanager",
+        "sha256": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060",
+        "sites": {
+          "stub_impl_forwards_to_frontend": [
+            [
+              "0xfcb284",
+              "3f2303d5",
+              "paciasp "
+            ],
+            [
+              "0xfcb3d4",
+              "e30300aa",
+              "mov x3, x0"
+            ],
+            [
+              "0xfcb3d8",
+              "e203162a",
+              "mov w2, w22"
+            ],
+            [
+              "0xfcb3dc",
+              "e13f4079",
+              "ldrh w1, [sp, #0x1e]"
+            ],
+            [
+              "0xfcb3e4",
+              "4ea0ff97",
+              "bl #0xfb351c"
+            ]
+          ]
+        },
+        "needed": [
+          "libde.bmw.infotainment.devicemanager.devicemanagement.stub.someip.so.3.2.3-54.1",
+          "libde.bmw.infotainment.devicemanager.devicemanagement.proxy.someip.so.3.2.3-54.1"
+        ],
+        "relocations": {
+          "0x1d72ed8": "0x1d73660",
+          "0x1d72f00": "0xfcb284"
+        },
+        "dynamic_symbols": {
+          "0xfb351c": "_ZN24DeviceManagementFrontend16connectionStatusEthN2v12de3bmw12infotainment13devicemanager18devicemanagertypes5Types4RoleENS6_7ResultsESt8functionIFvN12connectivity5types14CommandResultsEEE",
+          "0xfcb284": "_ZN2v22de3bmw12infotainment13devicemanager16devicemanagement24DeviceManagementStubImpl16connectionStatusESt10shared_ptrIN9CommonAPI8ClientIdEEthN2v12de3bmw12infotainment13devicemanager18devicemanagertypes5Types4RoleENSG_7ResultsESt8functionIFvSI_EE",
+          "0x1d72d90": "_ZTVN2v22de3bmw12infotainment13devicemanager16devicemanagement24DeviceManagementStubImplE"
+        }
+      },
+      "carplay": {
+        "file": "carplay",
+        "sha256": "40e6fa6e09222add968aa4f6743033c14adb12afaf1501ec20a7a339ad1fec1a",
+        "sites": {
+          "create_proxy_to_status_dispatch": [
+            [
+              "0x3b4cf0",
+              "ac23f397",
+              "bl #0x7dba0",
+              "_ZN9CommonAPI7Runtime11createProxyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_St10shared_ptrINS_15MainLoopContextEE"
+            ],
+            [
+              "0x3b898c",
+              "e0003fd6",
+              "blr x7"
+            ],
+            [
+              "0x3b5f68",
+              "80033fd6",
+              "blr x28"
+            ]
+          ]
+        },
+        "needed": [
+          "libde.bmw.infotainment.devicemanager.devicemanagement.proxy.someip.so.3.2.3-54.1"
+        ],
+        "relocations": {}
+      }
+    },
+    "006_needed": {
+      "carplay": [
+        "libde.bmw.infotainment.devicemanager.devicemanagement.proxy.someip.so.3.2.3-48.4"
+      ],
+      "devicemanager": [
+        "libde.bmw.infotainment.devicemanager.devicemanagement.stub.someip.so.3.2.3-48.4",
+        "libde.bmw.infotainment.devicemanager.devicemanagement.proxy.someip.so.3.2.3-48.4"
+      ]
+    },
+    "006_limit": "The generated 48.4 pair was not independently inspected. The 007 method ID is verified only for the matched 54.1 pair."
+  }
+}
