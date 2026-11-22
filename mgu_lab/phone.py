@@ -56,7 +56,7 @@ class Phone:
 
 
 @contextmanager
-def production_phone(repo, *, check_samples=True):
+def production_phone(repo, *, check_samples=True, jvm_options=()):
     replay = repo / "tools/bmw-offline-replay"
     compiled = replay / "compiled"
     tests = repo / "app/build/tmp/kotlin-classes/debugUnitTest"
@@ -77,7 +77,7 @@ def production_phone(repo, *, check_samples=True):
         subprocess.run([jdk / "javac", "-encoding", "UTF-8", "-cp", classpath, "-d", tmp,
                         source, source.with_name("BluetoothSession.java")],
                        check=True, timeout=45)
-        cmd = [str(jdk / "java"), "-cp", classpath, "PhonePeer"]
+        cmd = [str(jdk / "java"), *jvm_options, "-cp", classpath, "PhonePeer"]
         manifest = {"class_sha256": hashes, "historical_bluetooth_samples": None}
         ident = compiled / "bluetooth-ident.tsv"
         proof_dir = compiled / "mfi"

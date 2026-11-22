@@ -1,0 +1,2663 @@
+{
+  "schema": 1,
+  "time_zone": "Asia/Shanghai",
+  "window_bounds": "[start,end)",
+  "sources": {
+    "a15": {
+      "file": "bmw-v15-search-only-20261116/bluetooth/bt_hci_20261116_004701_d.complete.btsnoop",
+      "sha256": "d73753111a65b4487c3d31c8a0d192f5d48e921e9d2bb328cd08aeccc29d86d8",
+      "frames": 65536,
+      "first_epoch": 1794761221.519324,
+      "last_epoch": 1794762462.037271,
+      "raw_epoch_minus_seconds": 28800
+    },
+    "b15": {
+      "file": "bmw-v15-search-only-20261116/bluetooth/bt_hci_20261116_010742_d.complete.btsnoop",
+      "sha256": "fcf8257d28bea9d174a8bf6eb9645c1406b8f3de4f7e4ef8d4257f24c95f5d07",
+      "frames": 44475,
+      "first_epoch": 1794762462.037791,
+      "last_epoch": 1794763405.10101,
+      "raw_epoch_minus_seconds": 28800
+    },
+    "b17": {
+      "file": "bmw-v17-vehicle-20261117/bluetooth/bt_hci_20261117_005905_d.complete.btsnoop",
+      "sha256": "6dd2e41df8ad551a496ddce598a8a711e0d54af07d086d668f589763fac7fa15",
+      "frames": 20786,
+      "first_epoch": 1794848345.68071,
+      "last_epoch": 1794849248.241408,
+      "raw_epoch_minus_seconds": 28800
+    },
+    "bt204": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/bluetooth/hci-279268.cfa",
+      "sha256": "5a8129b0521c9077aca0785d28f8301cd74b5492d0bf0f2e9070e50d52aa88a9",
+      "frames": 10176,
+      "first_epoch": 1795349092.558496,
+      "last_epoch": 1795349571.115056,
+      "raw_epoch_minus_seconds": 28800
+    },
+    "entry": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/wifi/entry.pcap0",
+      "sha256": "1bfe55516c9192934fedb7ee08b47e7e9118f6ec168cd904d6600667eb3f56d4",
+      "frames": 4303,
+      "first_epoch": 1795349354.249395,
+      "last_epoch": 1795349570.519862,
+      "raw_epoch_minus_seconds": 0
+    },
+    "baseline": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/wifi/baseline-pcap0",
+      "sha256": "9e6265f5bf18724bd7bb5e4172e3cb762a98943a573dbcbd66c6f23036e6a911",
+      "frames": 313,
+      "first_epoch": 1795349356.91913,
+      "last_epoch": 1795349434.556498,
+      "raw_epoch_minus_seconds": 0
+    },
+    "return": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/wifi/wifi.pcap0",
+      "sha256": "69d50ffae4220a0e846a7bedee7377bc6c425f4b86ee3789cc72c8a014b623f8",
+      "frames": 5706,
+      "first_epoch": 1795349435.000434,
+      "last_epoch": 1795349569.65215,
+      "raw_epoch_minus_seconds": 0
+    },
+    "ibt": {
+      "file": "iphone-20261115-vehicle/manual-logs/selected/logs/Bluetooth/bluetoothd-hci-latest.pklg",
+      "sha256": "4c5c37f31ecd1a326a6c5be1c82e03f1def0ed0af35aa97aedd4e587584d34f0",
+      "frames": 34782,
+      "first_epoch": 1793814851.416,
+      "last_epoch": 1794722116.589,
+      "raw_epoch_minus_seconds": 28800
+    },
+    "iprev": {
+      "file": "iPhone抓包数据/captures/bmw-manual-20261115-134254.pcapng",
+      "sha256": "4b23467f7d31276e5d214bbb89ccfe2a184a7a13a67ee2ffda3e196985d47046",
+      "frames": 4001,
+      "first_epoch": 1794721383.758632,
+      "last_epoch": 1794721392.344348,
+      "raw_epoch_minus_seconds": 0
+    },
+    "iauto": {
+      "file": "iPhone抓包数据/captures/自动连接/bmw-auto-20261115-134621.pcapng",
+      "sha256": "ed07be4e9da48edc8572dcb2029e854a23e81b60c02bb9053bc8418dcd4bafec",
+      "frames": 4109,
+      "first_epoch": 1794721583.542006,
+      "last_epoch": 1794721617.991272,
+      "raw_epoch_minus_seconds": 0
+    },
+    "app17": {
+      "file": "bmw-v17-vehicle-20261117/hypercar-session.log",
+      "sha256": "8677df9de15867575978f75d7c3f13601bc35153bad9263b32ee4ea1835728ff",
+      "first_epoch": 1794847298.768,
+      "last_epoch": 1794849046.794,
+      "first_timestamp_line": 1,
+      "last_timestamp_line": 2345
+    },
+    "bt14": {
+      "file": "iphone-auto-20261114/nov14/selected/logs/Bluetooth/bluetoothd-hci-latest.pklg",
+      "sha256": "391037099ece88e3081146f1465c50177a36e58b913055c26580c1475e524b93",
+      "frames": 4146,
+      "raw_epoch_minus_seconds": 28800,
+      "first_epoch": 1794664048.233,
+      "last_epoch": 1794664800.884
+    },
+    "app15": {
+      "file": "bmw-v15-search-only-20261116/hypercar-session.log",
+      "sha256": "ba6adabef56bd09cbb34b1ce7bddc61119029d29f45bc4801ec195b00ea380aa"
+    },
+    "app204": {
+      "file": "bmw-204-vehicle-20261122-201251/raw/app/hypercar-session.log",
+      "sha256": "974ee1d9448d5c2e2d2c747a1b9fb4923aefe75b04e174a0b6b2bfb4dd57f61e"
+    },
+    "ios14": {
+      "file": "iphone-auto-20261114/nov14-unified/selected.jsonl",
+      "sha256": "818dc85c48bbeeed1c65188a8ab1f1068cae013d6e0d437bbd395f4a39fec810"
+    },
+    "ios15": {
+      "file": "iphone-20261115-vehicle/auto-logs/unified/selected.jsonl",
+      "sha256": "35b6a891f1ce796de70a3a2bfaac8797d8a3a729860b77c017e93e5dd8721150"
+    }
+  },
+  "windows": {
+    "v15_first": {
+      "previous_or_current_ending": "unknown",
+      "operation": "first_list",
+      "reported_outcome": "failure",
+      "local_window": [
+        "2026-11-16T01:05:27.000+08:00",
+        "2026-11-16T01:06:35.000+08:00"
+      ],
+      "coverage": {
+        "hci": "a15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 0,
+        "rfcomm_open": 2,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "a15": {
+          "kind": "rfcomm_open",
+          "frame": 55541
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "source": "a15",
+          "frame": 53412,
+          "time_epoch": 1794762327.834518,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "a15",
+          "frame": 53415,
+          "time_epoch": 1794762327.839789,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 53542,
+          "time_epoch": 1794762328.081491,
+          "direction": "phone_to_car",
+          "request_frame": 53541,
+          "source": "a15"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 9320,
+          "time_epoch": 1794762330.097,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "a15",
+          "frame": 55225,
+          "time_epoch": 1794762339.761978,
+          "direction": "car_to_phone",
+          "channel": 4
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "a15",
+          "frame": 55541,
+          "time_epoch": 1794762341.761943,
+          "direction": "car_to_phone",
+          "channel": 5
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 9347,
+          "time_epoch": 1794762343.197,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "a15",
+          "frame": 55837,
+          "time_epoch": 1794762343.620834,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 9359,
+          "time_epoch": 1794762358.322,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 9364,
+          "time_epoch": 1794762362.363,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 9380,
+          "time_epoch": 1794762373.472,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 9387,
+          "time_epoch": 1794762388.63,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 9392,
+          "time_epoch": 1794762393.681,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "v15_search": {
+      "previous_or_current_ending": "unknown",
+      "operation": "search_then_list",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-16T01:06:35.000+08:00",
+        "2026-11-16T01:06:45.000+08:00"
+      ],
+      "coverage": {
+        "hci": "a15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 0,
+        "app_get": 1,
+        "app_receipt": 1
+      },
+      "last_selected_car_frame_by_source": {
+        "a15": {
+          "kind": "rfcomm_open",
+          "frame": 56435
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "source": "a15",
+          "frame": 56267,
+          "time_epoch": 1794762395.031342,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "a15",
+          "frame": 56273,
+          "time_epoch": 1794762395.064781,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "a15",
+          "frame": 56351,
+          "time_epoch": 1794762395.233119,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "a15",
+          "frame": 56435,
+          "time_epoch": 1794762395.393089,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 56459,
+          "time_epoch": 1794762395.412011,
+          "direction": "phone_to_car",
+          "request_frame": 56458,
+          "source": "a15"
+        },
+        {
+          "kind": "app_get",
+          "source": "app15",
+          "line": 9541,
+          "time_epoch": 1794762396.25,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_receipt",
+          "source": "app15",
+          "line": 9543,
+          "time_epoch": 1794762396.254,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "v15_manual_first": {
+      "previous_or_current_ending": "manual",
+      "operation": "teardown",
+      "reported_outcome": null,
+      "local_window": [
+        "2026-11-16T01:07:39.250+08:00",
+        "2026-11-16T01:07:41.900+08:00"
+      ],
+      "coverage": {
+        "hci": "a15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 0,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "a15": {
+          "kind": "rfcomm_open",
+          "frame": 65336
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "app_eof",
+          "source": "app15",
+          "line": 9953,
+          "time_epoch": 1794762459.262,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_eof",
+          "source": "app15",
+          "line": 9954,
+          "time_epoch": 1794762459.283,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "event_channel_closed",
+          "source": "app15",
+          "line": 9955,
+          "time_epoch": 1794762459.285,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_skip_teardown",
+          "source": "app15",
+          "line": 9968,
+          "time_epoch": 1794762459.292,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "a15",
+          "frame": 65176,
+          "time_epoch": 1794762459.296301,
+          "direction": "phone_to_car",
+          "channel": 25
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "a15",
+          "frame": 65207,
+          "time_epoch": 1794762459.532809,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "car_acl_request",
+          "source": "a15",
+          "frame": 65225,
+          "time_epoch": 1794762460.954404,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "a15",
+          "frame": 65230,
+          "time_epoch": 1794762460.959566,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "a15",
+          "frame": 65336,
+          "time_epoch": 1794762461.165457,
+          "direction": "car_to_phone",
+          "channel": 3
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 65370,
+          "time_epoch": 1794762461.182397,
+          "direction": "phone_to_car",
+          "request_frame": 65369,
+          "source": "a15"
+        }
+      ],
+      "car_internal": null
+    },
+    "v15_near_return": {
+      "previous_or_current_ending": "manual",
+      "operation": "list_near_car",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-16T01:08:29.000+08:00",
+        "2026-11-16T01:08:35.000+08:00"
+      ],
+      "coverage": {
+        "hci": "b15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 0,
+        "app_get": 1,
+        "app_receipt": 1
+      },
+      "last_selected_car_frame_by_source": {
+        "b15": {
+          "kind": "rfcomm_open",
+          "frame": 5260
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "source": "b15",
+          "frame": 5147,
+          "time_epoch": 1794762510.553791,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "b15",
+          "frame": 5152,
+          "time_epoch": 1794762510.562165,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "b15",
+          "frame": 5224,
+          "time_epoch": 1794762510.680455,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "b15",
+          "frame": 5260,
+          "time_epoch": 1794762510.73168,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "app_get",
+          "source": "app15",
+          "line": 10720,
+          "time_epoch": 1794762511.537,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_receipt",
+          "source": "app15",
+          "line": 10722,
+          "time_epoch": 1794762511.541,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "v15_manual": {
+      "previous_or_current_ending": "manual",
+      "operation": "teardown",
+      "reported_outcome": null,
+      "local_window": [
+        "2026-11-16T01:09:33.400+08:00",
+        "2026-11-16T01:09:42.000+08:00"
+      ],
+      "coverage": {
+        "hci": "b15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 3,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "b15": {
+          "kind": "rfcomm_open",
+          "frame": 15066
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "app_eof",
+          "source": "app15",
+          "line": 11120,
+          "time_epoch": 1794762573.46,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_eof",
+          "source": "app15",
+          "line": 11121,
+          "time_epoch": 1794762573.471,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "event_channel_closed",
+          "source": "app15",
+          "line": 11122,
+          "time_epoch": 1794762573.471,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_skip_teardown",
+          "source": "app15",
+          "line": 11131,
+          "time_epoch": 1794762573.475,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "b15",
+          "frame": 13669,
+          "time_epoch": 1794762573.478195,
+          "direction": "phone_to_car",
+          "channel": 25
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "b15",
+          "frame": 13695,
+          "time_epoch": 1794762573.628361,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "car_acl_request",
+          "source": "b15",
+          "frame": 13714,
+          "time_epoch": 1794762575.196052,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "b15",
+          "frame": 13717,
+          "time_epoch": 1794762575.200667,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "b15",
+          "frame": 13823,
+          "time_epoch": 1794762575.34157,
+          "direction": "car_to_phone",
+          "channel": 3
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 13859,
+          "time_epoch": 1794762575.359664,
+          "direction": "phone_to_car",
+          "request_frame": 13857,
+          "source": "b15"
+        },
+        {
+          "kind": "cafe",
+          "source": "b15",
+          "frame": 14520,
+          "time_epoch": 1794762578.456768,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "b15",
+          "frame": 14531,
+          "time_epoch": 1794762578.471632,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "b15",
+          "frame": 15066,
+          "time_epoch": 1794762581.784287,
+          "direction": "car_to_phone",
+          "channel": 4
+        }
+      ],
+      "car_internal": null
+    },
+    "v15_manual_return": {
+      "previous_or_current_ending": "manual",
+      "operation": "walk_away_then_list",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-16T01:10:30.000+08:00",
+        "2026-11-16T01:10:49.000+08:00"
+      ],
+      "coverage": {
+        "hci": "b15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 2,
+        "acl_connected": 2,
+        "cafe": 2,
+        "rfcomm_open": 2,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": 1,
+        "app_receipt": 1
+      },
+      "last_selected_car_frame_by_source": {
+        "b15": {
+          "kind": "rfcomm_open",
+          "frame": 17798
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "source": "b15",
+          "frame": 15563,
+          "time_epoch": 1794762631.833775,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "b15",
+          "frame": 15567,
+          "time_epoch": 1794762631.839867,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 15688,
+          "time_epoch": 1794762632.069437,
+          "direction": "phone_to_car",
+          "request_frame": 15687,
+          "source": "b15"
+        },
+        {
+          "kind": "cafe",
+          "source": "b15",
+          "frame": 16031,
+          "time_epoch": 1794762633.541997,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "b15",
+          "frame": 16057,
+          "time_epoch": 1794762633.561966,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 11487,
+          "time_epoch": 1794762633.968,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "b15",
+          "frame": 17613,
+          "time_epoch": 1794762642.738235,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "b15",
+          "frame": 17638,
+          "time_epoch": 1794762642.928404,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "car_acl_request",
+          "source": "b15",
+          "frame": 17652,
+          "time_epoch": 1794762643.687117,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "b15",
+          "frame": 17658,
+          "time_epoch": 1794762643.712247,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "b15",
+          "frame": 17745,
+          "time_epoch": 1794762644.014689,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "b15",
+          "frame": 17798,
+          "time_epoch": 1794762644.207372,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 17826,
+          "time_epoch": 1794762644.266613,
+          "direction": "phone_to_car",
+          "request_frame": 17824,
+          "source": "b15"
+        },
+        {
+          "kind": "app_get",
+          "source": "app15",
+          "line": 11910,
+          "time_epoch": 1794762645.034,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_receipt",
+          "source": "app15",
+          "line": 11912,
+          "time_epoch": 1794762645.036,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "v15_lock": {
+      "previous_or_current_ending": "direct_lock",
+      "operation": "teardown_and_return_list",
+      "reported_outcome": "failure",
+      "local_window": [
+        "2026-11-16T01:11:55.650+08:00",
+        "2026-11-16T01:15:00.000+08:00"
+      ],
+      "coverage": {
+        "hci": "b15",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 0,
+        "acl_connected": 0,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {},
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "app_eof",
+          "source": "app15",
+          "line": 12309,
+          "time_epoch": 1794762715.668,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_eof",
+          "source": "app15",
+          "line": 12310,
+          "time_epoch": 1794762715.686,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "event_channel_closed",
+          "source": "app15",
+          "line": 12311,
+          "time_epoch": 1794762715.687,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_skip_teardown",
+          "source": "app15",
+          "line": 12321,
+          "time_epoch": 1794762715.698,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "b15",
+          "frame": 27361,
+          "time_epoch": 1794762715.703886,
+          "direction": "phone_to_car",
+          "channel": 25
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "b15",
+          "frame": 27390,
+          "time_epoch": 1794762715.853656,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 12366,
+          "time_epoch": 1794762716.717,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12400,
+          "time_epoch": 1794762731.846,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12405,
+          "time_epoch": 1794762746.969,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 12410,
+          "time_epoch": 1794762747.979,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12414,
+          "time_epoch": 1794762748.332,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 12445,
+          "time_epoch": 1794762791.144,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12475,
+          "time_epoch": 1794762806.308,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12485,
+          "time_epoch": 1794762821.453,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 12492,
+          "time_epoch": 1794762822.465,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12503,
+          "time_epoch": 1794762836.574,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12524,
+          "time_epoch": 1794762852.682,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_listener",
+          "source": "app15",
+          "line": 12529,
+          "time_epoch": 1794762853.723,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_no_invite",
+          "source": "app15",
+          "line": 12535,
+          "time_epoch": 1794762854.881,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "v204_first": {
+      "previous_or_current_ending": "unknown",
+      "operation": "auto_and_first_list_before_first_projection",
+      "reported_outcome": "failure",
+      "local_window": [
+        "2026-11-22T20:09:52.000+08:00",
+        "2026-11-22T20:10:31.000+08:00"
+      ],
+      "coverage": {
+        "hci": "bt204",
+        "discovery_tcp": "entry",
+        "control_http": "baseline",
+        "phone_log": "app204"
+      },
+      "counts": {
+        "ctrl_ptr": 5,
+        "srv": 5,
+        "syn": 0,
+        "reset": 0,
+        "get": 0,
+        "ok_200": 0,
+        "phone_acl_create": 1,
+        "car_acl_request": 0,
+        "acl_connected": 1,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 1,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "entry": {
+          "kind": "ctrl_ptr",
+          "frame": 1527
+        }
+      },
+      "control_syn_ports_checked": [
+        33697,
+        43593
+      ],
+      "events": [
+        {
+          "kind": "app_listener",
+          "source": "app204",
+          "line": 1040,
+          "time_epoch": 1795349392.909,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "phone_acl_create",
+          "source": "bt204",
+          "frame": 4919,
+          "time_epoch": 1795349393.60821,
+          "direction": "phone_to_car"
+        },
+        {
+          "kind": "srv",
+          "frame": 655,
+          "time_epoch": 1795349393.773632,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 656,
+          "time_epoch": 1795349393.774313,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 693,
+          "time_epoch": 1795349394.775538,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 694,
+          "time_epoch": 1795349394.776344,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "bt204",
+          "frame": 5000,
+          "time_epoch": 1795349395.769494,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "phone_disconnect_command",
+          "source": "bt204",
+          "frame": 5554,
+          "time_epoch": 1795349399.877339,
+          "direction": "phone_host_to_controller",
+          "reason": "0x13"
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "bt204",
+          "frame": 5571,
+          "time_epoch": 1795349400.037617,
+          "direction": "phone_controller_to_host",
+          "reason": "0x22"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 849,
+          "time_epoch": 1795349400.562466,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 993,
+          "time_epoch": 1795349402.572622,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 997,
+          "time_epoch": 1795349402.582912,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 1079,
+          "time_epoch": 1795349403.671139,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 1407,
+          "time_epoch": 1795349406.677844,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 1527,
+          "time_epoch": 1795349415.69562,
+          "direction": "car_to_network",
+          "source": "entry"
+        }
+      ],
+      "car_internal": null
+    },
+    "v204_add": {
+      "previous_or_current_ending": "unknown",
+      "operation": "add_device",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-22T20:10:31.000+08:00",
+        "2026-11-22T20:10:34.500+08:00"
+      ],
+      "coverage": {
+        "hci": "bt204",
+        "discovery_tcp": "entry",
+        "control_http": "baseline",
+        "phone_log": "app204"
+      },
+      "counts": {
+        "ctrl_ptr": 0,
+        "srv": 2,
+        "syn": 1,
+        "reset": 0,
+        "get": 1,
+        "ok_200": 1,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 0,
+        "app_get": 1,
+        "app_receipt": 1
+      },
+      "last_selected_car_frame_by_source": {
+        "bt204": {
+          "kind": "rfcomm_open",
+          "frame": 6983
+        },
+        "entry": {
+          "kind": "syn",
+          "frame": 1824
+        },
+        "baseline": {
+          "kind": "get",
+          "frame": 101
+        }
+      },
+      "control_syn_ports_checked": [
+        33697,
+        43593
+      ],
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "source": "bt204",
+          "frame": 6875,
+          "time_epoch": 1795349431.608836,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "bt204",
+          "frame": 6879,
+          "time_epoch": 1795349431.615401,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "bt204",
+          "frame": 6947,
+          "time_epoch": 1795349431.696334,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "bt204",
+          "frame": 6983,
+          "time_epoch": 1795349431.74626,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 7007,
+          "time_epoch": 1795349431.764546,
+          "direction": "phone_to_car",
+          "request_frame": 7006,
+          "source": "bt204"
+        },
+        {
+          "kind": "syn",
+          "frame": 1824,
+          "time_epoch": 1795349432.462495,
+          "direction": "car_to_phone",
+          "port": 43593,
+          "stream": 400,
+          "source": "entry"
+        },
+        {
+          "kind": "get",
+          "frame": 101,
+          "time_epoch": 1795349432.467965,
+          "direction": "car_to_phone",
+          "port": 43593,
+          "stream": 1,
+          "source": "baseline"
+        },
+        {
+          "kind": "app_get",
+          "source": "app204",
+          "line": 1316,
+          "time_epoch": 1795349432.47,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_receipt",
+          "source": "app204",
+          "line": 1319,
+          "time_epoch": 1795349432.472,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "ok_200",
+          "frame": 105,
+          "time_epoch": 1795349432.473098,
+          "direction": "phone_to_car",
+          "port": 43593,
+          "stream": 1,
+          "request_frame": 101,
+          "source": "baseline"
+        },
+        {
+          "kind": "srv",
+          "frame": 1829,
+          "time_epoch": 1795349432.633184,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 1830,
+          "time_epoch": 1795349432.633931,
+          "direction": "phone_to_network",
+          "port": 43593,
+          "source": "entry"
+        }
+      ],
+      "car_internal": null
+    },
+    "v204_handoff": {
+      "previous_or_current_ending": null,
+      "operation": "bluetooth_handoff_while_projecting",
+      "reported_outcome": null,
+      "local_window": [
+        "2026-11-22T20:10:34.500+08:00",
+        "2026-11-22T20:10:36.000+08:00"
+      ],
+      "coverage": {
+        "hci": "bt204",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app204"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 0,
+        "acl_connected": 0,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "bt204": {
+          "kind": "rfcomm_disc",
+          "frame": 7539
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "rfcomm_disc",
+          "source": "bt204",
+          "frame": 7539,
+          "time_epoch": 1795349435.035573,
+          "direction": "car_to_phone",
+          "channel": 25
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "bt204",
+          "frame": 7561,
+          "time_epoch": 1795349435.133952,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        }
+      ],
+      "car_internal": null
+    },
+    "v204_teardown": {
+      "previous_or_current_ending": "direct_lock",
+      "operation": "teardown",
+      "reported_outcome": null,
+      "local_window": [
+        "2026-11-22T20:11:03.000+08:00",
+        "2026-11-22T20:11:05.000+08:00"
+      ],
+      "coverage": {
+        "hci": "bt204",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "app204",
+        "media_tcp": "return"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 0,
+        "acl_connected": 0,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 0,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "return": {
+          "kind": "first_observed_tcp_close",
+          "frame": 5065
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "app_eof",
+          "source": "app204",
+          "line": 1840,
+          "time_epoch": 1795349464.038,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "first_observed_tcp_close",
+          "source": "return",
+          "frame": 5060,
+          "time_epoch": 1795349464.038055,
+          "direction": "car_to_phone",
+          "role": "main",
+          "port": 7000,
+          "endpoint_app_line": 1340,
+          "stream": 1,
+          "flags": "0x0011"
+        },
+        {
+          "kind": "first_observed_tcp_close",
+          "source": "return",
+          "frame": 5061,
+          "time_epoch": 1795349464.038782,
+          "direction": "car_to_phone",
+          "role": "video",
+          "port": 6030,
+          "endpoint_app_line": 1468,
+          "stream": 2,
+          "flags": "0x0011"
+        },
+        {
+          "kind": "first_observed_tcp_close",
+          "source": "return",
+          "frame": 5065,
+          "time_epoch": 1795349464.051729,
+          "direction": "car_to_phone",
+          "role": "events",
+          "port": 5001,
+          "endpoint_app_line": 1392,
+          "stream": 0,
+          "flags": "0x0011"
+        },
+        {
+          "kind": "app_eof",
+          "source": "app204",
+          "line": 1842,
+          "time_epoch": 1795349464.052,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "event_channel_closed",
+          "source": "app204",
+          "line": 1844,
+          "time_epoch": 1795349464.053,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "app_skip_teardown",
+          "source": "app204",
+          "line": 1858,
+          "time_epoch": 1795349464.065,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "v204_return": {
+      "previous_or_current_ending": "direct_lock",
+      "operation": "return_auto_and_list",
+      "reported_outcome": "failure",
+      "local_window": [
+        "2026-11-22T20:12:17.000+08:00",
+        "2026-11-22T20:12:49.650+08:00"
+      ],
+      "coverage": {
+        "hci": "bt204",
+        "discovery_tcp": "entry",
+        "control_http": "return",
+        "phone_log": "app204"
+      },
+      "counts": {
+        "ctrl_ptr": 5,
+        "srv": 5,
+        "syn": 0,
+        "reset": 0,
+        "get": 0,
+        "ok_200": 0,
+        "phone_acl_create": 1,
+        "car_acl_request": 0,
+        "acl_connected": 1,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 0,
+        "phone_disconnect_command": 1,
+        "acl_disconnect": 1,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {
+        "entry": {
+          "kind": "ctrl_ptr",
+          "frame": 4188
+        }
+      },
+      "control_syn_ports_checked": [
+        33697,
+        43593
+      ],
+      "events": [
+        {
+          "kind": "app_listener",
+          "source": "app204",
+          "line": 1879,
+          "time_epoch": 1795349538.026,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "phone_acl_create",
+          "source": "bt204",
+          "frame": 8310,
+          "time_epoch": 1795349538.760755,
+          "direction": "phone_to_car"
+        },
+        {
+          "kind": "srv",
+          "frame": 3540,
+          "time_epoch": 1795349538.909509,
+          "direction": "phone_to_network",
+          "port": 33697,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 3541,
+          "time_epoch": 1795349538.911011,
+          "direction": "phone_to_network",
+          "port": 33697,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 3561,
+          "time_epoch": 1795349539.909876,
+          "direction": "phone_to_network",
+          "port": 33697,
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 3562,
+          "time_epoch": 1795349539.910899,
+          "direction": "phone_to_network",
+          "port": 33697,
+          "source": "entry"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "bt204",
+          "frame": 8389,
+          "time_epoch": 1795349540.430835,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 3731,
+          "time_epoch": 1795349544.119083,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "phone_disconnect_command",
+          "source": "bt204",
+          "frame": 8931,
+          "time_epoch": 1795349544.605283,
+          "direction": "phone_host_to_controller",
+          "reason": "0x13"
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "bt204",
+          "frame": 8953,
+          "time_epoch": 1795349544.76678,
+          "direction": "phone_controller_to_host",
+          "reason": "0x22"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 3778,
+          "time_epoch": 1795349546.447809,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "srv",
+          "frame": 3782,
+          "time_epoch": 1795349546.489253,
+          "direction": "phone_to_network",
+          "port": 33697,
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 3844,
+          "time_epoch": 1795349547.548578,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 3965,
+          "time_epoch": 1795349550.555275,
+          "direction": "car_to_network",
+          "source": "entry"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 4188,
+          "time_epoch": 1795349559.577794,
+          "direction": "car_to_network",
+          "source": "entry"
+        }
+      ],
+      "car_internal": null
+    },
+    "iphone14_teardown": {
+      "previous_or_current_ending": "direct_lock",
+      "operation": "preceding_handoff_through_teardown",
+      "reported_outcome": null,
+      "local_window": [
+        "2026-11-14T21:53:56.000+08:00",
+        "2026-11-14T21:56:22.000+08:00"
+      ],
+      "coverage": {
+        "hci": "bt14",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "ios14"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": null,
+        "app_receipt": null
+      },
+      "last_selected_car_frame_by_source": {
+        "bt14": {
+          "kind": "rfcomm_disc",
+          "frame": 2040
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "source": "bt14",
+          "frame": 1790,
+          "time_epoch": 1794664436.198,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "bt14",
+          "frame": 1793,
+          "time_epoch": 1794664436.223,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "bt14",
+          "frame": 1834,
+          "time_epoch": 1794664436.418,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "bt14",
+          "frame": 1863,
+          "time_epoch": 1794664436.497,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 51003,
+          "time_epoch": 1794664437.539612,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 51005,
+          "time_epoch": 1794664437.539761,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "ios_session_started",
+          "source": "ios14",
+          "line": 52556,
+          "time_epoch": 1794664440.545067,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "bt_disable_requested",
+          "source": "ios14",
+          "line": 55044,
+          "time_epoch": 1794664440.807683,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "bt14",
+          "frame": 2040,
+          "time_epoch": 1794664441.399,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "bt14",
+          "frame": 2049,
+          "time_epoch": 1794664441.503,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "media_disconnected",
+          "source": "ios14",
+          "line": 76639,
+          "time_epoch": 1794664581.763138,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "session_final_teardown",
+          "source": "ios14",
+          "line": 76982,
+          "time_epoch": 1794664581.817066,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "iphone14_return": {
+      "previous_or_current_ending": "direct_lock",
+      "operation": "return_auto",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-14T21:56:22.000+08:00",
+        "2026-11-14T21:58:28.000+08:00"
+      ],
+      "coverage": {
+        "hci": "bt14",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "ios14"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": null,
+        "app_receipt": null
+      },
+      "last_selected_car_frame_by_source": {
+        "bt14": {
+          "kind": "rfcomm_disc",
+          "frame": 3626
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 87635,
+          "time_epoch": 1794664603.046743,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 87637,
+          "time_epoch": 1794664603.046835,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "wifi_lost",
+          "source": "ios14",
+          "line": 87647,
+          "time_epoch": 1794664660.492888,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "wifi_lost",
+          "source": "ios14",
+          "line": 87648,
+          "time_epoch": 1794664660.492904,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 103267,
+          "time_epoch": 1794664698.238312,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 103269,
+          "time_epoch": 1794664698.253527,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_acl_request",
+          "source": "bt14",
+          "frame": 3352,
+          "time_epoch": 1794664699.787,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "bt14",
+          "frame": 3355,
+          "time_epoch": 1794664699.81,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "bt14",
+          "frame": 3395,
+          "time_epoch": 1794664699.947,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "bt14",
+          "frame": 3425,
+          "time_epoch": 1794664700.026,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 106496,
+          "time_epoch": 1794664701.274705,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios14",
+          "line": 106498,
+          "time_epoch": 1794664701.274749,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "ios_session_started",
+          "source": "ios14",
+          "line": 107359,
+          "time_epoch": 1794664704.625463,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "bt_disable_requested",
+          "source": "ios14",
+          "line": 109726,
+          "time_epoch": 1794664704.878146,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "bt14",
+          "frame": 3626,
+          "time_epoch": 1794664705.562,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "bt14",
+          "frame": 3637,
+          "time_epoch": 1794664705.679,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        }
+      ],
+      "car_internal": null
+    },
+    "iphone_previous": {
+      "previous_or_current_ending": "unknown",
+      "operation": "previous_connect",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-15T13:43:04.000+08:00",
+        "2026-11-15T13:43:10.000+08:00"
+      ],
+      "coverage": {
+        "hci": "ibt",
+        "discovery_tcp": "iprev",
+        "control_http": "iprev",
+        "phone_log": "ios15"
+      },
+      "counts": {
+        "ctrl_ptr": 0,
+        "srv": 6,
+        "syn": 1,
+        "reset": 0,
+        "get": 1,
+        "ok_200": 1,
+        "phone_acl_create": 0,
+        "car_acl_request": 0,
+        "acl_connected": 0,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": null,
+        "app_receipt": null
+      },
+      "last_selected_car_frame_by_source": {
+        "iprev": {
+          "kind": "get",
+          "frame": 515
+        },
+        "ibt": {
+          "kind": "rfcomm_disc",
+          "frame": 31612
+        }
+      },
+      "control_syn_ports_checked": [
+        64046
+      ],
+      "events": [
+        {
+          "kind": "car_wifi_report",
+          "source": "ios15",
+          "line": 61235,
+          "time_epoch": 1794721384.819715,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios15",
+          "line": 61237,
+          "time_epoch": 1794721384.820573,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "srv",
+          "frame": 246,
+          "time_epoch": 1794721385.771657,
+          "direction": "phone_to_network",
+          "port": 64046,
+          "source": "iprev"
+        },
+        {
+          "kind": "srv",
+          "frame": 247,
+          "time_epoch": 1794721385.772048,
+          "direction": "phone_to_network",
+          "port": 64046,
+          "source": "iprev"
+        },
+        {
+          "kind": "srv",
+          "frame": 509,
+          "time_epoch": 1794721386.773442,
+          "direction": "phone_to_network",
+          "port": 64046,
+          "source": "iprev"
+        },
+        {
+          "kind": "srv",
+          "frame": 510,
+          "time_epoch": 1794721386.77374,
+          "direction": "phone_to_network",
+          "port": 64046,
+          "source": "iprev"
+        },
+        {
+          "kind": "syn",
+          "frame": 513,
+          "time_epoch": 1794721387.006981,
+          "direction": "car_to_phone",
+          "port": 64046,
+          "stream": 14,
+          "source": "iprev"
+        },
+        {
+          "kind": "get",
+          "frame": 515,
+          "time_epoch": 1794721387.030888,
+          "direction": "car_to_phone",
+          "port": 64046,
+          "stream": 14,
+          "source": "iprev"
+        },
+        {
+          "kind": "ok_200",
+          "frame": 519,
+          "time_epoch": 1794721387.038037,
+          "direction": "phone_to_car",
+          "port": 64046,
+          "stream": 14,
+          "request_frame": 515,
+          "source": "iprev"
+        },
+        {
+          "kind": "ios_session_started",
+          "source": "ios15",
+          "line": 66343,
+          "time_epoch": 1794721387.875212,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "srv",
+          "frame": 673,
+          "time_epoch": 1794721387.878803,
+          "direction": "phone_to_network",
+          "port": 64046,
+          "source": "iprev"
+        },
+        {
+          "kind": "srv",
+          "frame": 674,
+          "time_epoch": 1794721387.879042,
+          "direction": "phone_to_network",
+          "port": 64046,
+          "source": "iprev"
+        },
+        {
+          "kind": "bt_disable_requested",
+          "source": "ios15",
+          "line": 69081,
+          "time_epoch": 1794721388.159294,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "ibt",
+          "frame": 31612,
+          "time_epoch": 1794721388.795,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "ibt",
+          "frame": 31621,
+          "time_epoch": 1794721388.916,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        }
+      ],
+      "car_internal": null
+    },
+    "iphone15_teardown": {
+      "previous_or_current_ending": "unknown",
+      "operation": "preceding_handoff_through_teardown",
+      "reported_outcome": null,
+      "local_window": [
+        "2026-11-15T13:43:05.000+08:00",
+        "2026-11-15T13:45:17.000+08:00"
+      ],
+      "coverage": {
+        "hci": "ibt",
+        "discovery_tcp": null,
+        "control_http": null,
+        "phone_log": "ios15"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 0,
+        "acl_connected": 0,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": null,
+        "app_receipt": null
+      },
+      "last_selected_car_frame_by_source": {
+        "ibt": {
+          "kind": "rfcomm_disc",
+          "frame": 31612
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "ios_session_started",
+          "source": "ios15",
+          "line": 66343,
+          "time_epoch": 1794721387.875212,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "bt_disable_requested",
+          "source": "ios15",
+          "line": 69081,
+          "time_epoch": 1794721388.159294,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "ibt",
+          "frame": 31612,
+          "time_epoch": 1794721388.795,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "ibt",
+          "frame": 31621,
+          "time_epoch": 1794721388.916,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "media_disconnected",
+          "source": "ios15",
+          "line": 184420,
+          "time_epoch": 1794721516.568825,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "session_final_teardown",
+          "source": "ios15",
+          "line": 184985,
+          "time_epoch": 1794721516.713122,
+          "direction": "phone_log"
+        }
+      ],
+      "car_internal": null
+    },
+    "iphone_auto": {
+      "previous_or_current_ending": "unknown",
+      "operation": "return_auto",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-15T13:46:40.000+08:00",
+        "2026-11-15T13:46:50.000+08:00"
+      ],
+      "coverage": {
+        "hci": "ibt",
+        "discovery_tcp": "iauto",
+        "control_http": "iauto",
+        "phone_log": "ios15"
+      },
+      "counts": {
+        "ctrl_ptr": 2,
+        "srv": 7,
+        "syn": 2,
+        "reset": 1,
+        "get": 1,
+        "ok_200": 1,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 1,
+        "phone_disconnect_command": 0,
+        "acl_disconnect": 1,
+        "app_get": null,
+        "app_receipt": null
+      },
+      "last_selected_car_frame_by_source": {
+        "ibt": {
+          "kind": "rfcomm_disc",
+          "frame": 32544
+        },
+        "iauto": {
+          "kind": "ctrl_ptr",
+          "frame": 2477
+        }
+      },
+      "control_syn_ports_checked": [
+        64046,
+        64289
+      ],
+      "events": [
+        {
+          "kind": "car_wifi_report",
+          "source": "ios15",
+          "line": 211645,
+          "time_epoch": 1794721601.483695,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios15",
+          "line": 211647,
+          "time_epoch": 1794721601.485091,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_acl_request",
+          "source": "ibt",
+          "frame": 32302,
+          "time_epoch": 1794721602.198,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "acl_connected",
+          "source": "ibt",
+          "frame": 32305,
+          "time_epoch": 1794721602.221,
+          "direction": "phone_controller_to_host"
+        },
+        {
+          "kind": "cafe",
+          "source": "ibt",
+          "frame": 32346,
+          "time_epoch": 1794721602.351,
+          "direction": "car_to_phone"
+        },
+        {
+          "kind": "rfcomm_open",
+          "source": "ibt",
+          "frame": 32375,
+          "time_epoch": 1794721602.466,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 32400,
+          "time_epoch": 1794721602.501,
+          "direction": "phone_to_car",
+          "request_frame": 32399,
+          "source": "ibt"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios15",
+          "line": 215079,
+          "time_epoch": 1794721603.395009,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "car_wifi_report",
+          "source": "ios15",
+          "line": 215081,
+          "time_epoch": 1794721603.395413,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "syn",
+          "frame": 121,
+          "time_epoch": 1794721603.409721,
+          "direction": "car_to_phone",
+          "port": 64046,
+          "stream": 6,
+          "source": "iauto"
+        },
+        {
+          "kind": "reset",
+          "frame": 124,
+          "time_epoch": 1794721603.411621,
+          "direction": "phone_to_car",
+          "port": 64046,
+          "syn_frame": 121,
+          "stream": 6,
+          "source": "iauto"
+        },
+        {
+          "kind": "srv",
+          "frame": 163,
+          "time_epoch": 1794721604.508782,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        },
+        {
+          "kind": "srv",
+          "frame": 164,
+          "time_epoch": 1794721604.508937,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        },
+        {
+          "kind": "srv",
+          "frame": 165,
+          "time_epoch": 1794721605.408323,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        },
+        {
+          "kind": "srv",
+          "frame": 166,
+          "time_epoch": 1794721605.408516,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        },
+        {
+          "kind": "syn",
+          "frame": 168,
+          "time_epoch": 1794721605.548911,
+          "direction": "car_to_phone",
+          "port": 64289,
+          "stream": 7,
+          "source": "iauto"
+        },
+        {
+          "kind": "get",
+          "frame": 170,
+          "time_epoch": 1794721605.578352,
+          "direction": "car_to_phone",
+          "port": 64289,
+          "stream": 7,
+          "source": "iauto"
+        },
+        {
+          "kind": "ok_200",
+          "frame": 174,
+          "time_epoch": 1794721605.581373,
+          "direction": "phone_to_car",
+          "port": 64289,
+          "stream": 7,
+          "request_frame": 170,
+          "source": "iauto"
+        },
+        {
+          "kind": "ios_session_started",
+          "source": "ios15",
+          "line": 216492,
+          "time_epoch": 1794721606.273496,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "srv",
+          "frame": 337,
+          "time_epoch": 1794721606.408495,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        },
+        {
+          "kind": "srv",
+          "frame": 338,
+          "time_epoch": 1794721606.408774,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        },
+        {
+          "kind": "bt_disable_requested",
+          "source": "ios15",
+          "line": 219581,
+          "time_epoch": 1794721606.540157,
+          "direction": "phone_log"
+        },
+        {
+          "kind": "rfcomm_disc",
+          "source": "ibt",
+          "frame": 32544,
+          "time_epoch": 1794721607.112,
+          "direction": "car_to_phone",
+          "channel": 1
+        },
+        {
+          "kind": "acl_disconnect",
+          "source": "ibt",
+          "frame": 32553,
+          "time_epoch": 1794721607.216,
+          "direction": "phone_controller_to_host",
+          "reason": "0x13"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 741,
+          "time_epoch": 1794721607.434395,
+          "direction": "car_to_network",
+          "source": "iauto"
+        },
+        {
+          "kind": "ctrl_ptr",
+          "frame": 2477,
+          "time_epoch": 1794721609.653811,
+          "direction": "car_to_network",
+          "source": "iauto"
+        },
+        {
+          "kind": "srv",
+          "frame": 2489,
+          "time_epoch": 1794721609.677492,
+          "direction": "phone_to_network",
+          "port": 64289,
+          "source": "iauto"
+        }
+      ],
+      "car_internal": null
+    },
+    "v17_manual_return": {
+      "previous_or_current_ending": "manual",
+      "operation": "return_list",
+      "reported_outcome": "success",
+      "local_window": [
+        "2026-11-17T00:59:21.000+08:00",
+        "2026-11-17T00:59:30.000+08:00"
+      ],
+      "coverage": {
+        "hci": "b17",
+        "discovery_tcp": null,
+        "control_http": null,
+        "app_log": "app17",
+        "phone_log": "app17"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 1,
+        "acl_connected": 1,
+        "cafe": 1,
+        "rfcomm_open": 1,
+        "rfcomm_disc": 0,
+        "acl_disconnect": 0,
+        "phone_disconnect_command": null,
+        "app_get": 1,
+        "app_receipt": 1
+      },
+      "last_selected_car_frame_by_source": {
+        "b17": {
+          "kind": "rfcomm_open",
+          "frame": 2734
+        }
+      },
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "car_acl_request",
+          "frame": 2618,
+          "time_epoch": 1794848361.726264,
+          "direction": "car_to_phone",
+          "source": "b17"
+        },
+        {
+          "kind": "acl_connected",
+          "frame": 2622,
+          "time_epoch": 1794848361.733947,
+          "direction": "controller_to_host",
+          "source": "b17"
+        },
+        {
+          "kind": "cafe",
+          "frame": 2698,
+          "time_epoch": 1794848361.834823,
+          "direction": "car_to_phone",
+          "source": "b17"
+        },
+        {
+          "kind": "rfcomm_open",
+          "frame": 2734,
+          "time_epoch": 1794848361.887453,
+          "direction": "car_to_phone",
+          "channel": 20,
+          "source": "b17"
+        },
+        {
+          "kind": "directory_cafe",
+          "frame": 2756,
+          "time_epoch": 1794848361.905803,
+          "direction": "phone_to_car",
+          "request_frame": 2755,
+          "source": "b17"
+        },
+        {
+          "kind": "app_tcp_accepted",
+          "line": 1509,
+          "time_epoch": 1794848362.634,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_get",
+          "line": 1510,
+          "time_epoch": 1794848362.639,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_receipt",
+          "line": 1512,
+          "time_epoch": 1794848362.648,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_consumed",
+          "line": 1551,
+          "time_epoch": 1794848363.68,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_diagnostic_invited",
+          "line": 1688,
+          "time_epoch": 1794848364.365,
+          "direction": "phone_log",
+          "source": "app17"
+        }
+      ],
+      "car_internal": null
+    },
+    "v17_lock_return": {
+      "previous_or_current_ending": "direct_lock",
+      "operation": "return_list",
+      "reported_outcome": "failure",
+      "local_window": [
+        "2026-11-17T01:01:37.885+08:00",
+        "2026-11-17T01:03:20.755+08:00"
+      ],
+      "coverage": {
+        "hci": "b17",
+        "discovery_tcp": null,
+        "control_http": null,
+        "app_log": "app17",
+        "phone_log": "app17"
+      },
+      "counts": {
+        "ctrl_ptr": null,
+        "srv": null,
+        "syn": null,
+        "reset": null,
+        "get": null,
+        "ok_200": null,
+        "phone_acl_create": 0,
+        "car_acl_request": 0,
+        "acl_connected": 0,
+        "cafe": 0,
+        "rfcomm_open": 0,
+        "rfcomm_disc": 0,
+        "acl_disconnect": 0,
+        "phone_disconnect_command": null,
+        "app_get": 0,
+        "app_receipt": 0
+      },
+      "last_selected_car_frame_by_source": {},
+      "control_syn_ports_checked": null,
+      "events": [
+        {
+          "kind": "app_listener",
+          "line": 2034,
+          "time_epoch": 1794848497.887,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_listener",
+          "line": 2082,
+          "time_epoch": 1794848529.362,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_listener",
+          "line": 2107,
+          "time_epoch": 1794848560.753,
+          "direction": "phone_log",
+          "source": "app17"
+        },
+        {
+          "kind": "app_closed_no_invite",
+          "line": 2146,
+          "time_epoch": 1794848600.754,
+          "direction": "phone_log",
+          "source": "app17"
+        }
+      ],
+      "car_internal": null
+    }
+  },
+  "operation_references": {
+    "v15": "111-搜索页恢复与蓝牙收尾重连再复核.md",
+    "v204": "205-204版宝马真车控制监听已恢复但未收到回连邀请.md",
+    "iphone14": "111-搜索页恢复与蓝牙收尾重连再复核.md",
+    "iphone15": "111-搜索页恢复与蓝牙收尾重连再复核.md",
+    "v17": "112-V17真车交接与蓝牙广播返回对照分析.md"
+  },
+  "limits": [
+    "操作名称取自现场反馈，点击无同源时间戳。仅报告观察窗内的协议事件。",
+    "手机 HCI、手机接口和 iPhone 局域网抓包均无法读取车内角色、队列、回调或判定其因果。",
+    "V15 与 V17 无同轮 Wi-Fi PCAP。204 返车以入口包与全载荷共同覆盖为界。",
+    "IPv4 控制 PTR 按已识别车端地址计，SRV 只计正 TTL 的服务应答；HTTP 200 与请求逐流配对。",
+    "reported_outcome 仅记录现场结果；null 表示不单独评定。unknown 表示没有可靠的离车动作标签。",
+    "counts 仅计本窗本采集点所解析的事件，app_get 单列手机日志中的完整 GET 头。蓝牙 DISC 是 RFCOMM 帧；HCI Disconnect Command 是手机主机命令；Disconnect Complete 是本机控制器报告。",
+    "每个来源的 last_selected_car_frame_by_source 仅在本报告选择的协议事件之中排序。CTRL PTR 指车机查询，SRV 指手机发送；均不能等同车内状态。",
+    "手机 HCI / wlan0 / 局域网 PCAP / iOS unified 导出没有车内 Device Management 的 IPC、队列、16位设备号、角色、结果码或接收时间；线上 FIN 和日志 Final teardown 也无法观察车端回调。",
+    "11月14日与15日 iOS selected.jsonl 均为从系统统一日志导出的筛选行。媒体关闭方向只在204同一侧接口的三条 TCP 流中实测。",
+    "日志窗口和 HCI 使用共同的本地时间标签。跨来源只按相同协议活动/端口归轮，不以相邻毫秒确定先后或因果；单包内间隔不受跨来源时钟影响。"
+  ]
+}

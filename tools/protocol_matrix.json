@@ -1,0 +1,323 @@
+[
+  {
+    "id": "candidate",
+    "stage": "返车候选",
+    "vehicle": "车端按上次设备号、角色集合及本次阶段选取候选。",
+    "app": "手机按 Wi-Fi、ACL 或扫描事件认定新一次返车，礼让已到达的车端请求。",
+    "status": "vehicle_only",
+    "evidence": "221 的正常设备为 42。手动结束写入 42，直接锁车时零号也能放行。把另一台设备 43 的历史放在本次投屏前，锁车可保留 43，使自动跳过 42，列表仍可点名拨号。",
+    "limit": "本车设备列表、历史号、系统重连许可和调度时刻未知。手机无法读写车内设备号。",
+    "archive": "220/last_active",
+    "anchors": [
+      "target.py#def select_target",
+      "test_target.py#def test_last_id_zero",
+      "BmwReturnVisit.kt#fun yieldToPeer"
+    ],
+    "next": [
+      "role"
+    ]
+  },
+  {
+    "id": "role",
+    "stage": "角色与能力",
+    "vehicle": "列表点名与自动重连分别选择角色，检查角色等级、能力 5/6 和代理。",
+    "app": "监听和被动会话仍可就绪，不能提交车内拨号请求。",
+    "status": "vehicle_only",
+    "evidence": "221 从正常投屏开始。能力 5 状态迟于投屏结束更新时，车端先进入 Idle 再收成功回执，角色 2 保持 3，列表不拨；对调两者，角色降到 1 并拨号。",
+    "limit": "角色等级、能力标志和代理均是车端内部状态。",
+    "archive": "219/cases/007_022_010/@lock_list",
+    "anchors": [
+      "firmware.py#def choose_role",
+      "firmware.py#def dial(",
+      "test_firmware.py#def test_separate_capability",
+      "Iap2SessionGate.kt#fun allowsOutbound"
+    ],
+    "next": [
+      "discovery",
+      "advertise"
+    ]
+  },
+  {
+    "id": "discovery",
+    "stage": "定向服务发现",
+    "vehicle": "车端已有拨号请求才查询目标服务，并从回复读取 RFCOMM 通道。",
+    "app": "APP 创建主蓝牙监听，按服务及权限接受入站连接。",
+    "status": "partial",
+    "evidence": "两版车端切片有查询、无服务、无 ACL 的对照。手机侧 SDP 回复与 RFCOMM 链路的蓝牙栈由夹具代替。",
+    "limit": "真实 Android 蓝牙服务数据库、控制器、空口、通道重新分配及 ACL 时序缺直接联验。",
+    "archive": "219/cases/007_022_010/@no_sdp_service",
+    "anchors": [
+      "btservice.py#def exercise_btservice",
+      "bluetooth.py#def read_channel",
+      "test_btservice.py#def test_native_l2cap",
+      "Iap2Bluetooth.kt#private fun handleIncomingSocket"
+    ],
+    "next": [
+      "os_pair",
+      "identity"
+    ]
+  },
+  {
+    "id": "os_pair",
+    "stage": "首次系统蓝牙配对",
+    "vehicle": "仿真从已配对设备记录进入返车流程。",
+    "app": "系统保管蓝牙配对记录。应用从已登记设备选择目标并承接套接字。",
+    "status": "missing",
+    "evidence": "台架直接绑定合成设备记录，两端链路在内存中建立。",
+    "limit": "台架缺双方控制器、系统配对 UI 和链路密钥持久化闭环。现有结果不能判定 215 的真机首次配对缺功能。",
+    "archive": "",
+    "anchors": [
+      "firmware.py#def bind_record",
+      "BluetoothSession.java#Wire(Iap2LinkChannel",
+      "Iap2Bluetooth.kt#private fun candidateDevices"
+    ],
+    "next": [
+      "identity"
+    ]
+  },
+  {
+    "id": "identity",
+    "stage": "跨传输身份",
+    "vehicle": "车端以目标蓝牙地址寻找可用控制器，区分无记录、异名及当前记录。",
+    "app": "手机固定本次握手的身份，控制服务公告携带相应地址。",
+    "status": "partial",
+    "evidence": "真实车端查找分支覆盖同号、异号。219 将目标与公告地址作为独立输入，归档未逐次读取手机身份解析全过程。",
+    "limit": "同台多身份、随机地址、实际系统地址与公告对应仍依赖生产机证据。",
+    "archive": "219/cases/007_022_010/@wrong_bt_key",
+    "anchors": [
+      "available.py#def resolve",
+      "test_available.py#def test_collision",
+      "PhoneIdentitySnapshot.kt#suspend fun forSession",
+      "PhoneIdentitySnapshotTest.kt#fun invalidationRejects"
+    ],
+    "next": [
+      "ident",
+      "advertise"
+    ]
+  },
+  {
+    "id": "ident",
+    "stage": "iAP2 附件识别",
+    "vehicle": "实验附件提供已记录识别内容，由双方链路引擎协商控制版本并发送识别消息。",
+    "app": "Iap2SenderSession 对识别能力和无线会话窗口作判断。",
+    "status": "paired",
+    "evidence": "归档含 11 条识别样本，正常附件与缺少有效证明时的凭据输出分别可追溯。",
+    "limit": "车端附件 CSM 来自测试夹具。未启动宝马原生附件协议栈。",
+    "archive": "219/phone/historical_bluetooth_samples",
+    "anchors": [
+      "BluetoothSession.java#Wire(Iap2LinkChannel",
+      "Iap2SenderSession.kt#private fun isPairedBmwAppsOnly",
+      "Iap2BringupOrderTest.kt#fun recordedIdentificationSelects"
+    ],
+    "next": [
+      "auth"
+    ]
+  },
+  {
+    "id": "auth",
+    "stage": "MFi 验签与 Wi-Fi 凭据",
+    "vehicle": "实验附件通过 iAP2 提供证书及挑战应答，有效或错误签名形成对照。",
+    "app": "生产验签器检查材料，合规识别/证明完成后才请求并接受热点凭据。",
+    "status": "paired",
+    "evidence": "正反例分别放行及阻断凭据，另有 5 份既有证明以交付信任根验证。",
+    "limit": "实验握手使用测试凭据。凭据回调与真实热点关联是不同观测点。",
+    "archive": "219/phone/historical_bluetooth_samples",
+    "anchors": [
+      "BluetoothSession.java#public static int[] exchange",
+      "MfiAccessoryTrust.kt#fun verifyDigest",
+      "Iap2BringupOrderTest.kt#fun rejectedOrMissingProof",
+      "MfiAccessoryTrustTest.kt#fun recordedAccessoryChallenges"
+    ],
+    "next": [
+      "wifi"
+    ]
+  },
+  {
+    "id": "wifi",
+    "stage": "热点接入与绑定",
+    "vehicle": "车端的无线凭据已发，后续控制端在本地回环地址建立。",
+    "app": "WifiJoiner 走 shell 或系统网络选择，按 SSID 回读；待机策略区分车网、其他网络及身份暂缺。",
+    "status": "partial",
+    "evidence": "219 的回环控制链跳过 Android 实际关联、DHCP 和 Network 回调。220 另有地址重配与真实换网对照。",
+    "limit": "本车锁车后首次关联的时间和最早双向控制可达点未被台架连续执行。",
+    "archive": "220/app215/pcap",
+    "anchors": [
+      "scenarios.py#def _exchange",
+      "WifiJoiner.kt#suspend fun joinCarHotspotSilently",
+      "BmwStandbyNetwork.kt#internal fun bmwStandbyNetwork",
+      "BmwStandbyNetworkTest.kt#class BmwStandbyNetworkTest"
+    ],
+    "next": [
+      "wifi_unsupported",
+      "advertise"
+    ]
+  },
+  {
+    "id": "wifi_unsupported",
+    "stage": "短口令热点路径",
+    "vehicle": "基础设施直接提供实验地址，归档没有表明宝马要求该模式。",
+    "app": "非空且不足 8 字符的口令明确返回 Unsupported。shell 分支仅选择开放或 WPA2。",
+    "status": "missing",
+    "evidence": "215 源码中有显式拒绝返回。可判为此输入没有入网实现。",
+    "limit": "这是 APP 的有限输入能力缺口，缺少宝马真实热点命中该输入的证据，不能用于解释首次返车。",
+    "archive": "",
+    "anchors": [
+      "WifiJoiner.kt#return JoinResult.Unsupported",
+      "WifiJoiner.kt#internal fun isUnsupportedPassphrase",
+      "scenarios.py#def _exchange"
+    ],
+    "next": []
+  },
+  {
+    "id": "advertise",
+    "stage": "公告与服务选择",
+    "vehicle": "查控制服务、校验目标身份并解析当前地址及端口，公告和邀请可独立出现。",
+    "app": "BMW 发布器维护当前主机名与记录，并按网代退役或刷新。",
+    "status": "paired",
+    "evidence": "219 有无公告、错身份、旧新端口对照。220 的 215 楼上采集验证主机名、端口、应答。",
+    "limit": "219 的 DNS 应答由夹具提供，未观测本车内部缓存。",
+    "archive": "220/app215/pcap",
+    "anchors": [
+      "control.py#def _dns_sd",
+      "BmwCtrlPublisher.kt#fun start(instance",
+      "CarPlayCtrlAdvertiser.kt#fun ensureForNetwork",
+      "test_control.py#def test_retired_endpoint"
+    ],
+    "next": [
+      "invite"
+    ]
+  },
+  {
+    "id": "invite",
+    "stage": "邀请与一次性收据",
+    "vehicle": "Cinemo 发控制 GET；陈旧端口、无请求和超时各有独立结果。",
+    "app": "生产处理器按网络代次接纳请求并发布可领取的一次性收据。",
+    "status": "paired",
+    "evidence": "两版旧新端口对照可得到 200，新代 APP 有收据。过期代次接 TCP 后没有业务回调。",
+    "limit": "回环套接字经测试入口进入生产处理器，Android 实际 listener 线程与车内定时器有各自边界。",
+    "archive": "219/cases/007_022_010/@stale_network_ticket",
+    "anchors": [
+      "control.py#def exercise_control",
+      "PhonePeer.java#private static void visit",
+      "CarPlayCtrlAdvertiser.kt#private fun handleClient",
+      "CtrlInvitationMailbox.kt#fun publish(",
+      "CtrlInvitationMailboxTest.kt#fun retiredNetworkRejects"
+    ],
+    "next": [
+      "pair"
+    ]
+  },
+  {
+    "id": "pair",
+    "stage": "AirPlay 配对与可信恢复",
+    "vehicle": "受控接收端提供成对响应或拒绝，车端系统首次授权 UI 单独处理。",
+    "app": "BMW 分支区分 trusted、一次性授权、pending、legacy 和无已知配对，随后执行 pair-verify。",
+    "status": "partial",
+    "evidence": "219 媒体实验使用 204 Rust Git 对象且保留已存配对。215 对应源码和定向测试入口已定位。",
+    "limit": "不能把 204 的媒体运行换算成 215 所有配对状态均已执行。无实机弹框或车端密钥库存的观测。",
+    "archive": "219/media_revision",
+    "anchors": [
+      "media_smoke.py#def main()",
+      "airplay.rs#async fn pair_bmw_vehicle",
+      "airplay_bmw_tests.rs#async fn bmw_179_pair_setup_pins_only_valid_m6"
+    ],
+    "next": [
+      "sap"
+    ]
+  },
+  {
+    "id": "sap",
+    "stage": "SAP 附件证明",
+    "vehicle": "媒体对端使用实验材料，成功和交付根拒绝作为对照。",
+    "app": "配对校验后通过 verify_mfi_sap 验证附件，再将候选配对存为已确认。",
+    "status": "partial",
+    "evidence": "219 的测试根接受与交付根拒绝分别执行；识别阶段的 MFi 样本另有独立验证。",
+    "limit": "媒体运行的 Rust 版本为 204。缺少 215 与本车真证书从收据到媒体的连续回放。",
+    "archive": "219/media_cases",
+    "anchors": [
+      "media_smoke.py#def main()",
+      "airplay.rs#crate::auth_setup::run(channel",
+      "MfiAccessoryTrust.kt#fun verifySap",
+      "airplay_bmw_tests.rs#async fn exchange_accessory_proof"
+    ],
+    "next": [
+      "media"
+    ]
+  },
+  {
+    "id": "media",
+    "stage": "会话建流、视频与拒绝",
+    "vehicle": "实验接收端解析 RTSP、接收所建媒体流；放行、拒绝 RECORD、验签失败分别运行。",
+    "app": "Rust 安装控制和屏幕流。正向媒体样本在 FFmpeg 解码后计帧与观察时长。",
+    "status": "partial",
+    "evidence": "219 正向运行记录 61 帧，首末可解码帧间隔 65.147 秒。",
+    "limit": "204 Rust 与回环接收端的组件结果。不能据此验收 215 在真车显示、音频、触摸和持续投屏。",
+    "archive": "219/media_cases",
+    "anchors": [
+      "media_gate.py#def main()",
+      "airplay.rs#pub(crate) async fn record_session",
+      "screen_session.rs#pub async fn install",
+      "airplay_bmw_tests.rs#async fn bmw_179_handoff"
+    ],
+    "next": [
+      "close"
+    ]
+  },
+  {
+    "id": "close",
+    "stage": "断开与主控 EOF",
+    "vehicle": "204 真车可见主控、视频和事件通道依次关闭。车内结果通知另有发送切片。",
+    "app": "主控可用时尝试 TEARDOWN，已经 EOF 或强制清理时跳过。",
+    "status": "partial",
+    "evidence": "220 同时归档 204 的 FIN 时点和日志，215 的 JVM/Rust 定向用例另记。",
+    "limit": "215 楼上原包在媒体建立前结束，不能直接还原其真车投屏结束事件。",
+    "archive": "220/vehicle204",
+    "anchors": [
+      "replay_teardown_delivery.py#def delivery",
+      "airplay.rs#pub(crate) async fn finish_session",
+      "airplay.rs#async fn active_session_sends_teardown"
+    ],
+    "next": [
+      "car_delivery"
+    ]
+  },
+  {
+    "id": "car_delivery",
+    "stage": "结束通知、排队与重投",
+    "vehicle": "报告携带车内设备号、角色和结果，接收端按状态/目标选择立即处理、排队或忽略。",
+    "app": "车外只可观测会话与传输关闭，APP 没有车内设备管理消息的控制接口。",
+    "status": "vehicle_only",
+    "evidence": "221 将 carplay 原生发送切片产出的设备号、角色、结果与处理器参数送给同版设备管理器。独立投递物理退场、逻辑属性、命令回执和投屏结束，两版各 23 种顺序有可复查轨迹。",
+    "limit": "车内 IPC 真正送达时间、本车命中哪一条及车机休眠调度未知。",
+    "archive": "220/delivery_order",
+    "anchors": [
+      "replay_teardown_delivery.py#def delivery",
+      "projection.py#def session_report",
+      "lifecycle.py#def finish_projection",
+      "replay_teardown_delivery.py#def lookup",
+      "replay_teardown_delivery.py#def last_active"
+    ],
+    "next": [
+      "candidate",
+      "role"
+    ]
+  },
+  {
+    "id": "rejoin",
+    "stage": "无定向蓝牙时的 Wi-Fi 请求",
+    "vehicle": "已有独立建连事件仍可发 GET；只有公告或存在监听不会自产生车端邀请。",
+    "app": "被动等待、新网代收据及主动实验策略有不同入口。",
+    "status": "partial",
+    "evidence": "219 独立输入使无 cafe 的场景仍收到邀请，未给该车内部事件真实来源。",
+    "limit": "独立请求来源为夹具输入；不能视为 215 生产主动无邀请模式已在车上运行。",
+    "archive": "219/cases/007_022_010/@wifi_independent",
+    "anchors": [
+      "scenarios.py#def _exchange",
+      "test_control.py#def test_open_advertised_phone",
+      "ProactiveWifiSessionPolicy.kt#package io.github.hypercar.session"
+    ],
+    "next": [
+      "invite"
+    ]
+  }
+]

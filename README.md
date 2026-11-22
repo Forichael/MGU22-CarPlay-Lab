@@ -48,3 +48,7 @@ wsl -- bash -lc 'cd /mnt/k/code/MGU22-CarPlay-Lab && python3 tools/media_smoke.p
 5. **和旧实车记录对照**。observations 按原件、方向、时间窗、帧号／日志行列事件。缺少相应记录的字段为 null。holdout 只对有覆盖的 V17 数据判分。
 
 车机原进程的事件调度、控制器和整车休眠信号由台架边界提供。运行目录不需要拷入固件、抓包、APP 凭据或真实蓝牙身份。
+
+## 221 返车事件链与 APP 分支覆盖
+
+见[实验结论与离线复跑](docs/221-返车事件链与APP分支覆盖.md)、[两版逐场景对照](docs/221-双固件逐场景.md)及[独立窗口复核](docs/221-实车窗口复核.md)。源码清点另需在台架虚拟环境安装 `requirements-inventory.txt`。复跑后可用浏览器打开 [APP 与台架分支对比图](out/221/branch-map.html)。

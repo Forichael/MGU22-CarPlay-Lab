@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝马返车协议 · APP 分支对照</title>
+<style>
+:root{font:16px/1.55 "Microsoft YaHei",sans-serif;color:#172d34;background:#f4f7f7}*{box-sizing:border-box}
+body{margin:0}main{max-width:1250px;margin:auto;padding:24px}h1{font-size:clamp(24px,4vw,40px);margin:0}h2{font-size:22px;margin-top:34px}p{margin:.5em 0 1em}
+button,select,input{font:inherit;color:inherit;padding:6px 10px;border:1px solid #aabcc2;border-radius:5px;background:white}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #146eb0}header small,.muted{color:#526770}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}input{min-width:min(340px,95%)}section{scroll-margin-top:12px}
+.card{background:white;border:1px solid #bdccce;border-left:5px solid #398177;border-radius:7px;padding:12px 16px;margin:9px 0}
+.card.partial{border-left-color:#b28318}.card.missing,.card.app_missing{border-left-color:#aa414b}.card.vehicle_only,.card.lab_missing{border-left-color:#697096}
+.cols{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:18px}.arrow{color:#69828c}.cols b{display:block;color:#405961;font-size:.87em}
+.title{font-size:1.07em;font-weight:650}.state{margin-left:.8em;color:#526770;font-size:.85em}details{margin-top:.55em}summary{cursor:pointer;color:#14586c}
+.routes button{border:0;color:#155971;background:#edf5f6;padding:2px 6px;margin:2px;font-size:.9em}
+table{border-collapse:collapse;width:100%;background:white;font-size:.93em}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #d9e1e3;overflow-wrap:anywhere}th{color:#31505b}
+.scroll{overflow:auto}#pages{margin-top:8px} @media(max-width:700px){main{padding:12px}.cols{grid-template-columns:1fr;gap:6px}.arrow{display:none}}
+</style>
+<main><header><h1>宝马返车协议与 APP 分支对照</h1><small id="revision"></small></header>
+<section><h2>协议路径</h2><div class="toolbar"><label>覆盖状态 <select id="status"><option value="">全部</option></select></label><a href="#sites">查看源码分支</a></div><div id="map"></div></section>
+<section id="sites"><h2>源码分支</h2><p>按文件、函数或分支类型检索。JVM 列显示本轮冒烟在该源码行命中的字节码分支数与总数；同一行的多个语法节点共享行级测量。</p>
+<div class="toolbar"><label>范围 <select id="side"><option value="">两端</option><option value="app">APP</option><option value="lab">台架</option></select></label>
+<label>用途 <select id="scope"><option value="">全部</option><option value="production">APP 生产代码</option><option value="test">测试代码</option><option value="lab_runtime">台架运行代码</option><option value="lab_peer">模拟对端</option><option value="lab_tool">离线工具</option></select></label>
+<label>搜索 <input id="search" type="search" placeholder="例如 BmwReturnVisit 或 disconnect"></label><span id="count" aria-live="polite"></span></div>
+<div class="scroll"><table><thead><tr><th>范围</th><th>文件及位置</th><th>函数</th><th>条件与可取结果</th><th>JVM 命中</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="toolbar" id="pages"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></section></main>
+<script type="application/json" id="data">__INVENTORY_JSON__</script><script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const byId=id=>document.getElementById(id);
+const labels={paired:'两端有对应路径',partial:'部分覆盖',missing:'存在缺口',app_missing:'APP 实现缺口',lab_missing:'台架覆盖缺口',vehicle_only:'车端独有'};
+const fmt=x=>Array.isArray(x)?x.join('、'):(typeof x==='object'&&x!==null?JSON.stringify(x):String(x??''));
+function add(parent,tag,txt,cl){const e=document.createElement(tag);if(cl)e.className=cl;e.textContent=fmt(txt);parent.appendChild(e);return e}
+byId('revision').textContent='APP '+fmt(data.revision);
+const status=byId('status'),map=byId('map');
+const statusKey=row=>row.status==='missing' && ['app','lab'].includes(row.gap_owner)?row.gap_owner+'_missing':row.status;
+for(const key of new Set(data.matrix.map(statusKey))){const opt=add(status,'option',labels[key]||key);opt.value=key}
+function draw(){
+  map.replaceChildren();
+  for(const row of data.matrix){
+    const key=statusKey(row);
+    if(status.value && key!==status.value)continue;
+    const box=add(map,'article','','card '+key);box.id='step-'+row.id;
+    const title=add(box,'div',row.stage,'title');add(title,'span',labels[key]||key,'state');
+    const cols=add(box,'div','','cols');
+    for(const [i,label,key] of [[0,'宝马／台架','vehicle'],[1,'APP','app']]){
+      if(i)add(cols,'span','↔','arrow');
+      const cell=add(cols,'div','');add(cell,'b',label);add(cell,'span',row[key]);
+    }
+    const more=add(box,'details','');add(more,'summary','查看证据与边界');
+    add(more,'p',row.evidence);add(more,'p',row.limit);
+    for(const a of row.anchors||[])add(more,'div',fmt(a.label)+'　'+a.path+' · '+a.line,'muted');
+    const routes=add(box,'div','','routes');
+    for(const id of row.next||[]){const dest=data.matrix.find(n=>n.id===id);if(!dest)continue;
+      const b=add(routes,'button','→ '+dest.stage); b.onclick=()=>{status.value='';draw();byId('step-'+id).scrollIntoView()};}
+  }
+}
+status.onchange=draw;draw();
+let page=0; const size=50;
+function list(reset=false){
+  if(reset)page=0;
+  const q=byId('search').value.toLowerCase().trim(),side=byId('side').value,rows=[];
+  for(const [group,path,sites] of data.files){
+    if(side&&group!==side)continue;
+    const match=!q||path.toLowerCase().includes(q);
+    for(const s of sites){
+      if(byId('scope').value && byId('scope').value!==s[6])continue;
+      if(match||[s[2],s[3],s[5]].some(x=>fmt(x).toLowerCase().includes(q)))rows.push([group,path,s]);
+    }
+  }
+  const last=Math.max(0,Math.ceil(rows.length/size)-1);page=Math.min(last,Math.max(0,page));
+  byId('count').textContent=rows.length+' 个源码位置';byId('rows').replaceChildren();
+  for(const [group,path,s] of rows.slice(page*size,(page+1)*size)){
+    const tr=add(byId('rows'),'tr','');const [line,col,kind,owner,cov,snippet]=s;
+    for(const v of [group==='app'?'APP':'台架',path+' · '+line+':'+col,owner])add(tr,'td',v);
+    const cell=add(tr,'td',snippet);add(cell,'div',kind+' · '+fmt(data.outcomes[kind]),'muted');
+    add(tr,'td',Array.isArray(cov)?cov[0]+'/'+(cov[0]+cov[1]):'—');
+  }
+  byId('prev').disabled=page===0;byId('next').disabled=page===last;byId('page').textContent=(page+1)+' / '+(last+1);
+}
+byId('prev').onclick=()=>{page--;list()};byId('next').onclick=()=>{page++;list()};byId('search').oninput=()=>list(true);byId('side').onchange=()=>list(true);byId('scope').onchange=()=>list(true);list();
+</script></html>
