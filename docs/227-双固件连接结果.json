@@ -1,0 +1,1036 @@
+{
+  "firmware_sha256": {
+    "007_022_010": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060",
+    "006_012_003": "87e85c25461ee17750ad27f58671e82fe3ab617c32ebb224181453834d36ab00"
+  },
+  "compared_equal": true,
+  "scope": "固定已选中候选；实车记录无法读取设备管理器活动号与事务状态。",
+  "versions": {
+    "007_022_010": {
+      "visits": [
+        {
+          "case": "自动成功对照",
+          "auto": true,
+          "link_requests": 1,
+          "genivi_end": null,
+          "active_before_first_click": null,
+          "first_click": null
+        },
+        {
+          "case": "已申请尚无完成",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": null,
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "控制器失败_回执门槛零",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "retire",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "GAP超时_回执门槛零",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "retire",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "控制器失败_交付上层",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "GAP超时_交付上层",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "不匹配GAP事务",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "unmatched",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "CAPI回调号已失效",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "蓝牙后端已离开连接态",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "失败后固件选择继续重试",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "仍有角色待办_首次点击先到",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "仍有角色待办_已登记定时任务先到",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "旧任务已结束_同名代理恢复后旧销毁到达",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "missing-proxy",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "旧任务已结束_销毁后重新建立同名代理",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "旧任务已结束_代理已建远端未就绪",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "proxy-unavailable",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_回调处理后仍无代理",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "missing-proxy",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_回调处理后创建并上线",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "记录残留同名_枚举仍缺代理",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "missing-proxy",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_恢复早于剩余任务结束",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_剩余任务结束后且代理恢复",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "搜索仍进行_立即错误处理后首点",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "在场查询仍进行_立即错误处理后首点",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        }
+      ],
+      "delayed_proxy": {
+        "额度内恢复自动连接": {
+          "scheduled_ms": [
+            500
+          ],
+          "auto_outcome": "dial-requested",
+          "auto": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          },
+          "first_click": null
+        },
+        "等待额度耗尽后首点恢复": {
+          "scheduled_ms": [
+            500
+          ],
+          "auto_outcome": "proxy-unavailable-timeout",
+          "auto": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          },
+          "first_click": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        "等待期间同名代理已销毁": {
+          "scheduled_ms": [
+            500
+          ],
+          "auto_outcome": "missing-proxy",
+          "auto": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          },
+          "first_click": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        "无等待额度首点才恢复": {
+          "scheduled_ms": [],
+          "auto_outcome": "proxy-unavailable-timeout",
+          "auto": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          },
+          "first_click": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        }
+      },
+      "duplicate": {
+        "old": {
+          "id": 77,
+          "error": 13,
+          "transport_status": 0,
+          "accepted_id": true,
+          "preliminary_command_result": 2,
+          "remaining": 0,
+          "callback_result": 18,
+          "native_retry_branch": false
+        },
+        "late": {
+          "id": 77,
+          "error": 13,
+          "transport_status": 0,
+          "accepted_id": false,
+          "preliminary_command_result": null,
+          "remaining": 1,
+          "callback_result": null,
+          "native_retry_branch": null
+        },
+        "current": {
+          "id": 78,
+          "error": 0,
+          "transport_status": 0,
+          "accepted_id": true,
+          "preliminary_command_result": 4,
+          "remaining": 0,
+          "callback_result": null,
+          "native_retry_branch": null
+        },
+        "active_after_late": 42,
+        "current_link": {
+          "cafe": true,
+          "http": 200,
+          "receipts": 1,
+          "ok": true
+        }
+      },
+      "gap_success_control": {
+        "gap_error": "BSS_GAP_ERROR_NONE",
+        "original_request": 1911,
+        "child": 301,
+        "callback_error": 0,
+        "decoder_status": 0,
+        "decoding": "0x85080",
+        "dispatch": "0x7aab0",
+        "service_status_writes": [
+          "connected"
+        ],
+        "constructor_zero": "0xac82c",
+        "request_mark": "0xf2b8c",
+        "before_0254": false,
+        "after_0254": 0,
+        "end": "callback"
+      }
+    },
+    "006_012_003": {
+      "visits": [
+        {
+          "case": "自动成功对照",
+          "auto": true,
+          "link_requests": 1,
+          "genivi_end": null,
+          "active_before_first_click": null,
+          "first_click": null
+        },
+        {
+          "case": "已申请尚无完成",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": null,
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "控制器失败_回执门槛零",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "retire",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "GAP超时_回执门槛零",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "retire",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "控制器失败_交付上层",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "GAP超时_交付上层",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "不匹配GAP事务",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "unmatched",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "CAPI回调号已失效",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "蓝牙后端已离开连接态",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "失败后固件选择继续重试",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "仍有角色待办_首次点击先到",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "仍有角色待办_已登记定时任务先到",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "旧任务已结束_同名代理恢复后旧销毁到达",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "missing-proxy",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "旧任务已结束_销毁后重新建立同名代理",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "旧任务已结束_代理已建远端未就绪",
+          "auto": false,
+          "link_requests": 1,
+          "genivi_end": "callback",
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "proxy-unavailable",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_回调处理后仍无代理",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "missing-proxy",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_回调处理后创建并上线",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "记录残留同名_枚举仍缺代理",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "missing-proxy",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_恢复早于剩余任务结束",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 42,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "sequence-active",
+            "dial_requested": false,
+            "active_id": 42,
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "case": "缺代理_剩余任务结束后且代理恢复",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "搜索仍进行_立即错误处理后首点",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "case": "在场查询仍进行_立即错误处理后首点",
+          "auto": false,
+          "link_requests": 0,
+          "genivi_end": null,
+          "active_before_first_click": 0,
+          "first_click": {
+            "candidate_id": null,
+            "target_id": 42,
+            "outcome": "dial-requested",
+            "dial_requested": true,
+            "active_id": 42,
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        }
+      ],
+      "delayed_proxy": {
+        "额度内恢复自动连接": {
+          "scheduled_ms": [
+            500
+          ],
+          "auto_outcome": "dial-requested",
+          "auto": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          },
+          "first_click": null
+        },
+        "等待额度耗尽后首点恢复": {
+          "scheduled_ms": [
+            500
+          ],
+          "auto_outcome": "proxy-unavailable-timeout",
+          "auto": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          },
+          "first_click": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        "等待期间同名代理已销毁": {
+          "scheduled_ms": [
+            500
+          ],
+          "auto_outcome": "missing-proxy",
+          "auto": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          },
+          "first_click": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        "无等待额度首点才恢复": {
+          "scheduled_ms": [],
+          "auto_outcome": "proxy-unavailable-timeout",
+          "auto": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          },
+          "first_click": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        }
+      },
+      "duplicate": {
+        "old": {
+          "id": 77,
+          "error": 13,
+          "transport_status": 0,
+          "accepted_id": true,
+          "preliminary_command_result": 2,
+          "remaining": 0,
+          "callback_result": 18,
+          "native_retry_branch": false
+        },
+        "late": {
+          "id": 77,
+          "error": 13,
+          "transport_status": 0,
+          "accepted_id": false,
+          "preliminary_command_result": null,
+          "remaining": 1,
+          "callback_result": null,
+          "native_retry_branch": null
+        },
+        "current": {
+          "id": 78,
+          "error": 0,
+          "transport_status": 0,
+          "accepted_id": true,
+          "preliminary_command_result": 4,
+          "remaining": 0,
+          "callback_result": null,
+          "native_retry_branch": null
+        },
+        "active_after_late": 42,
+        "current_link": {
+          "cafe": true,
+          "http": 200,
+          "receipts": 1,
+          "ok": true
+        }
+      },
+      "gap_success_control": {
+        "gap_error": "BSS_GAP_ERROR_NONE",
+        "original_request": 1911,
+        "child": 301,
+        "callback_error": 0,
+        "decoder_status": 0,
+        "decoding": "0x84cc0",
+        "dispatch": "0x7a8b0",
+        "service_status_writes": [
+          "connected"
+        ],
+        "constructor_zero": "0xabc6c",
+        "request_mark": "0xf1ecc",
+        "before_0254": false,
+        "after_0254": 0,
+        "end": "callback"
+      }
+    }
+  }
+}
