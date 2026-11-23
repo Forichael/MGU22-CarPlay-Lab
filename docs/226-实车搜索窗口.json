@@ -1,0 +1,917 @@
+{
+  "visits": {
+    "v15": {
+      "user_report": [
+        "直接上车，点列表连接",
+        "再点击一次",
+        "搜索但不连接，然后点击车机列表连接",
+        "返回配对列表并点击CarPlay才连接"
+      ],
+      "user_message_ids": [
+        "msg_01a1e039-4368-70e0-94ab-a91cce2df1b6",
+        "msg_01a1e03a-63e1-7900-981b-49381b3a17ba"
+      ],
+      "sources": {
+        "hci": {
+          "path": "bmw-v15-search-only-20261116/bluetooth/bt_hci_20261116_004701_d.complete.btsnoop",
+          "sha256": "d73753111a65b4487c3d31c8a0d192f5d48e921e9d2bb328cd08aeccc29d86d8"
+        },
+        "app": {
+          "path": "bmw-v15-search-only-20261116/hypercar-session.log",
+          "sha256": "ba6adabef56bd09cbb34b1ce7bddc61119029d29f45bc4801ec195b00ea380aa"
+        },
+        "operation_summary": {
+          "path": "100-V15仅搜索不选设备与断开后返回实测分析.md",
+          "sha256": "f4e11f12f1a7a95a08e5493a5663d1aa7ef43157c3a6521c6987dc6b74d7685b"
+        }
+      },
+      "windows": [
+        {
+          "case": "v15_first",
+          "operation": "两次失败点击合窗",
+          "app_wifi_window_local": [
+            "01:05:27",
+            "01:06:35"
+          ],
+          "hci_initiator": "car",
+          "handle": "0x0001",
+          "dial_frame": 53412,
+          "dial_local": "01:05:27.834518",
+          "acl_up_frame": 53415,
+          "acl_down_frame": 55837,
+          "acl_down_local": "01:05:43.620834",
+          "first_sdp": {
+            "frame": 53489,
+            "pdu": "request",
+            "direction": "car_to_phone",
+            "cid": "0x0062",
+            "channel_open": 53479,
+            "tid": 0,
+            "cafe": false,
+            "local": "01:05:27.966894",
+            "uuid16": [
+              "0x110a",
+              "0x0100",
+              "0x0019"
+            ]
+          },
+          "car_sdp_requests": [
+            53489,
+            53541,
+            53544,
+            53707,
+            53710,
+            53715,
+            53721,
+            54644,
+            55094,
+            55215,
+            55364,
+            55531
+          ],
+          "phone_sdp_requests": [
+            53753,
+            53760,
+            54477,
+            55564
+          ],
+          "directed_cafe": [],
+          "car_sabm_nonzero": [
+            {
+              "frame": 55225,
+              "channel": 4
+            },
+            {
+              "frame": 55541,
+              "channel": 5
+            }
+          ],
+          "wifi": null,
+          "app": {
+            "get": [],
+            "receipt_received": [],
+            "receipt_consumed": []
+          }
+        },
+        {
+          "case": "v15_search",
+          "operation": "搜索见手机，未选择，返回列表再点 CarPlay，成功",
+          "app_wifi_window_local": [
+            "01:06:35",
+            "01:06:45"
+          ],
+          "hci_initiator": "car",
+          "handle": "0x0002",
+          "dial_frame": 56267,
+          "dial_local": "01:06:35.031342",
+          "acl_up_frame": 56273,
+          "acl_down_frame": 65207,
+          "acl_down_local": "01:07:39.532809",
+          "first_sdp": {
+            "frame": 56351,
+            "pdu": "request",
+            "direction": "car_to_phone",
+            "cid": "0x0075",
+            "channel_open": 56340,
+            "tid": 12,
+            "cafe": true,
+            "local": "01:06:35.233119",
+            "uuid16": [
+              "0x0003",
+              "0x0100"
+            ]
+          },
+          "car_sdp_requests": [
+            56351,
+            56458,
+            56464
+          ],
+          "phone_sdp_requests": [],
+          "directed_cafe": [
+            56351
+          ],
+          "car_sabm_nonzero": [
+            {
+              "frame": 56435,
+              "channel": 25
+            }
+          ],
+          "wifi": null,
+          "app": {
+            "get": [
+              {
+                "line": 9541,
+                "time": "01:06:36.250"
+              }
+            ],
+            "receipt_received": [
+              {
+                "line": 9543,
+                "time": "01:06:36.254",
+                "receipt": 1,
+                "attempt": 1
+              }
+            ],
+            "receipt_consumed": [
+              {
+                "line": 9575,
+                "time": "01:06:36.736",
+                "receipt": 1,
+                "attempt": 1
+              }
+            ]
+          }
+        }
+      ],
+      "gap_acl_down_to_next_dial_seconds": 51.410508,
+      "hmi_timestamp_available": false,
+      "generic_sdp": [
+        {
+          "request": 53541,
+          "response": 53542,
+          "attribute_bytes": 460,
+          "sha256": "7eb7e5ff84a585495e9eb0eff7cbfd0dc3cb6c840989ff1654b495c4bbe4fe23",
+          "cafe": true,
+          "phone_marker": true
+        },
+        {
+          "request": 56458,
+          "response": 56459,
+          "attribute_bytes": 460,
+          "sha256": "7eb7e5ff84a585495e9eb0eff7cbfd0dc3cb6c840989ff1654b495c4bbe4fe23",
+          "cafe": true,
+          "phone_marker": true
+        }
+      ],
+      "generic_reply_frames": [
+        53542,
+        56459
+      ],
+      "equal_attribute_bytes": 460,
+      "attribute_sha256": "7eb7e5ff84a585495e9eb0eff7cbfd0dc3cb6c840989ff1654b495c4bbe4fe23",
+      "success_order": [
+        "directed_cafe",
+        "sabm25",
+        "generic_reply"
+      ],
+      "phone_controller": {
+        "scan_at_dial": [
+          {
+            "op": "0x0c1a",
+            "frame": 53045,
+            "local": "01:04:10.976473",
+            "mask": 3,
+            "complete": 53046,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c1a",
+            "frame": 56094,
+            "local": "01:06:12.347716",
+            "mask": 3,
+            "complete": 56095,
+            "status": "0x00"
+          }
+        ],
+        "eir_at_dial": [
+          {
+            "op": "0x0c52",
+            "frame": 53033,
+            "local": "01:04:09.609175",
+            "cafe": true,
+            "phone_marker": true,
+            "complete": 53034,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c52",
+            "frame": 53033,
+            "local": "01:04:09.609175",
+            "cafe": true,
+            "phone_marker": true,
+            "complete": 53034,
+            "status": "0x00"
+          }
+        ],
+        "writes_between_dials": [
+          {
+            "op": "0x0c1a",
+            "frame": 56073,
+            "local": "01:06:10.979730",
+            "mask": 2,
+            "complete": 56075,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c1a",
+            "frame": 56076,
+            "local": "01:06:10.989022",
+            "mask": 2,
+            "complete": 56077,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c1a",
+            "frame": 56091,
+            "local": "01:06:12.344531",
+            "mask": 3,
+            "complete": 56093,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c1a",
+            "frame": 56094,
+            "local": "01:06:12.347716",
+            "mask": 3,
+            "complete": 56095,
+            "status": "0x00"
+          }
+        ],
+        "resets_or_hardware_errors_between": [],
+        "scope": "手机控制器最后接受的写入；车机是否接收到 EIR 无空口证据。"
+      }
+    },
+    "200": {
+      "user_report": [
+        "上车等待大约10秒，未发现自动连接，点击列表也无法连接",
+        "车机能够发现我的设备后，我直接返回，车机自动连接上了我手机"
+      ],
+      "user_message_ids": [
+        "msg_01a202eb-150b-77c1-ba6f-15934657692d"
+      ],
+      "sources": {
+        "hci": {
+          "path": "bmw-200-vehicle-20261122-185321/raw/bluetooth/hci-306509.cfa",
+          "sha256": "f42b90272f4e1617dc3f2e3da26784c0de16a45a22b04f215fb71b0bb8abb0ba"
+        },
+        "app": {
+          "path": "bmw-200-vehicle-20261122-185321/raw/app/hypercar-session.log",
+          "sha256": "3a9bae15c6b51fb177db4b1745937e8d76cd9d0a6b032ee1dc839279bf4fd959"
+        },
+        "operation_summary": {
+          "path": "201-200版宝马返车已入网但控制服务未应答.md",
+          "sha256": "9f74079a4e77137dbb2f7a20b42581d85c5179c2801a14d6509b2e70ef636cf2"
+        },
+        "wifi": {
+          "path": "bmw-200-vehicle-20261122-185321/raw/wifi/baseline-pcap0",
+          "sha256": "31468d71e8f7cdb62ca751fab13dcc3aa41db444d0ed87018f5b6b7a40a25895"
+        }
+      },
+      "windows": [
+        {
+          "case": "200_first",
+          "operation": "等待和首次列表失败合窗",
+          "app_wifi_window_local": [
+            "18:50:08",
+            "18:50:54"
+          ],
+          "hci_initiator": "car",
+          "handle": "0x0010",
+          "dial_frame": 34781,
+          "dial_local": "18:50:29.048147",
+          "acl_up_frame": 34786,
+          "acl_down_frame": 36187,
+          "acl_down_local": "18:50:37.133579",
+          "first_sdp": {
+            "frame": 34860,
+            "pdu": "request",
+            "direction": "car_to_phone",
+            "cid": "0x004f",
+            "channel_open": 34849,
+            "tid": 0,
+            "cafe": false,
+            "local": "18:50:29.262725",
+            "uuid16": [
+              "0x111f",
+              "0x0100",
+              "0x0003"
+            ]
+          },
+          "car_sdp_requests": [
+            34860,
+            34933,
+            34946,
+            35451,
+            35575,
+            35742,
+            35937
+          ],
+          "phone_sdp_requests": [
+            34937,
+            35970
+          ],
+          "directed_cafe": [],
+          "car_sabm_nonzero": [
+            {
+              "frame": 34901,
+              "channel": 3
+            },
+            {
+              "frame": 35592,
+              "channel": 5
+            },
+            {
+              "frame": 35948,
+              "channel": 4
+            }
+          ],
+          "wifi": [],
+          "app": {
+            "get": [],
+            "receipt_received": [],
+            "receipt_consumed": []
+          }
+        },
+        {
+          "case": "200_search",
+          "operation": "搜索见手机，直接返回，自行连接",
+          "app_wifi_window_local": [
+            "18:50:54",
+            "18:50:59.480"
+          ],
+          "hci_initiator": "car",
+          "handle": "0x0012",
+          "dial_frame": 36322,
+          "dial_local": "18:50:54.634384",
+          "acl_up_frame": 36326,
+          "acl_down_frame": 37325,
+          "acl_down_local": "18:51:00.326238",
+          "first_sdp": {
+            "frame": 36400,
+            "pdu": "request",
+            "direction": "car_to_phone",
+            "cid": "0x005a",
+            "channel_open": 36390,
+            "tid": 7,
+            "cafe": true,
+            "local": "18:50:54.762711",
+            "uuid16": [
+              "0x0003",
+              "0x0100"
+            ]
+          },
+          "car_sdp_requests": [
+            36400,
+            36459,
+            36464
+          ],
+          "phone_sdp_requests": [],
+          "directed_cafe": [
+            36400
+          ],
+          "car_sabm_nonzero": [
+            {
+              "frame": 36436,
+              "channel": 25
+            }
+          ],
+          "wifi": [
+            {
+              "frame": 15,
+              "time": "18:50:56.639350",
+              "kind": "syn",
+              "stream": 0,
+              "src_port": 48069,
+              "dst_port": 40369
+            },
+            {
+              "frame": 18,
+              "time": "18:50:56.643339",
+              "kind": "reset",
+              "stream": 0,
+              "src_port": 40369,
+              "dst_port": 48069
+            },
+            {
+              "frame": 22,
+              "time": "18:50:57.812046",
+              "kind": "syn",
+              "stream": 1,
+              "src_port": 44269,
+              "dst_port": 44679
+            },
+            {
+              "frame": 25,
+              "time": "18:50:57.816579",
+              "kind": "get",
+              "stream": 1,
+              "src_port": 44269,
+              "dst_port": 44679
+            },
+            {
+              "frame": 27,
+              "time": "18:50:57.824902",
+              "kind": "200",
+              "stream": 1,
+              "src_port": 44679,
+              "dst_port": 44269
+            }
+          ],
+          "app": {
+            "get": [
+              {
+                "line": 347,
+                "time": "18:50:57.820"
+              }
+            ],
+            "receipt_received": [
+              {
+                "line": 350,
+                "time": "18:50:57.824",
+                "receipt": 1,
+                "attempt": 2
+              }
+            ],
+            "receipt_consumed": [
+              {
+                "line": 384,
+                "time": "18:50:58.849",
+                "receipt": 1,
+                "attempt": 2
+              }
+            ]
+          }
+        }
+      ],
+      "gap_acl_down_to_next_dial_seconds": 17.500805,
+      "hmi_timestamp_available": false,
+      "generic_sdp": [
+        {
+          "request": 34933,
+          "response": 34938,
+          "attribute_bytes": 435,
+          "sha256": "4f3b7ab8aa37bcac13061c6dc6d5424318c22913b0c0d9c3975be40939abe06f",
+          "cafe": true,
+          "phone_marker": true
+        },
+        {
+          "request": 36459,
+          "response": 36460,
+          "attribute_bytes": 435,
+          "sha256": "4f3b7ab8aa37bcac13061c6dc6d5424318c22913b0c0d9c3975be40939abe06f",
+          "cafe": true,
+          "phone_marker": true
+        }
+      ],
+      "generic_reply_frames": [
+        34938,
+        36460
+      ],
+      "equal_attribute_bytes": 435,
+      "attribute_sha256": "4f3b7ab8aa37bcac13061c6dc6d5424318c22913b0c0d9c3975be40939abe06f",
+      "success_order": [
+        "directed_cafe",
+        "sabm25",
+        "generic_reply"
+      ],
+      "phone_controller": {
+        "scan_at_dial": [
+          {
+            "op": "0x0c1a",
+            "frame": 34661,
+            "local": "18:50:13.288662",
+            "mask": 3,
+            "complete": 34663,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c1a",
+            "frame": 34661,
+            "local": "18:50:13.288662",
+            "mask": 3,
+            "complete": 34663,
+            "status": "0x00"
+          }
+        ],
+        "eir_at_dial": [
+          {
+            "op": "0x0c52",
+            "frame": 34325,
+            "local": "18:49:48.324667",
+            "cafe": true,
+            "phone_marker": true,
+            "complete": 34326,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c52",
+            "frame": 34325,
+            "local": "18:49:48.324667",
+            "cafe": true,
+            "phone_marker": true,
+            "complete": 34326,
+            "status": "0x00"
+          }
+        ],
+        "writes_between_dials": [],
+        "resets_or_hardware_errors_between": [],
+        "scope": "手机控制器最后接受的写入；车机是否接收到 EIR 无空口证据。"
+      },
+      "local_listener_snapshots": [
+        [
+          {
+            "line": 19,
+            "local": "18:50:12.230",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 22,
+            "local": "18:50:27.364",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 95,
+            "local": "18:50:37.160",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 98,
+            "local": "18:50:37.164",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 101,
+            "local": "18:50:37.168",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          }
+        ],
+        [
+          {
+            "line": 140,
+            "local": "18:50:54.668",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 141,
+            "local": "18:50:54.817",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 143,
+            "local": "18:50:54.818",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          }
+        ]
+      ]
+    },
+    "204": {
+      "user_report": [
+        "首次列表无法连接，点击添加新设备后可以连接"
+      ],
+      "user_message_ids": [
+        "msg_01a2032f-ec2a-7301-a5fa-831a3a5072c9"
+      ],
+      "sources": {
+        "hci": {
+          "path": "bmw-204-vehicle-20261122-201251/raw/bluetooth/hci-279268.cfa",
+          "sha256": "5a8129b0521c9077aca0785d28f8301cd74b5492d0bf0f2e9070e50d52aa88a9"
+        },
+        "app": {
+          "path": "bmw-204-vehicle-20261122-201251/raw/app/hypercar-session.log",
+          "sha256": "974ee1d9448d5c2e2d2c747a1b9fb4923aefe75b04e174a0b6b2bfb4dd57f61e"
+        },
+        "operation_summary": {
+          "path": "205-204版宝马真车控制监听已恢复但未收到回连邀请.md",
+          "sha256": "68c179338ca403509bb52140c45af30debba0076017cac3010f3152d18382ef5"
+        },
+        "wifi": {
+          "path": "bmw-204-vehicle-20261122-201251/raw/wifi/baseline-pcap0",
+          "sha256": "9e6265f5bf18724bd7bb5e4172e3cb762a98943a573dbcbd66c6f23036e6a911"
+        }
+      },
+      "windows": [
+        {
+          "case": "204_first",
+          "operation": "等待和首次列表失败合窗",
+          "app_wifi_window_local": [
+            "20:09:52",
+            "20:10:31"
+          ],
+          "hci_initiator": "phone",
+          "handle": "0x0004",
+          "dial_frame": 4919,
+          "dial_local": "20:09:53.608210",
+          "acl_up_frame": 5000,
+          "acl_down_frame": 5571,
+          "acl_down_local": "20:10:00.037617",
+          "first_sdp": {
+            "frame": 5066,
+            "pdu": "request",
+            "direction": "phone_to_car",
+            "cid": "0x0040",
+            "channel_open": 5044,
+            "tid": 0,
+            "cafe": false,
+            "local": "20:09:55.830370",
+            "uuid16": [
+              "0x1200"
+            ]
+          },
+          "car_sdp_requests": [],
+          "phone_sdp_requests": [
+            5066,
+            5088,
+            5092,
+            5095
+          ],
+          "directed_cafe": [],
+          "car_sabm_nonzero": [],
+          "wifi": [],
+          "app": {
+            "get": [],
+            "receipt_received": [],
+            "receipt_consumed": []
+          }
+        },
+        {
+          "case": "204_add",
+          "operation": "点击添加新设备，成功；搜索页内具体操作时刻未知",
+          "app_wifi_window_local": [
+            "20:10:31",
+            "20:10:34.500"
+          ],
+          "hci_initiator": "car",
+          "handle": "0x0005",
+          "dial_frame": 6875,
+          "dial_local": "20:10:31.608836",
+          "acl_up_frame": 6879,
+          "acl_down_frame": 7561,
+          "acl_down_local": "20:10:35.133952",
+          "first_sdp": {
+            "frame": 6947,
+            "pdu": "request",
+            "direction": "car_to_phone",
+            "cid": "0x007d",
+            "channel_open": 6937,
+            "tid": 0,
+            "cafe": true,
+            "local": "20:10:31.696334",
+            "uuid16": [
+              "0x0003",
+              "0x0100"
+            ]
+          },
+          "car_sdp_requests": [
+            6947,
+            7006,
+            7010
+          ],
+          "phone_sdp_requests": [],
+          "directed_cafe": [
+            6947
+          ],
+          "car_sabm_nonzero": [
+            {
+              "frame": 6983,
+              "channel": 25
+            }
+          ],
+          "wifi": [
+            {
+              "frame": 99,
+              "time": "20:10:32.462495",
+              "kind": "syn",
+              "stream": 1,
+              "src_port": 48329,
+              "dst_port": 43593
+            },
+            {
+              "frame": 101,
+              "time": "20:10:32.467965",
+              "kind": "get",
+              "stream": 1,
+              "src_port": 48329,
+              "dst_port": 43593
+            },
+            {
+              "frame": 105,
+              "time": "20:10:32.473098",
+              "kind": "200",
+              "stream": 1,
+              "src_port": 43593,
+              "dst_port": 48329
+            }
+          ],
+          "app": {
+            "get": [
+              {
+                "line": 1316,
+                "time": "20:10:32.470"
+              }
+            ],
+            "receipt_received": [
+              {
+                "line": 1319,
+                "time": "20:10:32.472",
+                "receipt": 1,
+                "attempt": 1
+              }
+            ],
+            "receipt_consumed": [
+              {
+                "line": 1359,
+                "time": "20:10:33.664",
+                "receipt": 1,
+                "attempt": 1
+              }
+            ]
+          }
+        }
+      ],
+      "gap_acl_down_to_next_dial_seconds": 31.571219,
+      "hmi_timestamp_available": false,
+      "generic_sdp": [
+        {
+          "request": 7006,
+          "response": 7007,
+          "attribute_bytes": 435,
+          "sha256": "4f3b7ab8aa37bcac13061c6dc6d5424318c22913b0c0d9c3975be40939abe06f",
+          "cafe": true,
+          "phone_marker": true
+        }
+      ],
+      "generic_reply_frames": [
+        7007
+      ],
+      "equal_attribute_bytes": null,
+      "attribute_sha256": "4f3b7ab8aa37bcac13061c6dc6d5424318c22913b0c0d9c3975be40939abe06f",
+      "success_order": [
+        "directed_cafe",
+        "sabm25",
+        "generic_reply"
+      ],
+      "phone_controller": {
+        "scan_at_dial": [
+          {
+            "op": "0x0c1a",
+            "frame": 4682,
+            "local": "20:08:47.141488",
+            "mask": 3,
+            "complete": 4683,
+            "status": "0x00"
+          },
+          {
+            "op": "0x0c1a",
+            "frame": 4682,
+            "local": "20:08:47.141488",
+            "mask": 3,
+            "complete": 4683,
+            "status": "0x00"
+          }
+        ],
+        "eir_at_dial": [
+          null,
+          null
+        ],
+        "writes_between_dials": [],
+        "resets_or_hardware_errors_between": [],
+        "scope": "手机控制器最后接受的写入；车机是否接收到 EIR 无空口证据。"
+      },
+      "local_listener_snapshots": [
+        [
+          {
+            "line": 1068,
+            "local": "20:09:55.805",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 1129,
+            "local": "20:10:10.969",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 1135,
+            "local": "20:10:26.093",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          }
+        ],
+        [
+          {
+            "line": 1142,
+            "local": "20:10:31.748",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          },
+          {
+            "line": 1144,
+            "local": "20:10:31.749",
+            "cafe_generation": 1,
+            "cafe_registered": "true",
+            "cafe_channel": 25,
+            "marker_generation": 1,
+            "marker_registered": "true",
+            "marker_channel": 26
+          }
+        ]
+      ]
+    }
+  },
+  "prior_frame_index_sha256": "a22dc4a8cecef68070dbbd1c57aab687a9f620cd0c08bbfefd7e183ddbbcdf34",
+  "time_basis": "各轮归档已校准的当地钟面。CFA epoch 按 UTC 显示为当地钟面；Wi-Fi 按 Asia/Shanghai 显示。",
+  "limits": [
+    "每个 GET、receive、consume 是同一邀请的不同观测，同一轮只计一次。",
+    "失败的自动等待/列表点击或连续两次列表点击，共用无按键标记的观测窗。",
+    "搜索开始、发现、退出、列表按键都无同源时间戳，无法为某个 HCI 包标注搜索中或退出后。",
+    "V15 无同轮 Wi-Fi PCAP；GET 仅由 APP 读取。200 首次入网早于 Wi-Fi 抓包起点。",
+    "HCI 没有直接记录车端队列、角色 2、能力 5 或搜索进入/退出时的内部值。"
+  ]
+}

@@ -1,0 +1,936 @@
+{
+  "elf_sha256": {
+    "007_022_010": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060",
+    "006_012_003": "87e85c25461ee17750ad27f58671e82fe3ab617c32ebb224181453834d36ab00"
+  },
+  "checked_both_versions_equal": true,
+  "groups": {
+    "empty_queue": {
+      "no_poll": {
+        "idle_outcome": "previously_allowed",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "cache_already_false": {
+        "idle_outcome": "record_lookup",
+        "selected": 42,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "active": {
+        "idle_outcome": "ongoing_or_unfinished",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "unfinished": {
+        "idle_outcome": "ongoing_or_unfinished",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "denied": {
+        "idle_outcome": "denied_no_new_cycle_timer",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "presence_mode": {
+        "idle_outcome": "presence_check_list_first",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "no_roles": {
+        "idle_outcome": "empty_roles_presence_fallback",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "present_after_poll": {
+        "idle_outcome": "record_lookup",
+        "selected": 42,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "finished_task": {
+        "idle_outcome": "record_lookup",
+        "selected": 42,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "absent_phase0": {
+        "idle_outcome": "record_lookup",
+        "selected": 42,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "phase1_wrong_last": {
+        "idle_outcome": "next_device",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "present_phase0_wrong_last": {
+        "idle_outcome": "record_lookup",
+        "selected": 42,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "absent_phase0_wrong_last": {
+        "idle_outcome": "next_device",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "grade3": {
+        "idle_outcome": "no_role_candidate_presence_fallback",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        }
+      },
+      "unconfigured": {
+        "idle_outcome": "no_role_candidate_presence_fallback",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "user_disconnected": {
+        "idle_outcome": "no_role_candidate_presence_fallback",
+        "selected": null,
+        "exit_invite": null,
+        "first_click": null
+      }
+    },
+    "existing_queue": {
+      "0": {
+        "plan": "target_starts",
+        "record": "clean",
+        "dispatch": [
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "1": {
+        "plan": "target_starts",
+        "record": "role3",
+        "dispatch": [
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        },
+        "first_click": null
+      },
+      "2": {
+        "plan": "target_starts",
+        "record": "missing_proxy",
+        "dispatch": [
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "first_click": null
+      },
+      "3": {
+        "plan": "role9_then_target",
+        "record": "clean",
+        "dispatch": [
+          [
+            42,
+            9
+          ],
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "4": {
+        "plan": "role9_then_target",
+        "record": "role3",
+        "dispatch": [
+          [
+            42,
+            9
+          ],
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        },
+        "first_click": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        }
+      },
+      "5": {
+        "plan": "role9_then_target",
+        "record": "missing_proxy",
+        "dispatch": [
+          [
+            42,
+            9
+          ],
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "first_click": {
+          "outcome": "sequence-active",
+          "receipt": 0
+        }
+      },
+      "6": {
+        "plan": "other_then_target",
+        "record": "clean",
+        "dispatch": [
+          [
+            43,
+            2
+          ],
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "7": {
+        "plan": "other_then_target",
+        "record": "role3",
+        "dispatch": [
+          [
+            43,
+            2
+          ],
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        },
+        "first_click": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        }
+      },
+      "8": {
+        "plan": "other_then_target",
+        "record": "missing_proxy",
+        "dispatch": [
+          [
+            43,
+            2
+          ],
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "first_click": {
+          "outcome": "sequence-active",
+          "receipt": 0
+        }
+      },
+      "9": {
+        "plan": "role9_starts_then_target",
+        "record": "clean",
+        "dispatch": [
+          [
+            42,
+            9
+          ]
+        ],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "10": {
+        "plan": "role9_starts_then_target",
+        "record": "role3",
+        "dispatch": [
+          [
+            42,
+            9
+          ]
+        ],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "11": {
+        "plan": "role9_starts_then_target",
+        "record": "missing_proxy",
+        "dispatch": [
+          [
+            42,
+            9
+          ]
+        ],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "12": {
+        "plan": "other_starts_then_target",
+        "record": "clean",
+        "dispatch": [
+          [
+            43,
+            2
+          ]
+        ],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "13": {
+        "plan": "other_starts_then_target",
+        "record": "role3",
+        "dispatch": [
+          [
+            43,
+            2
+          ]
+        ],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "14": {
+        "plan": "other_starts_then_target",
+        "record": "missing_proxy",
+        "dispatch": [
+          [
+            43,
+            2
+          ]
+        ],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "15": {
+        "plan": "expired_then_target",
+        "record": "clean",
+        "dispatch": [
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "16": {
+        "plan": "expired_then_target",
+        "record": "role3",
+        "dispatch": [
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        },
+        "first_click": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        }
+      },
+      "17": {
+        "plan": "expired_then_target",
+        "record": "missing_proxy",
+        "dispatch": [
+          [
+            42,
+            2
+          ]
+        ],
+        "pending": 0,
+        "exit_invite": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "first_click": {
+          "outcome": "sequence-active",
+          "receipt": 0
+        }
+      },
+      "18": {
+        "plan": "expired_only",
+        "record": "clean",
+        "dispatch": [],
+        "pending": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "19": {
+        "plan": "expired_only",
+        "record": "role3",
+        "dispatch": [],
+        "pending": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "already-confirmed",
+          "receipt": 0
+        }
+      },
+      "20": {
+        "plan": "expired_only",
+        "record": "missing_proxy",
+        "dispatch": [],
+        "pending": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        }
+      },
+      "21": {
+        "plan": "target_busy",
+        "record": "clean",
+        "dispatch": [],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "22": {
+        "plan": "target_busy",
+        "record": "role3",
+        "dispatch": [],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "23": {
+        "plan": "target_busy",
+        "record": "missing_proxy",
+        "dispatch": [],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "24": {
+        "plan": "target_nonidle",
+        "record": "clean",
+        "dispatch": [],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "25": {
+        "plan": "target_nonidle",
+        "record": "role3",
+        "dispatch": [],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      },
+      "26": {
+        "plan": "target_nonidle",
+        "record": "missing_proxy",
+        "dispatch": [],
+        "pending": 1,
+        "exit_invite": null,
+        "first_click": null
+      }
+    },
+    "retry": {
+      "0": {
+        "old_sequence_completed": false,
+        "matching_proxy_delivered": false,
+        "first": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "retry": {
+          "outcome": "sequence-active",
+          "receipt": 0
+        }
+      },
+      "1": {
+        "old_sequence_completed": false,
+        "matching_proxy_delivered": true,
+        "first": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "retry": {
+          "outcome": "sequence-active",
+          "receipt": 0
+        }
+      },
+      "2": {
+        "old_sequence_completed": true,
+        "matching_proxy_delivered": false,
+        "first": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "retry": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        }
+      },
+      "3": {
+        "old_sequence_completed": true,
+        "matching_proxy_delivered": true,
+        "first": {
+          "outcome": "missing-proxy",
+          "receipt": 0
+        },
+        "retry": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      }
+    },
+    "joined": {
+      "0": {
+        "producer": "explicit_carplay",
+        "queued": {
+          "device_id": 42,
+          "role": 2
+        },
+        "queue_size": 1,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "1": {
+        "producer": "duplicate_carplay",
+        "queued": {
+          "device_id": 42,
+          "role": 2
+        },
+        "queue_size": 1,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "2": {
+        "producer": "explicit_other_device",
+        "queued": {
+          "device_id": 43,
+          "role": 2
+        },
+        "queue_size": 1,
+        "exit_invite": null
+      },
+      "3": {
+        "producer": "explicit_telephone",
+        "queued": {
+          "device_id": 42,
+          "role": 9
+        },
+        "queue_size": 1,
+        "exit_invite": null
+      },
+      "4": {
+        "producer": "found_other_request_target",
+        "queued": {
+          "device_id": 42,
+          "role": 2
+        },
+        "queue_size": 1,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "5": {
+        "producer": "found_target_request_other",
+        "queued": {
+          "device_id": 43,
+          "role": 2
+        },
+        "queue_size": 1,
+        "exit_invite": null
+      },
+      "6": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "7": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": true,
+        "present_used": 0,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "8": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "record_lookup",
+        "phase": 1,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "9": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": true,
+        "present_used": 0,
+        "idle_outcome": "record_lookup",
+        "phase": 1,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "10": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "11": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": true,
+        "present_used": 0,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "12": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "next_device",
+        "phase": 1,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "13": {
+        "producer": "found_BtDiscovery_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": true,
+        "present_used": 0,
+        "idle_outcome": "next_device",
+        "phase": 1,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "14": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "15": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": true,
+        "present_used": 1,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "16": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "record_lookup",
+        "phase": 1,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "17": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 42,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": true,
+        "present_used": 1,
+        "idle_outcome": "record_lookup",
+        "phase": 0,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      },
+      "18": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "19": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": false,
+        "update_delivered_before_selection": true,
+        "present_used": 1,
+        "idle_outcome": "previously_allowed",
+        "phase": 0,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "20": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": false,
+        "present_used": 0,
+        "idle_outcome": "next_device",
+        "phase": 1,
+        "exit_invite": null,
+        "first_click": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        }
+      },
+      "21": {
+        "producer": "found_BtDiscoveryPairableVisible_original0",
+        "last_id": 43,
+        "qualification_checked_in_search": true,
+        "update_delivered_before_selection": true,
+        "present_used": 1,
+        "idle_outcome": "record_lookup",
+        "phase": 0,
+        "exit_invite": {
+          "outcome": "dial-requested",
+          "receipt": 1
+        },
+        "first_click": null
+      }
+    }
+  },
+  "presence_writes": {
+    "visible": [
+      {
+        "state": "BtDiscoveryPairableVisible",
+        "submitted": 1,
+        "live": 1,
+        "mismatch_path": false,
+        "phase0_gate": true
+      }
+    ],
+    "on": [
+      {
+        "state": "BtOn",
+        "submitted": 0,
+        "live": 0,
+        "mismatch_path": false,
+        "phase0_gate": false
+      }
+    ],
+    "visible_then_on": [
+      {
+        "state": "BtDiscoveryPairableVisible",
+        "submitted": 1,
+        "live": 1,
+        "mismatch_path": false,
+        "phase0_gate": true
+      },
+      {
+        "state": "BtOn",
+        "submitted": 0,
+        "live": 0,
+        "mismatch_path": false,
+        "phase0_gate": false
+      }
+    ],
+    "on_then_visible": [
+      {
+        "state": "BtOn",
+        "submitted": 0,
+        "live": 0,
+        "mismatch_path": false,
+        "phase0_gate": false
+      },
+      {
+        "state": "BtDiscoveryPairableVisible",
+        "submitted": 1,
+        "live": 1,
+        "mismatch_path": false,
+        "phase0_gate": true
+      }
+    ],
+    "older_revision_on_submitted_last": [
+      {
+        "state": "BtDiscoveryPairableVisible",
+        "submitted": 1,
+        "live": 1,
+        "mismatch_path": false,
+        "phase0_gate": true
+      },
+      {
+        "state": "BtOn",
+        "submitted": 0,
+        "live": 0,
+        "mismatch_path": true,
+        "phase0_gate": false
+      }
+    ]
+  }
+}
