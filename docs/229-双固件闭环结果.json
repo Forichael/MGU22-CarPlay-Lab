@@ -1,0 +1,294 @@
+{
+  "007_022_010": {
+    "device_manager_sha256": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060",
+    "service_proxy_sha256": "acb5e1a39e50a339b34dabac383aa32d77ec85cc3671881212bf09adaadd1318",
+    "direct": [
+      {
+        "when": "before_auto",
+        "projection_id": 42,
+        "outcome": "auto"
+      },
+      {
+        "when": "before_click",
+        "projection_id": 42,
+        "outcome": "list"
+      },
+      {
+        "when": "after_click",
+        "projection_id": 42,
+        "outcome": "none"
+      },
+      {
+        "when": "before_auto",
+        "projection_id": 43,
+        "outcome": "none"
+      },
+      {
+        "when": "before_click",
+        "projection_id": 43,
+        "outcome": "none"
+      },
+      {
+        "when": "after_click",
+        "projection_id": 43,
+        "outcome": "none"
+      }
+    ],
+    "manual": [
+      {
+        "trigger": "auto",
+        "result": {
+          "target_id": 42,
+          "outcome": "dial-requested",
+          "applied_link": "ready",
+          "cafe": true,
+          "http": 200,
+          "receipt": 1,
+          "ok": true
+        }
+      },
+      {
+        "trigger": "list",
+        "result": {
+          "target_id": 42,
+          "outcome": "dial-requested",
+          "applied_link": "ready",
+          "cafe": true,
+          "http": 200,
+          "receipt": 1,
+          "ok": true
+        }
+      }
+    ],
+    "search_combinations": {
+      "dial-requested": 6,
+      "missing-proxy": 3,
+      "proxy-unavailable": 3,
+      "no-target": 4
+    },
+    "pending": [
+      {
+        "case": "same_request_becomes_ready",
+        "outcome": "dial-requested"
+      },
+      {
+        "case": "remains_offline",
+        "outcome": "proxy-unavailable-timeout"
+      },
+      {
+        "case": "initially_missing",
+        "outcome": "missing-proxy"
+      }
+    ],
+    "ipc": {
+      "accept": {
+        "status": 0,
+        "error": 0,
+        "elapsed_ms": 2,
+        "callbacks": 1
+      },
+      "reject": {
+        "status": 0,
+        "error": 13,
+        "elapsed_ms": 3,
+        "callbacks": 1
+      },
+      "silent": {
+        "status": 4,
+        "error": 0,
+        "elapsed_ms": 10003,
+        "callbacks": 1
+      },
+      "late": {
+        "status": 4,
+        "error": 0,
+        "elapsed_ms": 10004,
+        "callbacks": 1
+      }
+    },
+    "commands": {
+      "non-success-status-2": "converted-reply",
+      "non-success-status-3": "converted-reply",
+      "non-success-status-4": "converted-reply",
+      "status-4-nondefault-error": "converted-reply",
+      "deadline-retry": "schedule-retry",
+      "retry-disallowed": "converted-reply",
+      "retry-exhausted": "converted-reply",
+      "delivered-ok": "check-requirements",
+      "delivered-in-progress": "save-in-progress",
+      "delivered-error": "converted-reply"
+    },
+    "visits": {
+      "click-before-deadline": {
+        "active_after_callback": 0,
+        "list_dial": false
+      },
+      "click-after-deadline": {
+        "active_after_callback": 0,
+        "list_dial": true
+      },
+      "retry-scheduled": {
+        "active_after_callback": 42,
+        "list_dial": false
+      },
+      "obsolete-id": {
+        "active_after_callback": 42,
+        "list_dial": false
+      },
+      "watch-refused": {
+        "active_after_callback": 0,
+        "list_dial": true
+      },
+      "watch-accepted": {
+        "active_after_callback": 42,
+        "list_dial": false
+      }
+    }
+  },
+  "006_012_003": {
+    "device_manager_sha256": "87e85c25461ee17750ad27f58671e82fe3ab617c32ebb224181453834d36ab00",
+    "service_proxy_sha256": "2c4c1f3f6c19070bfa030ded571c1bf8375edd358af7944a00149393d99509f5",
+    "direct": [
+      {
+        "when": "before_auto",
+        "projection_id": 42,
+        "outcome": "auto"
+      },
+      {
+        "when": "before_click",
+        "projection_id": 42,
+        "outcome": "list"
+      },
+      {
+        "when": "after_click",
+        "projection_id": 42,
+        "outcome": "none"
+      },
+      {
+        "when": "before_auto",
+        "projection_id": 43,
+        "outcome": "none"
+      },
+      {
+        "when": "before_click",
+        "projection_id": 43,
+        "outcome": "none"
+      },
+      {
+        "when": "after_click",
+        "projection_id": 43,
+        "outcome": "none"
+      }
+    ],
+    "manual": [
+      {
+        "trigger": "auto",
+        "result": {
+          "target_id": 42,
+          "outcome": "dial-requested",
+          "applied_link": "ready",
+          "cafe": true,
+          "http": 200,
+          "receipt": 1,
+          "ok": true
+        }
+      },
+      {
+        "trigger": "list",
+        "result": {
+          "target_id": 42,
+          "outcome": "dial-requested",
+          "applied_link": "ready",
+          "cafe": true,
+          "http": 200,
+          "receipt": 1,
+          "ok": true
+        }
+      }
+    ],
+    "search_combinations": {
+      "dial-requested": 6,
+      "missing-proxy": 3,
+      "proxy-unavailable": 3,
+      "no-target": 4
+    },
+    "pending": [
+      {
+        "case": "same_request_becomes_ready",
+        "outcome": "dial-requested"
+      },
+      {
+        "case": "remains_offline",
+        "outcome": "proxy-unavailable-timeout"
+      },
+      {
+        "case": "initially_missing",
+        "outcome": "missing-proxy"
+      }
+    ],
+    "ipc": {
+      "accept": {
+        "status": 0,
+        "error": 0,
+        "elapsed_ms": 2,
+        "callbacks": 1
+      },
+      "reject": {
+        "status": 0,
+        "error": 13,
+        "elapsed_ms": 1,
+        "callbacks": 1
+      },
+      "silent": {
+        "status": 4,
+        "error": 0,
+        "elapsed_ms": 10003,
+        "callbacks": 1
+      },
+      "late": {
+        "status": 4,
+        "error": 0,
+        "elapsed_ms": 10002,
+        "callbacks": 1
+      }
+    },
+    "commands": {
+      "non-success-status-2": "converted-reply",
+      "non-success-status-3": "converted-reply",
+      "non-success-status-4": "converted-reply",
+      "status-4-nondefault-error": "converted-reply",
+      "deadline-retry": "schedule-retry",
+      "retry-disallowed": "converted-reply",
+      "retry-exhausted": "converted-reply",
+      "delivered-ok": "check-requirements",
+      "delivered-in-progress": "save-in-progress",
+      "delivered-error": "converted-reply"
+    },
+    "visits": {
+      "click-before-deadline": {
+        "active_after_callback": 0,
+        "list_dial": false
+      },
+      "click-after-deadline": {
+        "active_after_callback": 0,
+        "list_dial": true
+      },
+      "retry-scheduled": {
+        "active_after_callback": 42,
+        "list_dial": false
+      },
+      "obsolete-id": {
+        "active_after_callback": 42,
+        "list_dial": false
+      },
+      "watch-refused": {
+        "active_after_callback": 0,
+        "list_dial": true
+      },
+      "watch-accepted": {
+        "active_after_callback": 42,
+        "list_dial": false
+      }
+    }
+  }
+}
