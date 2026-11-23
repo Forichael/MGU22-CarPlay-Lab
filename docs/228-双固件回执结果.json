@@ -1,0 +1,674 @@
+{
+  "firmware": {
+    "007_022_010": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060",
+    "006_012_003": "87e85c25461ee17750ad27f58671e82fe3ab617c32ebb224181453834d36ab00"
+  },
+  "versions": {
+    "007_022_010": {
+      "wiring": {
+        "connect": {
+          "map": "0x268",
+          "lookup": "0x74bc80",
+          "dispatch_or_register": [
+            "0x74bcd8"
+          ]
+        },
+        "device-down": {
+          "map": "0x118",
+          "lookup": "0x75b838",
+          "dispatch_or_register": [
+            "0x75b85c"
+          ]
+        },
+        "device-unavailable": {
+          "map": "0x118",
+          "lookup": "0x75ce04",
+          "dispatch_or_register": [
+            "0x75ce28"
+          ]
+        },
+        "service-destroy": {
+          "map": "0x268",
+          "lookup": "0x75f468",
+          "dispatch_or_register": [
+            "0x75f48c"
+          ]
+        }
+      },
+      "gap": "retire",
+      "controller_release": [
+        {
+          "input_reason": "0x13",
+          "record_connected": false,
+          "events": [
+            "router_submit"
+          ],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x13",
+          "record_connected": true,
+          "events": [
+            "stored_acl"
+          ],
+          "pending_after": true
+        },
+        {
+          "input_reason": "0x22",
+          "record_connected": false,
+          "events": [],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x22",
+          "record_connected": true,
+          "events": [],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x16",
+          "record_connected": false,
+          "events": [
+            "router_submit"
+          ],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x16",
+          "record_connected": true,
+          "events": [
+            "stored_acl"
+          ],
+          "pending_after": true
+        }
+      ],
+      "client_budget": {
+        "constructor": "0x74237c",
+        "connect_argument": "0x74b010",
+        "initial_ms": 10000
+      },
+      "cases": [
+        {
+          "name": "仅普通断链",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "断链再交付两类设备离场",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "其他服务销毁",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "different-service",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "同名新对象销毁",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "new-same-name-service",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "原服务销毁后未重建",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "original-service",
+              "callback": [
+                2
+              ],
+              "command_pending": 0,
+              "active_device": 0
+            }
+          ],
+          "first_click": "missing-proxy",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "原服务销毁后重建",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "original-service",
+              "callback": [
+                2
+              ],
+              "command_pending": 0,
+              "active_device": 0
+            }
+          ],
+          "first_click": "dial-requested",
+          "receipt": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "name": "原服务重复通知",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "original-service",
+              "callback": [
+                2
+              ],
+              "command_pending": 0,
+              "active_device": 0
+            },
+            {
+              "input": "original-service",
+              "callback": [],
+              "command_pending": 0,
+              "active_device": 0
+            }
+          ],
+          "first_click": "dial-requested",
+          "receipt": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        }
+      ]
+    },
+    "006_012_003": {
+      "wiring": {
+        "connect": {
+          "map": "0x268",
+          "lookup": "0x73aea0",
+          "dispatch_or_register": [
+            "0x73aef8"
+          ]
+        },
+        "device-down": {
+          "map": "0x118",
+          "lookup": "0x74a880",
+          "dispatch_or_register": [
+            "0x74a8a4"
+          ]
+        },
+        "device-unavailable": {
+          "map": "0x118",
+          "lookup": "0x74be4c",
+          "dispatch_or_register": [
+            "0x74be70"
+          ]
+        },
+        "service-destroy": {
+          "map": "0x268",
+          "lookup": "0x74e4b0",
+          "dispatch_or_register": [
+            "0x74e4d4"
+          ]
+        }
+      },
+      "gap": "retire",
+      "controller_release": [
+        {
+          "input_reason": "0x13",
+          "record_connected": false,
+          "events": [
+            "router_submit"
+          ],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x13",
+          "record_connected": true,
+          "events": [
+            "stored_acl"
+          ],
+          "pending_after": true
+        },
+        {
+          "input_reason": "0x22",
+          "record_connected": false,
+          "events": [],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x22",
+          "record_connected": true,
+          "events": [],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x16",
+          "record_connected": false,
+          "events": [
+            "router_submit"
+          ],
+          "pending_after": false
+        },
+        {
+          "input_reason": "0x16",
+          "record_connected": true,
+          "events": [
+            "stored_acl"
+          ],
+          "pending_after": true
+        }
+      ],
+      "client_budget": {
+        "constructor": "0x7311c4",
+        "connect_argument": "0x73a230",
+        "initial_ms": 10000
+      },
+      "cases": [
+        {
+          "name": "仅普通断链",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "断链再交付两类设备离场",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "其他服务销毁",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "different-service",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "同名新对象销毁",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "new-same-name-service",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            }
+          ],
+          "first_click": "sequence-active",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "原服务销毁后未重建",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "original-service",
+              "callback": [
+                2
+              ],
+              "command_pending": 0,
+              "active_device": 0
+            }
+          ],
+          "first_click": "missing-proxy",
+          "receipt": {
+            "cafe": false,
+            "http": null,
+            "receipts": 0,
+            "ok": false
+          }
+        },
+        {
+          "name": "原服务销毁后重建",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "original-service",
+              "callback": [
+                2
+              ],
+              "command_pending": 0,
+              "active_device": 0
+            }
+          ],
+          "first_click": "dial-requested",
+          "receipt": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        },
+        {
+          "name": "原服务重复通知",
+          "auto_selected": 42,
+          "events": [
+            {
+              "input": "acl",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-sub",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "device-avail",
+              "callback": [],
+              "command_pending": 1,
+              "active_device": 42
+            },
+            {
+              "input": "original-service",
+              "callback": [
+                2
+              ],
+              "command_pending": 0,
+              "active_device": 0
+            },
+            {
+              "input": "original-service",
+              "callback": [],
+              "command_pending": 0,
+              "active_device": 0
+            }
+          ],
+          "first_click": "dial-requested",
+          "receipt": {
+            "cafe": true,
+            "http": 200,
+            "receipts": 1,
+            "ok": true
+          }
+        }
+      ]
+    }
+  }
+}
