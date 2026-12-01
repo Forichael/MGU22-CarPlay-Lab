@@ -25,6 +25,17 @@ cd K:\code\MGU22-CarPlay-Lab
 .\.venv\Scripts\python -m mgu_lab captures --out out\captures.json
 ~~~
 
+使用活跃主线跑验收，或在同一组返车条件下对比两轨
+
+~~~powershell
+.\.venv\Scripts\python.exe -m mgu_lab acceptance --app ..\HyperCarBridge --app-profile mainline --out out\acceptance-mainline.json
+.\.venv\Scripts\python.exe tools\compare_app_tracks.py
+~~~
+
+对比结果默认写入 `out/track-diff.json`。清单记录仓库 HEAD、工作树状态和实际加载的类摘要。145A 的回放修订号另列为 `replay_revision`。查看 `claimed_receiver_source` 可区分 145A 的 `receiver_device_id` 和主线的 `connection_id`。
+
+145A 会用发布信任根单独核验历史挑战样本。主线的 `compat_passthrough` 表示 APP 仅执行兼容交换，`authentication_aa05` 记录的是发出的 `0xAA05`。主线自检使用一份历史 `0x1D01` 和实验签名载荷，历史验签数为零。
+
 媒体联验使用 WSL Ubuntu，需要该机已有的 Cargo 离线缓存、Windows JDK、回放目录中的 FFmpeg、215 隔离媒体夹具和 204 的 Git 对象。它从 Git 归档编译 Rust，使用系统临时目录生成配对密钥与测试二进制，并把计数写回台架。
 
 ~~~powershell
@@ -34,15 +45,15 @@ wsl -- bash -lc 'cd /mnt/k/code/MGU22-CarPlay-Lab && python3 tools/media_smoke.p
 | 输入 | 默认位置与要求 |
 |---|---|
 | 两版固件 | 相邻 carplay-research/firmware-analysis/20261120-psdz-ivi。各版本的 elf 目录。程序验证所用 ELF 的 SHA-256。可用 --firmware-root 替换。 |
-| 手机实现 | 相邻 HyperCarBridge-145A。读取生产类、Android 回放替身、编译的定向单测和本地样本。可用 --app 替换。类路径与仓库不一致、缺少方法或测试样本会报错。报告记录关键类的摘要。 |
+| 手机实现 | 默认相邻 HyperCarBridge-145A。`--app` 可指向活跃主线，`--app-profile auto` 按回放清单或 Kotlin 编译目录识别。主线默认读取 145A 的 `bluetooth-ident.tsv`，可用 `BMW_REPLAY_IDENT` 指定另一份样本。 |
 | 实车材料 | 相邻 docs。既有封存样本按摘要定位。可用 --docs 和 --tshark 替换。 |
-| JDK 与缓存 | 默认用户目录下 .local/lib/jdk-17，可用 LAB_JDK 指定。JUnit 来自本地 Gradle 缓存，支持 GRADLE_USER_HOME。 |
+| JDK 与缓存 | 默认用户目录下 .local/lib/jdk-17，可用 LAB_JDK 指定。主线从本地 Gradle 缓存解析依赖，支持 GRADLE_USER_HOME。Android 35 SDK 可用 ANDROID_HOME 指定，默认查找 .local/lib/android-sdk。 |
 | 运行输出 | out 目录不入库。包含每一层的输入、实际执行的分支、固件 PC、逐次 TCP 结果以及手机回调、收据。 |
 
 ## 怎样读一条轨迹
 
 1. **自动返车是否选到这部手机**。看 auto_candidate.selected_id，表示上一台活动设备和重连条件过滤后实际传给记录查找的 ID。列表操作由用户点名，对它单独看 role_requested 和 role_selected。
-2. **有没有为 CarPlay 拨号**。看设备管理器的 outcome、能力 5/6 和代理调用，再看蓝牙阶段的定向 SDP 及 RFCOMM。拿到无线端点还要经过附件识别、验签与凭据交付。
+2. **有没有为 CarPlay 拨号**。看设备管理器的 outcome、能力 5/6 和代理调用，再看蓝牙阶段的定向 SDP 及 RFCOMM。无线交接还要观察附件识别、MFi 交换与凭据交付。
 3. **邀请是否真的到达**。看控制器按设备地址、服务名和端口选出什么，再对照 HTTP 状态与 APP 一次性收据。看见 PTR、发现手机、TCP accept 各有独立字段。
 4. **自动失败后直接点列表**。automatic_then_first_click 里的两个动作连续使用同一份设备内存。runs 里的同名列表行是独立实验，从相同投屏状态重建，适合隔离按钮本身的作用。
 5. **和旧实车记录对照**。observations 按原件、方向、时间窗、帧号／日志行列事件。缺少相应记录的字段为 null。holdout 只对有覆盖的 V17 数据判分。

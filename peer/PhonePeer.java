@@ -1,12 +1,17 @@
 import android.net.Network;
+import android.content.Context;
 import io.github.hypercar.net.CarPlayCtrlAdvertiser;
 import io.github.hypercar.net.CtrlInvitationMailbox;
 import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.SocketException;
+import java.util.Arrays;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -18,13 +23,35 @@ public final class PhonePeer {
         System.out.flush();
     }
 
+    private static CarPlayCtrlAdvertiser advertiser(AtomicInteger callbacks) throws ReflectiveOperationException {
+        Function1<Network, Unit> ignoreNetwork = network -> Unit.INSTANCE;
+        Class<?>[] legacy = {Context.class, Function0.class, Function1.class, Function2.class,
+            Function1.class, Function1.class, boolean.class, Function1.class};
+        Object[] args = {new Context(), (Function0<String>) () -> "02:00:00:00:00:2A",
+            (Function1<String, Unit>) line -> Unit.INSTANCE,
+            (Function2<CarPlayCtrlAdvertiser.Event, Long, Unit>) (event, attempt) -> Unit.INSTANCE,
+            (Function1<CtrlInvitationMailbox.Invitation<Network>, Unit>) receipt -> {
+                callbacks.incrementAndGet();
+                return Unit.INSTANCE;
+            }, ignoreNetwork, true, ignoreNetwork};
+        try {
+            return CarPlayCtrlAdvertiser.class.getConstructor(legacy).newInstance(args);
+        } catch (NoSuchMethodException missingLegacy) {
+            // Newer 145A builds add receiver record callbacks. Use the app's default behavior.
+            Class<?>[] params = Arrays.copyOf(legacy, 10);
+            params[8] = Function1.class;
+            params[9] = Function1.class;
+            Object[] extended = Arrays.copyOf(args, 10);
+            extended[8] = ignoreNetwork;
+            extended[9] = (Function1<Network, Long>) network -> null;
+            return CarPlayCtrlAdvertiser.class.getConstructor(params).newInstance(extended);
+        }
+    }
+
     @SuppressWarnings("unchecked")
     private static void visit(BufferedReader commands, boolean stale) throws Exception {
         var callbacks = new AtomicInteger();
-        var ctrl = new CarPlayCtrlAdvertiser(new android.content.Context(), () -> "02:00:00:00:00:2A",
-            line -> Unit.INSTANCE, (event, attempt) -> Unit.INSTANCE,
-            receipt -> { callbacks.incrementAndGet(); return Unit.INSTANCE; },
-            network -> Unit.INSTANCE, true, network -> Unit.INSTANCE);
+        var ctrl = advertiser(callbacks);
         var field = ctrl.getClass().getDeclaredField("mailbox");
         field.setAccessible(true);
         var mailbox = (CtrlInvitationMailbox<Network>) field.get(ctrl);

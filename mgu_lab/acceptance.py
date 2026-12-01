@@ -14,6 +14,9 @@ def sdp_reference(docs, tshark):
 
 
 def verify(report):
+    phone = report.get("phone_component", {})
+    claimed_id = 1 if phone.get("app_profile") == "mainline" else RECEIVER_ID
+    passes_corrupt_proof = phone.get("mfi_trust_mode") == "compat_passthrough"
     # 次数对应 SDP 定向搜索和手机实际消费的邀请。电话/媒体连接不计作 CarPlay。
     expected = {
         "manual_auto": (1, 1), "manual_list": (1, 1),
@@ -22,7 +25,7 @@ def verify(report):
         "lock_auto_idle": (1, 1), "lock_list_idle": (1, 1),
         "lock_auto_reload": (1, 1), "lock_list_reload": (1, 1),
         "missing_proxy": (0, 0), "no_sdp_service": (1, 0),
-        "no_iap_ready": (1, 0), "already_live_cap5": (0, 1),
+        "no_iap_ready": (1, int(passes_corrupt_proof)), "already_live_cap5": (0, 1),
         "wrong_bt_key": (1, 0), "no_advertisement": (1, 0),
         "wifi_independent": (0, 1), "old_new_port": (1, 1),
         "another_last_target": (0, 0), "stale_network_ticket": (1, 0),
@@ -36,7 +39,7 @@ def verify(report):
             peer = row["phone"]
             observed = (row["bluetooth"]["cafe_queries"], peer["invitation_callbacks"], peer["mailbox_receipts"],
                         peer["claimed_receiver"], row["control"]["http_status"])
-            want = (cafe, receipts, receipts, RECEIVER_ID if receipts else None, 200 if receipts else None)
+            want = (cafe, receipts, receipts, claimed_id if receipts else None, 200 if receipts else None)
             if observed != want:
                 raise ValueError(f"{version}/{name} 收发不符 {observed} != {want}")
         a, b = rows["manual_auto"]["device_manager"], rows["lock_auto"]["device_manager"]
@@ -47,7 +50,8 @@ def verify(report):
             actual = bytes.fromhex(rows["manual_auto"]["bluetooth"][kind])
             if actual[:1] + actual[3:] != expected_pdu[:1] + expected_pdu[3:]:
                 raise ValueError("台架 SDP 与 204 原帧除事务号外不符")
-        for case, counts in (("manual_auto", (1, 1, 1, 1)), ("no_iap_ready", (1, 0, 0, 0))):
+        corrupt_proof_counts = (1, 1, 1, 1) if passes_corrupt_proof else (1, 0, 0, 0)
+        for case, counts in (("manual_auto", (1, 1, 1, 1)), ("no_iap_ready", corrupt_proof_counts)):
             session = rows[case]["iap2"]
             fields = ("identification_1d02", "authentication_aa05", "wifi_request_5702", "wifi_credentials_received")
             if tuple(session[key] for key in fields) != counts:
