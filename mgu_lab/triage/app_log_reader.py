@@ -283,7 +283,9 @@ def read_text(source):
                 value = _epoch(raw / 1000)
             detail = {key: record[key] for key in (
                 "kind", "event", "stage", "source", "direction", "session", "connection_id",
-                "attempt", "message_id", "seq", "ack", "cseq", "status", "port", "channel",
+                "attempt", "network_epoch", "rtsp_trace_id", "barrier_token", "hid_op_id",
+                "message_id", "seq", "ack", "cseq", "status", "port", "channel",
+                "top_keys", "dropped", "detail",
             ) if key in record}
             event = _log_event(source, count, raw, value, "wire_event", "", detail=detail)
             if value is None:

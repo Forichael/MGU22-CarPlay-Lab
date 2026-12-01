@@ -78,10 +78,14 @@ def _semantic_label(label):
     val = label.removeprefix("mark:").lower().replace("-", "_")
     if "等待" in val or re.search(r"(?:auto.*wait|wait.*auto)", val):
         return "auto_wait"
-    if "列表" in val or re.search(r"(?:list.*click|click.*list|paired_list)", val):
+    if "列表" in val or re.search(r"(?:list.*(?:click|tap)|(?:click|tap).*list|paired_list)", val):
         return "first_list_click"
     if "添加" in val or re.search(r"add_(?:device|pair)|pairing", val):
         return "add_device"
+    if "按键" in val or re.search(r"steering_key|hid_key", val):
+        return "steering_key"
+    if "失败" in val or re.search(r"fail_hold|failure_hold", val):
+        return "fail_hold"
     if "返车" in val or re.search(r"return|unlock", val):
         return "return"
     if "锁车" in val or re.search(r"(?:^|_)lock(?:_|$)", val):
