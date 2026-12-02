@@ -1,0 +1,1272 @@
+{
+  "schema_version": 1,
+  "versions": [
+    "006_012_003",
+    "007_022_010"
+  ],
+  "elfs": {
+    "mdnsd": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "3fed6395661bfaa52f6d45387500098ebcb72d491177c128c14ec3603967cf94",
+        "007_022_010": "a6477302e65a3bbbb32610454a9a9e691bbfbcd7aac9da1687d3175da17fada5"
+      },
+      "targets": [
+        {
+          "id": "cache_lifecycle",
+          "stack": "mdns",
+          "anchors": {
+            "purge_or_reconfirm_ref": {
+              "006_012_003": {
+                "va": "0xbed8",
+                "entry_va": "0xbdec",
+                "end_va": "0xbf00"
+              },
+              "007_022_010": {
+                "va": "0xbed8",
+                "entry_va": "0xbdec",
+                "end_va": "0xbf00"
+              }
+            },
+            "last_answer_expired_ref": {
+              "006_012_003": {
+                "va": "0x17038",
+                "entry_va": "0x16f14",
+                "end_va": "0x17378"
+              },
+              "007_022_010": {
+                "va": "0x17038",
+                "entry_va": "0x16f14",
+                "end_va": "0x17378"
+              }
+            },
+            "receive_response_ref": {
+              "006_012_003": {
+                "va": "0x18e58",
+                "entry_va": "0x17cb8",
+                "end_va": "0x1a638"
+              },
+              "007_022_010": {
+                "va": "0x18e58",
+                "entry_va": "0x17cb8",
+                "end_va": "0x1a638"
+              }
+            }
+          },
+          "strings": [
+            "PurgeorReconfirmCacheRecord:",
+            "CacheRecordRmv: Last answer",
+            "mDNSCoreReceiveResponse: Pkt Record",
+            "in the CacheFlushRecords"
+          ]
+        },
+        {
+          "id": "server_browse_resolve",
+          "stack": "mdns",
+          "anchors": {
+            "ptr_result_ref": {
+              "006_012_003": {
+                "va": "0x3cadc",
+                "entry_va": "0x3ca60",
+                "end_va": "0x3cd14"
+              },
+              "007_022_010": {
+                "va": "0x3cadc",
+                "entry_va": "0x3ca60",
+                "end_va": "0x3cd14"
+              }
+            },
+            "browse_request_ref": {
+              "006_012_003": {
+                "va": "0x3db44",
+                "entry_va": "0x3da20",
+                "end_va": "0x3ddc0"
+              },
+              "007_022_010": {
+                "va": "0x3db44",
+                "entry_va": "0x3da20",
+                "end_va": "0x3ddc0"
+              }
+            },
+            "resolve_request_ref": {
+              "006_012_003": {
+                "va": "0x3df04",
+                "entry_va": "0x3ddc0",
+                "end_va": "0x3e278"
+              },
+              "007_022_010": {
+                "va": "0x3df04",
+                "entry_va": "0x3ddc0",
+                "end_va": "0x3e278"
+              }
+            },
+            "dns_resource_decode_ref": {
+              "006_012_003": {
+                "va": "0x35ce0",
+                "entry_va": "0x35a54",
+                "end_va": "0x35cf4"
+              },
+              "007_022_010": {
+                "va": "0x35ce0",
+                "entry_va": "0x35a54",
+                "end_va": "0x35cf4"
+              }
+            },
+            "resolve_result_ref": {
+              "006_012_003": {
+                "va": "0x3aa8c",
+                "entry_va": "0x3a7b4",
+                "end_va": "0x3aae0"
+              },
+              "007_022_010": {
+                "va": "0x3aa8c",
+                "entry_va": "0x3a7b4",
+                "end_va": "0x3aae0"
+              }
+            }
+          },
+          "strings": [
+            "FoundInstance: Should not be called",
+            "FoundInstance: %##s PTR",
+            "handle_browse_request: bad interfaceIndex",
+            "ERROR: handle_resolve_request",
+            "GetLargeResourceRecord:",
+            "DNSServiceResolve(%s) RESULT"
+          ]
+        }
+      ]
+    },
+    "libdns_sd.so.1": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "11bbab4b06a9309378562cb69745ebcdbf989070a9e38f1a1ac51b2043d18058",
+        "007_022_010": "22a80c74358be57b82c607a079d5cb1cac7b2baa9cd63aa39cb8503966e649e8"
+      },
+      "targets": [
+        {
+          "id": "dns_sd_client",
+          "stack": "mdns",
+          "anchors": {
+            "browse": {
+              "006_012_003": {
+                "va": "0x4688",
+                "entry_va": "0x4688",
+                "end_va": "0x480c"
+              },
+              "007_022_010": {
+                "va": "0x4688",
+                "entry_va": "0x4688",
+                "end_va": "0x480c"
+              }
+            },
+            "resolve": {
+              "006_012_003": {
+                "va": "0x41e0",
+                "entry_va": "0x41e0",
+                "end_va": "0x439c"
+              },
+              "007_022_010": {
+                "va": "0x41e0",
+                "entry_va": "0x41e0",
+                "end_va": "0x439c"
+              }
+            },
+            "query_record": {
+              "006_012_003": {
+                "va": "0x439c",
+                "entry_va": "0x439c",
+                "end_va": "0x4520"
+              },
+              "007_022_010": {
+                "va": "0x439c",
+                "entry_va": "0x439c",
+                "end_va": "0x4520"
+              }
+            },
+            "process_result": {
+              "006_012_003": {
+                "va": "0x3960",
+                "entry_va": "0x3960",
+                "end_va": "0x3d18"
+              },
+              "007_022_010": {
+                "va": "0x3960",
+                "entry_va": "0x3960",
+                "end_va": "0x3d18"
+              }
+            },
+            "txt_value": {
+              "006_012_003": {
+                "va": "0x216c",
+                "entry_va": "0x216c",
+                "end_va": "0x2208"
+              },
+              "007_022_010": {
+                "va": "0x216c",
+                "entry_va": "0x216c",
+                "end_va": "0x2208"
+              }
+            },
+            "txt_item": {
+              "006_012_003": {
+                "va": "0x223c",
+                "entry_va": "0x223c",
+                "end_va": "0x235c"
+              },
+              "007_022_010": {
+                "va": "0x223c",
+                "entry_va": "0x223c",
+                "end_va": "0x235c"
+              }
+            }
+          },
+          "symbols": [
+            "DNSServiceBrowse",
+            "DNSServiceResolve",
+            "DNSServiceQueryRecord",
+            "DNSServiceProcessResult",
+            "TXTRecordGetValuePtr",
+            "TXTRecordGetItemAtIndex"
+          ],
+          "strings": [
+            "DNSServiceProcessResult daemon version"
+          ]
+        }
+      ]
+    },
+    "sdip-connman": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "01563df25e7d93032e89719568c00daea7bfd4286311378348b3ae05e025ce01",
+        "007_022_010": "706bea50606722d66800027b92de21b44278d47f1bd119de9e2d357361ab047d"
+      },
+      "targets": [
+        {
+          "id": "sdip_service_state",
+          "stack": "wifi",
+          "anchors": {
+            "port_state": {
+              "006_012_003": {
+                "va": "0x2cb40",
+                "entry_va": "0x2cb40",
+                "end_va": "0x2cf08"
+              },
+              "007_022_010": {
+                "va": "0x2cb40",
+                "entry_va": "0x2cb40",
+                "end_va": "0x2cf08"
+              }
+            },
+            "active_connections": {
+              "006_012_003": {
+                "va": "0x302c0",
+                "entry_va": "0x302c0",
+                "end_va": "0x31c78"
+              },
+              "007_022_010": {
+                "va": "0x302c0",
+                "entry_va": "0x302c0",
+                "end_va": "0x31c78"
+              }
+            },
+            "port_state_reply_ref": {
+              "006_012_003": {
+                "va": "0x2bc3c",
+                "entry_va": "0x2bbe0",
+                "end_va": "0x2be8c"
+              },
+              "007_022_010": {
+                "va": "0x2bc3c",
+                "entry_va": "0x2bbe0",
+                "end_va": "0x2be8c"
+              }
+            }
+          },
+          "symbols": [
+            "updateServicePortState",
+            "onActiveConnectionsChanged"
+          ],
+          "strings": [
+            "br67",
+            "SdiConnectionManagerCommunicator::updateServicePortState("
+          ]
+        },
+        {
+          "id": "device_manager_status_publication",
+          "stack": "wifi",
+          "anchors": {
+            "device_disconnected": {
+              "006_012_003": {
+                "va": "0x44a2c",
+                "entry_va": "0x44a2c",
+                "end_va": "0x451e0"
+              },
+              "007_022_010": {
+                "va": "0x44a2c",
+                "entry_va": "0x44a2c",
+                "end_va": "0x451e0"
+              }
+            },
+            "send_status": {
+              "006_012_003": {
+                "va": "0x42b28",
+                "entry_va": "0x42b28",
+                "end_va": "0x42dfc"
+              },
+              "007_022_010": {
+                "va": "0x42b28",
+                "entry_va": "0x42b28",
+                "end_va": "0x42dfc"
+              }
+            },
+            "async_status_reply_ref": {
+              "006_012_003": {
+                "va": "0x41f48",
+                "entry_va": "0x41eec",
+                "end_va": "0x42184"
+              },
+              "007_022_010": {
+                "va": "0x41f48",
+                "entry_va": "0x41eec",
+                "end_va": "0x42184"
+              }
+            },
+            "confirm_disconnection": {
+              "006_012_003": {
+                "va": "0x431e4",
+                "entry_va": "0x431e4",
+                "end_va": "0x435c4"
+              },
+              "007_022_010": {
+                "va": "0x431e4",
+                "entry_va": "0x431e4",
+                "end_va": "0x435c4"
+              }
+            }
+          },
+          "symbols": [
+            "onDeviceDisconnected",
+            "sendConnectionStatus",
+            "confirmSdipDisconnection"
+          ],
+          "strings": [
+            "Cannot send connection status, DeviceManagementProxy is unavailable",
+            "ConnectionStatusAsync failed with status",
+            "DeviceManagerCommunicator::onDeviceDisconnected("
+          ]
+        }
+      ]
+    },
+    "libNmeCarPlay.so": {
+      "directory": "elf",
+      "sha256": {
+        "006_012_003": "05fd54148f8d2d9e70d9821ba38ae88934b176a56c05be4d9ec0743aee26b95d",
+        "007_022_010": "040efbd11f8223c1d78ab093018ab52e29c6a9277dd4788ebd4429c48e0918c2"
+      },
+      "targets": [
+        {
+          "id": "control_request",
+          "stack": "mdns",
+          "anchors": {
+            "send_connect": {
+              "006_012_003": {
+                "va": "0xafdcc",
+                "entry_va": "0xafdcc",
+                "end_va": "0xaffc0"
+              },
+              "007_022_010": {
+                "va": "0xafeac",
+                "entry_va": "0xafeac",
+                "end_va": "0xb00a0"
+              }
+            },
+            "send_http_callback": {
+              "006_012_003": {
+                "va": "0xd6fcc",
+                "entry_va": "0xd6fcc",
+                "end_va": "0xd7658"
+              },
+              "007_022_010": {
+                "va": "0xd70ec",
+                "entry_va": "0xd70ec",
+                "end_va": "0xd7778"
+              }
+            },
+            "choose_service": {
+              "006_012_003": {
+                "va": "0xd65a8",
+                "entry_va": "0xd65a8",
+                "end_va": "0xd6834"
+              },
+              "007_022_010": {
+                "va": "0xd66c8",
+                "entry_va": "0xd66c8",
+                "end_va": "0xd6954"
+              }
+            },
+            "read_endpoint": {
+              "006_012_003": {
+                "va": "0xd5b40",
+                "entry_va": "0xd5b40",
+                "end_va": "0xd5b7c"
+              },
+              "007_022_010": {
+                "va": "0xd5c60",
+                "entry_va": "0xd5c60",
+                "end_va": "0xd5c9c"
+              }
+            },
+            "control_browse_type_ref": {
+              "006_012_003": {
+                "va": "0xd76d0",
+                "entry_va": "0xd7660",
+                "end_va": "0xd7814"
+              },
+              "007_022_010": {
+                "va": "0xd77f0",
+                "entry_va": "0xd7780",
+                "end_va": "0xd7934"
+              }
+            },
+            "http_client_error_ref": {
+              "006_012_003": {
+                "va": "0xbabb4",
+                "entry_va": "0xbaa4c",
+                "end_va": "0xbabf8"
+              },
+              "007_022_010": {
+                "va": "0xbacb4",
+                "entry_va": "0xbab4c",
+                "end_va": "0xbacf8"
+              }
+            },
+            "http_client_state_machine_error_ref": {
+              "006_012_003": {
+                "va": "0xbacbc",
+                "entry_va": "0xbacac",
+                "end_va": "0xbb6b4"
+              },
+              "007_022_010": {
+                "va": "0xbadbc",
+                "entry_va": "0xbadac",
+                "end_va": "0xbb7b4"
+              }
+            }
+          },
+          "symbols": [
+            "_SendConnect"
+          ],
+          "strings": [
+            "_carplay-ctrl._tcp",
+            "/ctrl-int/1/%s",
+            "_HTTPClientErrorHandler",
+            "_HTTPClientConnectHandler"
+          ]
+        },
+        {
+          "id": "resolve_and_txt",
+          "stack": "mdns",
+          "anchors": {
+            "resolve_call": {
+              "006_012_003": {
+                "va": "0xd6924",
+                "entry_va": "0xd6840",
+                "end_va": "0xd6bb8"
+              },
+              "007_022_010": {
+                "va": "0xd6a44",
+                "entry_va": "0xd6960",
+                "end_va": "0xd6cd8"
+              }
+            },
+            "browse_call": {
+              "006_012_003": {
+                "va": "0xe8cf8",
+                "entry_va": "0xe8bc0",
+                "end_va": "0xe90d4"
+              },
+              "007_022_010": {
+                "va": "0xe8e18",
+                "entry_va": "0xe8ce0",
+                "end_va": "0xe91f4"
+              }
+            },
+            "txt_read_call": {
+              "006_012_003": {
+                "va": "0xe7294",
+                "entry_va": "0xe7140",
+                "end_va": "0xe7338"
+              },
+              "007_022_010": {
+                "va": "0xe73b4",
+                "entry_va": "0xe7260",
+                "end_va": "0xe7458"
+              }
+            }
+          },
+          "strings": [
+            "_BonjourBrowser_RetryTimerFired",
+            "CarPlayControl DNSServiceContext"
+          ]
+        },
+        {
+          "id": "session_transport_end",
+          "stack": "projection",
+          "anchors": {
+            "recv_result": {
+              "006_012_003": {
+                "va": "0x98f68",
+                "entry_va": "0x98b20",
+                "end_va": "0x9945c"
+              },
+              "007_022_010": {
+                "va": "0x99048",
+                "entry_va": "0x98c00",
+                "end_va": "0x9953c"
+              }
+            },
+            "socket_read_result": {
+              "006_012_003": {
+                "va": "0xc1e64",
+                "entry_va": "0xc1e04",
+                "end_va": "0xc1ef0"
+              },
+              "007_022_010": {
+                "va": "0xc1f64",
+                "entry_va": "0xc1f04",
+                "end_va": "0xc1ff0"
+              }
+            },
+            "second_socket_read_result": {
+              "006_012_003": {
+                "va": "0xc1f50",
+                "entry_va": "0xc1f08",
+                "end_va": "0xc1fa4"
+              },
+              "007_022_010": {
+                "va": "0xc2050",
+                "entry_va": "0xc2008",
+                "end_va": "0xc20a4"
+              }
+            },
+            "session_failed": {
+              "006_012_003": {
+                "va": "0x225e0",
+                "entry_va": "0x225e0",
+                "end_va": "0x22700"
+              },
+              "007_022_010": {
+                "va": "0x225e0",
+                "entry_va": "0x225e0",
+                "end_va": "0x22700"
+              }
+            },
+            "server_session_failed_ref": {
+              "006_012_003": {
+                "va": "0xa1788",
+                "entry_va": "0xa1720",
+                "end_va": "0xa19b8"
+              },
+              "007_022_010": {
+                "va": "0xa1868",
+                "entry_va": "0xa1800",
+                "end_va": "0xa1a98"
+              }
+            }
+          },
+          "strings": [
+            "HTTPConnectionDetach",
+            "OnSessionFailed(server",
+            "SessionFailed() callback enter",
+            "AirPlayServerSessionFailed() ->"
+          ]
+        },
+        {
+          "id": "cinemo_resource_modes",
+          "stack": "projection",
+          "anchors": {
+            "screen_borrow_ref": {
+              "006_012_003": {
+                "va": "0x26998",
+                "entry_va": "0x26730",
+                "end_va": "0x26ad4"
+              },
+              "007_022_010": {
+                "va": "0x26998",
+                "entry_va": "0x26730",
+                "end_va": "0x26ad4"
+              }
+            },
+            "audio_borrow_ref": {
+              "006_012_003": {
+                "va": "0x268dc",
+                "entry_va": "0x26730",
+                "end_va": "0x26ad4"
+              },
+              "007_022_010": {
+                "va": "0x268dc",
+                "entry_va": "0x26730",
+                "end_va": "0x26ad4"
+              }
+            }
+          },
+          "strings": [
+            "ChangeModes() borrow 'Main screen'",
+            "ChangeModes() borrow 'Main Audio'",
+            "CARPLAY_TRANSFER_TYPE_UNBORROW",
+            "Disconnect() session is null"
+          ]
+        }
+      ]
+    },
+    "carplay": {
+      "directory": "elf",
+      "sha256": {
+        "006_012_003": "1653e6f3efc64f27176fcb4a3baf23c0817edc49a54fe8dd936b2ba8dffe3d28",
+        "007_022_010": "40e6fa6e09222add968aa4f6743033c14adb12afaf1501ec20a7a339ad1fec1a"
+      },
+      "targets": [
+        {
+          "id": "control_device_lookup",
+          "stack": "mdns",
+          "anchors": {
+            "find_by_bt_mac": {
+              "006_012_003": {
+                "va": "0x3c5c84",
+                "entry_va": "0x3c5ba0",
+                "end_va": "0x3c5d10"
+              },
+              "007_022_010": {
+                "va": "0x3c6ba4",
+                "entry_va": "0x3c6ac0",
+                "end_va": "0x3c6c30"
+              }
+            },
+            "find_bucket": {
+              "006_012_003": {
+                "va": "0x3c647c",
+                "entry_va": "0x3c63c0",
+                "end_va": "0x3c64e0"
+              },
+              "007_022_010": {
+                "va": "0x3c739c",
+                "entry_va": "0x3c72e0",
+                "end_va": "0x3c7400"
+              }
+            }
+          },
+          "symbols": [
+            "findByBtMac"
+          ],
+          "strings": [
+            "AvailableDevices::findByBtMac("
+          ]
+        },
+        {
+          "id": "send_result_clear_and_retry",
+          "stack": "mdns",
+          "anchors": {
+            "send_result": {
+              "006_012_003": {
+                "va": "0x3cad08",
+                "entry_va": "0x3cac04",
+                "end_va": "0x3caf14"
+              },
+              "007_022_010": {
+                "va": "0x3cbc28",
+                "entry_va": "0x3cbb24",
+                "end_va": "0x3cbe34"
+              }
+            },
+            "clear_old_selection": {
+              "006_012_003": {
+                "va": "0x3cade0",
+                "entry_va": "0x3cac04",
+                "end_va": "0x3caf14"
+              },
+              "007_022_010": {
+                "va": "0x3cbd00",
+                "entry_va": "0x3cbb24",
+                "end_va": "0x3cbe34"
+              }
+            },
+            "retry_timer": {
+              "006_012_003": {
+                "va": "0x3cae9c",
+                "entry_va": "0x3cac04",
+                "end_va": "0x3caf14"
+              },
+              "007_022_010": {
+                "va": "0x3cbdbc",
+                "entry_va": "0x3cbb24",
+                "end_va": "0x3cbe34"
+              }
+            },
+            "schedule_retry": {
+              "006_012_003": {
+                "va": "0x3caeb4",
+                "entry_va": "0x3cac04",
+                "end_va": "0x3caf14"
+              },
+              "007_022_010": {
+                "va": "0x3cbdd4",
+                "entry_va": "0x3cbb24",
+                "end_va": "0x3cbe34"
+              }
+            }
+          },
+          "strings": [
+            "ConnectivityFsm::onSendConnectResult",
+            "RetryConnectionRequest"
+          ]
+        },
+        {
+          "id": "projection_result_and_device_id",
+          "stack": "projection",
+          "anchors": {
+            "record_active_id": {
+              "006_012_003": {
+                "va": "0x3d4bf8",
+                "entry_va": "0x3d4a40",
+                "end_va": "0x3d4cd8"
+              },
+              "007_022_010": {
+                "va": "0x3d5b18",
+                "entry_va": "0x3d5960",
+                "end_va": "0x3d5bf8"
+              }
+            },
+            "session_finalized": {
+              "006_012_003": {
+                "va": "0x3d464c",
+                "entry_va": "0x3d45c0",
+                "end_va": "0x3d4680"
+              },
+              "007_022_010": {
+                "va": "0x3d556c",
+                "entry_va": "0x3d54e0",
+                "end_va": "0x3d55a0"
+              }
+            },
+            "set_disconnect_reason": {
+              "006_012_003": {
+                "va": "0x3c7634",
+                "entry_va": "0x3c75c0",
+                "end_va": "0x3c7690"
+              },
+              "007_022_010": {
+                "va": "0x3c8554",
+                "entry_va": "0x3c84e0",
+                "end_va": "0x3c85b0"
+              }
+            },
+            "idle_report_guard": {
+              "006_012_003": {
+                "va": "0x3d5224",
+                "entry_va": "0x3d5140",
+                "end_va": "0x3d53c8"
+              },
+              "007_022_010": {
+                "va": "0x3d6144",
+                "entry_va": "0x3d6060",
+                "end_va": "0x3d62e8"
+              }
+            },
+            "disconnect_result_map": {
+              "006_012_003": {
+                "va": "0x3c7714",
+                "entry_va": "0x3c7690",
+                "end_va": "0x3c7824"
+              },
+              "007_022_010": {
+                "va": "0x3c8634",
+                "entry_va": "0x3c85b0",
+                "end_va": "0x3c8744"
+              }
+            },
+            "send_status": {
+              "006_012_003": {
+                "va": "0x3b79e8",
+                "entry_va": "0x3b7880",
+                "end_va": "0x3b7b20"
+              },
+              "007_022_010": {
+                "va": "0x3b8908",
+                "entry_va": "0x3b87a0",
+                "end_va": "0x3b8a40"
+              }
+            }
+          },
+          "strings": [
+            "reportDisconnectReasonToDm()",
+            "::onEntry(const TEvent&) [with TEvent = carplay::connectivity::fsm::events::SessionFinalized]",
+            "Session finalized, executing delayed teardown"
+          ]
+        },
+        {
+          "id": "carplay_screen_audio_resources",
+          "stack": "projection",
+          "anchors": {
+            "display_off_check_ref": {
+              "006_012_003": {
+                "va": "0x38ab5c",
+                "entry_va": "0x38aad0",
+                "end_va": "0x38aee8"
+              },
+              "007_022_010": {
+                "va": "0x38ba7c",
+                "entry_va": "0x38b9f0",
+                "end_va": "0x38be08"
+              }
+            },
+            "popup_unborrow_ref": {
+              "006_012_003": {
+                "va": "0x38b9b0",
+                "entry_va": "0x38b70c",
+                "end_va": "0x38ba50"
+              },
+              "007_022_010": {
+                "va": "0x38c8d0",
+                "entry_va": "0x38c62c",
+                "end_va": "0x38c970"
+              }
+            },
+            "borrow_take_ref": {
+              "006_012_003": {
+                "va": "0x38d028",
+                "entry_va": "0x38c920",
+                "end_va": "0x38d6a8"
+              },
+              "007_022_010": {
+                "va": "0x38df48",
+                "entry_va": "0x38d848",
+                "end_va": "0x38e5c8"
+              }
+            }
+          },
+          "strings": [
+            "Screen is not borrowed for Display off",
+            "Suppressing initial UNBORROW",
+            "BORROW ends with TAKE",
+            "borrowConstraint:"
+          ]
+        }
+      ]
+    },
+    "devicemanager": {
+      "directory": "elf",
+      "sha256": {
+        "006_012_003": "87e85c25461ee17750ad27f58671e82fe3ab617c32ebb224181453834d36ab00",
+        "007_022_010": "d4e44c9af3c99eaae0fb18d4cc470a7cde50bac64e284cc71782d65bcf04f060"
+      },
+      "targets": [
+        {
+          "id": "wifi_station_loss",
+          "stack": "wifi",
+          "anchors": {
+            "wifi_disconnect_notification": {
+              "006_012_003": {
+                "va": "0xef0560",
+                "entry_va": "0xeee920",
+                "end_va": "0xef123c"
+              },
+              "007_022_010": {
+                "va": "0xf18c28",
+                "entry_va": "0xf16e30",
+                "end_va": "0xf19874"
+              }
+            },
+            "role_gate": {
+              "006_012_003": {
+                "va": "0x1375cb4",
+                "entry_va": "0x1375b78",
+                "end_va": "0x13763d8"
+              },
+              "007_022_010": {
+                "va": "0x13ab4a8",
+                "entry_va": "0x13ab36c",
+                "end_va": "0x13abea4"
+              }
+            },
+            "br67_ref": {
+              "006_012_003": {
+                "va": "0xe0c3f4",
+                "entry_va": "0xe0c210",
+                "end_va": "0xe0c644"
+              },
+              "007_022_010": {
+                "va": "0xe3580c",
+                "entry_va": "0xe35628",
+                "end_va": "0xe35a5c"
+              }
+            }
+          },
+          "symbols": [
+            "WifiStationHandler::updateRecord",
+            "18WifiStationHandler12updateRecord",
+            "updateDataWifiDisconnected"
+          ],
+          "strings": [
+            "br67",
+            "GlobalCommandInterface::updateDataWifiDisconnected"
+          ]
+        },
+        {
+          "id": "manual_clear_capability_6",
+          "stack": "wifi",
+          "anchors": {
+            "clear_capability": {
+              "006_012_003": {
+                "va": "0x13749a8",
+                "entry_va": "0x1374474",
+                "end_va": "0x1375b60"
+              },
+              "007_022_010": {
+                "va": "0x13aa11c",
+                "entry_va": "0x13a9be8",
+                "end_va": "0x13ab354"
+              }
+            }
+          },
+          "symbols": [
+            "updateDataBtDisconnected"
+          ]
+        },
+        {
+          "id": "projection_status_receiver",
+          "stack": "projection",
+          "anchors": {
+            "result_3_or_5": {
+              "006_012_003": {
+                "va": "0x10c5898",
+                "entry_va": "0x10c48f4",
+                "end_va": "0x10c67a4"
+              },
+              "007_022_010": {
+                "va": "0x10f0c0c",
+                "entry_va": "0x10efc68",
+                "end_va": "0x10f1a2c"
+              }
+            },
+            "loss_state_check": {
+              "006_012_003": {
+                "va": "0x10c5930",
+                "entry_va": "0x10c48f4",
+                "end_va": "0x10c67a4"
+              },
+              "007_022_010": {
+                "va": "0x10f0ca4",
+                "entry_va": "0x10efc68",
+                "end_va": "0x10f1a2c"
+              }
+            },
+            "result_forward": {
+              "006_012_003": {
+                "va": "0x11a93fc",
+                "entry_va": "0x11a888c",
+                "end_va": "0x11ab9d0"
+              },
+              "007_022_010": {
+                "va": "0x11d4a2c",
+                "entry_va": "0x11d3ebc",
+                "end_va": "0x11d7000"
+              }
+            }
+          },
+          "symbols": [
+            "connStatusCarPlay",
+            "GlobalSequencer::connectionStatus",
+            "15GlobalSequencer16connectionStatus"
+          ]
+        }
+      ]
+    },
+    "connmand": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "70125799e4aa908a5129bc8864e98ad1ca739ba80484515b8b62a724a9ebfdf6",
+        "007_022_010": "738ba91cfd0427d6c4cac3ae669f6014bcdc9ae52d2f4af60c1fd00d8ab13c66"
+      },
+      "targets": [
+        {
+          "id": "hotspot_link_and_tethering",
+          "stack": "wifi",
+          "anchors": {
+            "disable_tether_ref": {
+              "006_012_003": {
+                "va": "0x304d0",
+                "entry_va": "0x303a0",
+                "end_va": "0x305a4"
+              },
+              "007_022_010": {
+                "va": "0x304d0",
+                "entry_va": "0x303a0",
+                "end_va": "0x305a4"
+              }
+            },
+            "tether_notify": {
+              "006_012_003": {
+                "va": "0x8cd30",
+                "entry_va": "0x8cd30",
+                "end_va": "0x8cdd4"
+              },
+              "007_022_010": {
+                "va": "0x8cd30",
+                "entry_va": "0x8cd30",
+                "end_va": "0x8cdd4"
+              }
+            },
+            "tether_event": {
+              "006_012_003": {
+                "va": "0x8cc00",
+                "entry_va": "0x8cc00",
+                "end_va": "0x8cd30"
+              },
+              "007_022_010": {
+                "va": "0x8cc00",
+                "entry_va": "0x8cc00",
+                "end_va": "0x8cd30"
+              }
+            },
+            "network_connected": {
+              "006_012_003": {
+                "va": "0x544c0",
+                "entry_va": "0x544c0",
+                "end_va": "0x545b8"
+              },
+              "007_022_010": {
+                "va": "0x544c0",
+                "entry_va": "0x544c0",
+                "end_va": "0x545b8"
+              }
+            }
+          },
+          "symbols": [
+            "connman_technology_tethering_notify",
+            "connman_technology_tethering_trigger_event",
+            "connman_network_set_connected"
+          ],
+          "strings": [
+            "disable tethering ifname=",
+            "__connman_tethering_set_disabled",
+            "interface_disconnect_result",
+            "g_supplicant_interface_station_disconnect",
+            "br67"
+          ]
+        }
+      ]
+    },
+    "wpa_supplicant": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "ebcbf94ce213005bbd10a2f834d60e9833c28294db85690d2992ead1216d0875",
+        "007_022_010": "658f8f3c62b5965aa3bcae078ba8c43e44c26a6bfe8c323d46c5cc81652bb6fe"
+      },
+      "targets": [
+        {
+          "id": "supplicant_link_loss",
+          "stack": "wifi",
+          "strings": [
+            "CTRL-EVENT-DISCONNECTED bssid=",
+            "nl80211: Interface down (",
+            "nl80211: Ignore disconnect event when using userspace SME"
+          ],
+          "anchors": {
+            "nl80211_interface_down_ref": {
+              "006_012_003": {
+                "va": "0x188ae0",
+                "entry_va": "0x1887e0",
+                "end_va": "0x188e9c"
+              },
+              "007_022_010": {
+                "va": "0x188ae0",
+                "entry_va": "0x1887e0",
+                "end_va": "0x188e9c"
+              }
+            },
+            "disconnect_event_ref": {
+              "006_012_003": {
+                "va": "0x161f88",
+                "entry_va": "0x161ecc",
+                "end_va": "0x161fa4"
+              },
+              "007_022_010": {
+                "va": "0x161f88",
+                "entry_va": "0x161ecc",
+                "end_va": "0x161fa4"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "libconnman.proxy.dbus.so.3.2.3-2": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "c4bb3cec114eb64698776307d184565ccab4cc047e29aaba93282c1394d46a8b",
+        "007_022_010": "c4bb3cec114eb64698776307d184565ccab4cc047e29aaba93282c1394d46a8b"
+      },
+      "targets": [
+        {
+          "id": "connman_dbus_signals",
+          "stack": "wifi",
+          "strings": [
+            "PropertyChanged",
+            "TechnologyAdded"
+          ],
+          "anchors": {
+            "property_changed_ref": {
+              "006_012_003": {
+                "va": "0x2e570",
+                "entry_va": "0x2e500",
+                "end_va": "0x2ee70"
+              },
+              "007_022_010": {
+                "va": "0x2e570",
+                "entry_va": "0x2e500",
+                "end_va": "0x2ee70"
+              }
+            },
+            "technology_added_ref": {
+              "006_012_003": {
+                "va": "0x2e654",
+                "entry_va": "0x2e500",
+                "end_va": "0x2ee70"
+              },
+              "007_022_010": {
+                "va": "0x2e654",
+                "entry_va": "0x2e500",
+                "end_va": "0x2ee70"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "libconnman.stub.dbus.so.3.2.3-2": {
+      "directory": "elf-net",
+      "sha256": {
+        "006_012_003": "7aea0f793120902fb0b3ca1fc6eb20e60ad619c4e770c95a9f31642715236aa6",
+        "007_022_010": "7aea0f793120902fb0b3ca1fc6eb20e60ad619c4e770c95a9f31642715236aa6"
+      },
+      "targets": [
+        {
+          "id": "connman_dbus_signals",
+          "stack": "wifi",
+          "strings": [
+            "PropertyChanged",
+            "TechnologyAdded"
+          ],
+          "anchors": {
+            "property_changed_ref": {
+              "006_012_003": {
+                "va": "0x2b200",
+                "entry_va": "0x2b120",
+                "end_va": "0x2b34c"
+              },
+              "007_022_010": {
+                "va": "0x2b200",
+                "entry_va": "0x2b120",
+                "end_va": "0x2b34c"
+              }
+            },
+            "technology_added_ref": {
+              "006_012_003": {
+                "va": "0x29438",
+                "entry_va": "0x29360",
+                "end_va": "0x294e0"
+              },
+              "007_022_010": {
+                "va": "0x29438",
+                "entry_va": "0x29360",
+                "end_va": "0x294e0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "GeniviBTService": {
+      "directory": "elf",
+      "sha256": {
+        "006_012_003": "51ea2dbe61ae7c1dc2da586e90d6477ea11c27d9bfc199f95cb74130c11b3667",
+        "007_022_010": "e47c53708492a4866d94159e9d74837382dbbe11aa995198cd59514e386dae3c"
+      },
+      "targets": [
+        {
+          "id": "classic_bt_disconnect",
+          "stack": "projection",
+          "symbols": [
+            "CBtStackModule::resetAdapter",
+            "14CBtStackModule12resetAdapter"
+          ],
+          "strings": [
+            "CBtStackModule::resetAdapter(): Failed to detach the thread",
+            "BSS_GAP_ERROR_RFCOMM"
+          ],
+          "anchors": {
+            "reset_adapter_ref": {
+              "006_012_003": {
+                "va": "0x9b4c0",
+                "entry_va": "0x9b460",
+                "end_va": "0x9b608"
+              },
+              "007_022_010": {
+                "va": "0x9bbe8",
+                "entry_va": "0x9bb88",
+                "end_va": "0x9bd30"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "libbssservice.so": {
+      "directory": "elf",
+      "sha256": {
+        "006_012_003": "7689e17e52c1adcd1263cbd2f83e4df653f0701d5532e7833df3334f8cf38e36",
+        "007_022_010": "0dbcf1c739384606f30e2a8433bab802dda9348995204a3a91306f7d34401768"
+      },
+      "targets": [
+        {
+          "id": "classic_rfcomm_disconnect",
+          "stack": "projection",
+          "symbols": [
+            "BCM_RFCOMM_disconnect"
+          ],
+          "strings": [
+            "callback_rfcomm() received FBUS disconnected event.",
+            "Client RFCOMM Event: Closed",
+            "Server RFCOMM Event: Closed"
+          ],
+          "anchors": {
+            "rfcomm_bus_disconnect_ref": {
+              "006_012_003": {
+                "va": "0xb3b4c",
+                "entry_va": "0xb3a80",
+                "end_va": "0xb3be4"
+              },
+              "007_022_010": {
+                "va": "0xb3b4c",
+                "entry_va": "0xb3a80",
+                "end_va": "0xb3be4"
+              }
+            },
+            "rfcomm_client_closed_ref": {
+              "006_012_003": {
+                "va": "0x196e50",
+                "entry_va": "0x196cf4",
+                "end_va": "0x196fcc"
+              },
+              "007_022_010": {
+                "va": "0x196e50",
+                "entry_va": "0x196cf4",
+                "end_va": "0x196fcc"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
