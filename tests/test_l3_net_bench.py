@@ -12,6 +12,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,28 @@ class DnsSdTests(unittest.TestCase):
         self.assertEqual(message.questions,
                          ((mdns.SERVICE, 12), (mdns.INSTANCE, 33), (mdns.INSTANCE, 16)))
 
+    def test_refresh_selects_fresh_answer_on_the_same_port(self):
+        from tools.l3_net_bench import hu_mdns_ctrl, mdns
+
+        ipv4, ipv6 = "172.16.222.105", "fe80::2a"
+        previous = mdns.Endpoint(mdns.INSTANCE, ipv4, 37663, "950.7.1")
+        group = (mdns.GROUP4, mdns.PORT)
+        sock = Mock(family=socket.AF_INET)
+        sock.recvfrom.side_effect = [
+            (mdns.advertisement(64289, ipv4, ipv6), (ipv4, mdns.PORT)),  # Queued before the query.
+            (mdns.advertisement(37663, ipv4, ipv6), (ipv4, mdns.PORT)),
+        ]
+        readiness = [([sock], [], []), ([], [], []), ([sock], [], [])]
+        with (patch.object(hu_mdns_ctrl.select, "select", side_effect=readiness),
+              patch.object(hu_mdns_ctrl.time, "monotonic", side_effect=[0, 0, 2])):
+            selected = hu_mdns_ctrl.discover({sock: group}, mdns.BT_MAC, lambda *_, **__: None, previous)
+
+        self.assertEqual(selected, previous)
+        packet, destination = sock.sendto.call_args.args
+        self.assertEqual(destination, group)
+        self.assertEqual(mdns.decode(packet).questions,
+                         ((mdns.SERVICE, 12), (previous.instance, 33), (previous.instance, 16)))
+
 
 class DhcpTests(unittest.TestCase):
     mac = bytes.fromhex("02000000002a")
@@ -100,12 +123,12 @@ class DhcpTests(unittest.TestCase):
 
 
 class RetryTests(unittest.TestCase):
-    def simulate(self, *, refresh=True, new_port=64289, match=True):
+    def simulate(self, *, refresh=True, retry_port=64289, retry_refused=False, match=True):
         from tools.l3_net_bench.hu_mdns_ctrl import run_invite
         from tools.l3_net_bench.mdns import Endpoint, INSTANCE
 
-        endpoints = iter((Endpoint(INSTANCE, "172.16.222.105", 64046, "950.7.1") if match else None,
-                          Endpoint(INSTANCE, "172.16.222.105", new_port, "950.7.1")))
+        endpoints = iter((Endpoint(INSTANCE, "172.16.222.105", 37663, "950.7.1") if match else None,
+                          Endpoint(INSTANCE, "172.16.222.105", retry_port, "950.7.1")))
         calls, events = [], []
         now = 0.0
 
@@ -115,8 +138,8 @@ class RetryTests(unittest.TestCase):
 
         def dial(endpoint):
             calls.append(("dial", endpoint.port, now))
-            if endpoint.port == 64046:
-                raise ConnectionRefusedError("closed P1")
+            if now == 0 or retry_refused:
+                raise ConnectionRefusedError(f"closed port {endpoint.port}")
             return 200
 
         def sleep(delay):
@@ -125,27 +148,43 @@ class RetryTests(unittest.TestCase):
 
         status = run_invite(resolve, dial, lambda event, **row: events.append((event, row)),
                             refresh=refresh, clock=lambda: now, sleep=sleep)
-        return status, calls, dict(events)
+        return status, calls, events
 
-    def test_one_refresh_fires_at_least_200ms_after_refusal(self):
+    def test_refresh_dials_new_port_after_200ms_and_recovers(self):
         from tools.l3_net_bench.mdns import INSTANCE
 
         status, calls, events = self.simulate()
         self.assertEqual(status, 200)
-        self.assertEqual(calls, [("resolve", None, 0), ("dial", 64046, 0),
+        self.assertEqual(calls, [("resolve", None, 0), ("dial", 37663, 0),
                                  ("resolve", INSTANCE, 0.2), ("dial", 64289, 0.2)])
-        self.assertIsNone(events["selection_cleared"]["selected"])
-        self.assertEqual(events["connection_failed"]["error"], "ConnectionRefusedError")
+        self.assertIsNone(dict(events)["selection_cleared"]["selected"])
+        self.assertEqual(dict(events)["connection_failed"]["error"], "ConnectionRefusedError")
+
+    def test_refresh_redials_same_port_and_clears_selection_if_still_closed(self):
+        from tools.l3_net_bench.mdns import INSTANCE
+
+        status, calls, events = self.simulate(retry_port=37663, retry_refused=True)
+        self.assertIsNone(status)
+        self.assertEqual(calls, [("resolve", None, 0), ("dial", 37663, 0),
+                                 ("resolve", INSTANCE, 0.2), ("dial", 37663, 0.2)])
+        (failure, failed), (clear, cleared) = events[-2:]
+        self.assertEqual((failure, clear), ("connection_failed", "selection_cleared"))
+        self.assertEqual((failed["phase"], failed["port"], failed["error"]),
+                         ("refresh", 37663, "ConnectionRefusedError"))
+        self.assertEqual(cleared, {"selected": None, "port": 37663})
+
+    def test_refresh_redials_same_port_after_it_recovers(self):
+        from tools.l3_net_bench.mdns import INSTANCE
+
+        status, calls, _ = self.simulate(retry_port=37663)
+        self.assertEqual(status, 200)
+        self.assertEqual(calls, [("resolve", None, 0), ("dial", 37663, 0),
+                                 ("resolve", INSTANCE, 0.2), ("dial", 37663, 0.2)])
 
     def test_no_refresh_does_not_query_or_redial(self):
         status, calls, _ = self.simulate(refresh=False)
         self.assertIsNone(status)
-        self.assertEqual([(c[0], c[1]) for c in calls], [("resolve", None), ("dial", 64046)])
-
-    def test_same_srv_port_does_not_reopen_the_old_connection(self):
-        status, calls, _ = self.simulate(new_port=64046)
-        self.assertIsNone(status)
-        self.assertEqual([c[0] for c in calls], ["resolve", "dial", "resolve"])
+        self.assertEqual(calls, [("resolve", None, 0), ("dial", 37663, 0)])
 
     def test_no_matched_phone_means_no_tcp(self):
         status, calls, _ = self.simulate(match=False)

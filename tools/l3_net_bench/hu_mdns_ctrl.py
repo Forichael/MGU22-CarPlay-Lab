@@ -47,8 +47,8 @@ def run_invite(resolve, dial, log, *, refresh=True, before_dial=None,
         sleep(remaining)
     log("refresh_started", delay_ms=(clock() - failed_at) * 1000)
     selected = resolve(previous)
-    if selected is None or selected.port == previous.port:
-        log("refresh_without_new_port", port=selected.port if selected else None)
+    if selected is None:
+        log("refresh_without_endpoint")
         return None
     log("endpoint_selected", port=selected.port, address=selected.address,
         instance=selected.instance, srcvers=selected.srcvers, phase="refresh")
@@ -61,7 +61,7 @@ def run_invite(resolve, dial, log, *, refresh=True, before_dial=None,
         return None
 
 
-def _query(sockets, mac, log, instance=None, old_port=None):
+def _query(sockets, mac, log, instance=None):
     packet = mdns.query(instance)
     # Discard earlier answers before issuing the next browse/resolve query.
     while ready := select.select(list(sockets), [], [], 0)[0]:
@@ -91,9 +91,6 @@ def _query(sockets, mac, log, instance=None, old_port=None):
                 log("mdns_answer_rejected", family=sock.family.name, address=origin[0],
                     detail="no matching live TXT id and SRV/address records")
                 continue
-            if candidate.port == old_port:
-                log("mdns_old_port_ignored", family=sock.family.name, port=old_port)
-                continue
             log("mdns_answer_received", family=sock.family.name, address=origin[0],
                 port=candidate.port, instance=candidate.instance,
                 rrtypes=[mdns.RECORD_TYPES.get(rr.kind, rr.kind) for rr in reply.records])
@@ -111,8 +108,7 @@ def discover(sockets, mac, log, previous):
         previous = _query(sockets, mac, log)
         if previous is None:
             return None
-        return _query(sockets, mac, log, previous.instance)
-    return _query(sockets, mac, log, previous.instance, old_port=previous.port)
+    return _query(sockets, mac, log, previous.instance)
 
 
 def dial_http(endpoint, *, interface, ipv4, ipv6, log, request_epoch=None):

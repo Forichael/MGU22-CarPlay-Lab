@@ -1,5 +1,6 @@
 """Replay a delayed control dial and contrast same-port and changed-port RST recovery in WSL."""
 
+from decimal import Decimal
 import json
 import time
 import uuid
@@ -47,21 +48,13 @@ def exercise(env, case_name, network, delay):
                 recovered_port = PORT if case_name == "recover_same" else NEW
                 restored = phone.command("rotate", port=recovered_port, publish=True)
             rc = hu.process.wait(timeout=10)
-        before_probe = float(case.mark("primary_ended", 1))
-        if case_name == "recover_same":
-            # An independent fresh browse/dial proves the same port is actually serving again.
-            case.invite(phone, "fresh", network, 1, PORT)
+        case.mark("primary_ended", 1)
     metrics = capture_metrics(tcpdump, sniff)
     rows = frame_checks._rows(case.pcap, "tshark", {PORT, NEW})
     require(
         metrics["passed"] and metrics["captured"] == len(rows),
         "capture missing packets",
     )
-    primary = [r for r in rows if float(r["when"]) <= before_probe]
-
-    def frames(group, predicate):
-        return [r["n"] for r in group if predicate(r)]
-
     def syn(r):
         return r["flags"] == 2 and r["tcp.dstport"] in {str(PORT), str(NEW)}
 
@@ -74,36 +67,36 @@ def exercise(env, case_name, network, delay):
     def ok(r):
         return r["http.response.code"] == "200"
 
-    syns = frames(primary, syn)
-    gets, oks = frames(primary, get), frames(primary, ok)
-    resets = frames(primary, lambda r: r["flags"] & 4 and r["tcp.srcport"] == str(PORT))
-    require(bool(syns), "no first control SYN")
-    first_syn = next(r for r in primary if r["n"] == syns[0])
+    syn_rows = [r for r in rows if syn(r)]
+    gets = [r["n"] for r in rows if get(r)]
+    oks = [r["n"] for r in rows if ok(r)]
+    require(bool(syn_rows), "no first control SYN")
+    first_syn = syn_rows[0]
+    reset_rows = [r for r in rows if frame_checks._rst_ack(r, first_syn)]
     resolved = [
         r
-        for r in primary
+        for r in rows
         if r["n"] < first_syn["n"]
         and r["message"]
         and mdns.select_endpoint(r["message"], mdns.BT_MAC)
     ]
     require(resolved, "no on-wire initial endpoint")
     age = float(first_syn["when"] - resolved[-1]["when"])
-    after = [r for r in rows if float(r["when"]) > before_probe]
     report = dict(
         pcap=case.pcap.name,
         capture=metrics,
         initial_dns_frame=resolved[-1]["n"],
         age_at_first_syn_s=round(age, 6),
-        syn=syns,
-        rst=resets,
+        syn=[r["n"] for r in syn_rows],
+        rst=[r["n"] for r in reset_rows],
         get=gets,
         ok=oks,
     )
     if case_name == "delayed":
         require(
             rc == 0
-            and len(syns) == len(gets) == len(oks) == 1
-            and not resets
+            and len(syn_rows) == len(gets) == len(oks) == 1
+            and not reset_rows
             and age >= delay,
             f"unexpected delayed exchange: {report}",
         )
@@ -113,33 +106,30 @@ def exercise(env, case_name, network, delay):
             float(restored["time_epoch"]) < float(refresh["time_epoch"]),
             "responder missed retry setup window",
         )
-        require(len(resets) == 1, "missing initial TCP reset")
-        replies = []
-        for row in primary:
-            if row["n"] > resets[0] and row["message"]:
-                ep = mdns.select_endpoint(row["message"], mdns.BT_MAC)
-                if ep and ep.port == recovered_port:
-                    replies.append(row["n"])
         require(
-            len(resets) == 1 and replies,
-            "missing reset or fresh SRV with live endpoint",
+            rc == 0 and len(syn_rows) == 2 and len(reset_rows) == 1,
+            f"expected initial RST and successful retry: {report}",
         )
-        success = case_name == "recover_new"
+        rst, = reset_rows
+        retry = syn_rows[1]
         require(
-            rc == (0 if success else 1)
-            and len(syns) == 1 + success
-            and len(gets) == len(oks) == int(success),
-            f"unexpected primary exchange: {report}",
+            first_syn["flow"]["dport"] == PORT and retry["flow"]["dport"] == recovered_port,
+            f"unexpected dial ports: {report}",
         )
-        report.update(fresh_dns_frames=replies, recovered_port=recovered_port)
-        if not success:
-            report.update(
-                independent_get=frames(after, get), independent_ok=frames(after, ok)
-            )
-            require(
-                len(report["independent_get"]) == len(report["independent_ok"]) == 1,
-                "fresh control failed on restored same port",
-            )
+        between = [r for r in rows if rst["n"] < r["n"] < retry["n"]]
+        fresh = frame_checks._dns_exchange(between, network, recovered_port)
+        require(
+            len(fresh) == 2
+            and all(Decimal(e["query_time"]) - rst["when"] >= Decimal("0.2") for e in fresh.values()),
+            f"missing dual-stack refresh at least 200 ms after RST: {report}",
+        )
+        request, response, valid = frame_checks._matching_http(rows, retry, {"status": 200})
+        require(valid and gets == [request] and oks == [response],
+                f"missing HTTP 200 on the retry connection: {report}")
+        report.update(
+            fresh_dns_frames=sorted(e["answer"] for e in fresh.values()),
+            recovered_port=recovered_port,
+        )
     return report
 
 
