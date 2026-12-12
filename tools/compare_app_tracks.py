@@ -82,7 +82,7 @@ def compare_tracks(firmware_root, baseline, mainline):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=LAB.parent / "HyperCarBridge-145A")
-    parser.add_argument("--mainline", type=Path, default=LAB.parent / "HyperCarBridge")
+    parser.add_argument("--mainline", type=Path, default=LAB.parent / "AnyCar")
     parser.add_argument("--firmware-root", type=Path, default=Path(os.getenv("MGU_FIRMWARE_ROOT",
                         LAB.parent / "carplay-research/firmware-analysis/20261120-psdz-ivi")))
     parser.add_argument("--out", type=Path, default=Path("out/track-diff.json"))

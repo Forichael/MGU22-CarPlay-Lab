@@ -1,6 +1,6 @@
 """Run the paired BMW identity-profile and independent control-invitation replays.
 
-Requires the local HyperCarBridge debug classes, JDK 17 and TShark. The two
+Requires the local AnyCar debug classes, JDK 17 and TShark. The two
 1D01 bodies and the DETECT exchange travel via an anonymous pipe and never enter
 report files. The Java bridge lives here with its runner so the scenario can
 run from a clean MGU checkout without a pre-existing out directory.
@@ -473,7 +473,7 @@ def run(sample_root, app, output, pace_long):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample-root", type=Path, default=ROOT / "sample_data/diag-20261202-223852")
-    parser.add_argument("--app", type=Path, default=ROOT / "HyperCarBridge")
+    parser.add_argument("--app", type=Path, default=ROOT / "AnyCar")
     parser.add_argument("--out", type=Path, default=LAB / "out/238-controls/rfcomm/results.json")
     parser.add_argument("--pace-long", action="store_true", help="pace the two long A runs against the JVM clock")
     args = parser.parse_args()

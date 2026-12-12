@@ -10,7 +10,7 @@ from mgu_lab.phone import _cached_jar, production_phone
 
 
 WORKSPACE = Path(__file__).resolve().parents[2]
-APPS = {"145a": WORKSPACE / "HyperCarBridge-145A", "mainline": WORKSPACE / "HyperCarBridge"}
+APPS = {"145a": WORKSPACE / "HyperCarBridge-145A", "mainline": WORKSPACE / "AnyCar"}
 CLASSES = {
     "control": "net/CarPlayCtrlAdvertiser",
     "mailbox": "net/CtrlInvitationMailbox",
