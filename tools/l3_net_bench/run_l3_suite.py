@@ -415,7 +415,7 @@ class Case:
         }
 
     def triage(self):
-        trace = analyze(self.pcap, mode="iphone" if self.name == "iphone_stale_port_rst" else "hypercar",
+        trace = analyze(self.pcap, mode="iphone" if self.name == "iphone_stale_port_rst" else "anycar",
                         tshark=self.tshark)
         expected = [e for e in self.plan["exchanges"] if e["status"] is not None]
         sessions = trace["control_sessions"]

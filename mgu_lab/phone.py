@@ -7,17 +7,23 @@ import subprocess
 import tempfile
 import threading
 from contextlib import contextmanager
+from functools import cache
 from pathlib import Path
+
+from .captures import identification_body, rfcomm_frames
 
 
 PEER = Path(__file__).resolve().parents[1] / "peer"
 REPLAY_CLASSES = Path("tools/bmw-offline-replay/compiled")
 KOTLIN_CLASSES = Path("app/build/tmp/kotlin-classes")
+MAINLINE_CAPTURE = PEER.parents[1] / "sample_data/diag-20261202-223852/bluetooth/hci-458010.cfa"
+MAINLINE_FRAME = 210
+MAINLINE_BODY_SHA256 = "972414baeb070206d49d0ac3f4a8856a0db12ac7be7c1bcedbf37c04cd6924a0"
+PROFILE_PACKAGES = {"mainline": "com/forichael/anycar", "145a": "io/github/hypercar"}
 APP_CLASSES = {
     "control": "net/CarPlayCtrlAdvertiser",
     "mailbox": "net/CtrlInvitationMailbox",
     "iap2": "iap2/Iap2SenderSession",
-    "trust": "iap2/MfiAccessoryTrust",
     "link_engine": "iap2/Iap2LinkEngine",
     "airplay_dns_records": "net/AirplayDnsRecords",
 }
@@ -32,17 +38,17 @@ def _jar(cache, group, artifact, version):
 
 def _resolve_profile(repo, profile):
     replay = repo / REPLAY_CLASSES / "classpath.txt"
-    debug = repo / KOTLIN_CLASSES / "debug"
+    sender = repo / KOTLIN_CLASSES / "debug" / PROFILE_PACKAGES["mainline"] / "iap2/Iap2SenderSession.class"
     if profile == "auto":
+        if sender.is_file():
+            return "mainline"
         if replay.is_file():
             return "145a"
-        if debug.is_dir():
-            return "mainline"
-        raise FileNotFoundError(f"无法识别 APP 轨道，需要 {replay} 或 {debug}")
-    if (profile == "145a" and replay.is_file()) or (profile == "mainline" and debug.is_dir()):
+        raise FileNotFoundError(f"请在 AnyCar 运行 :app:compileDebugKotlin 生成 {sender}，或提供 145A 的 {replay}")
+    if (profile == "145a" and replay.is_file()) or (profile == "mainline" and sender.is_file()):
         return profile
     if profile in ("145a", "mainline"):
-        raise FileNotFoundError(f"{profile} 缺少编译产物：{replay if profile == '145a' else debug}")
+        raise FileNotFoundError(f"{profile} 缺少编译产物：{replay if profile == '145a' else sender}")
     raise ValueError(f"未知 APP 轨道：{profile}")
 
 
@@ -63,7 +69,7 @@ def _cached_jar(cache, group, artifact):
     return max(jars, key=version_key)
 
 
-def _mainline_dependencies(cache):
+def _mainline_classpath(repo, cache):
     default_sdk = Path.home() / ".local/lib/android-sdk"
     configured_sdk = os.getenv("ANDROID_HOME") or os.getenv("ANDROID_SDK_ROOT")
     sdk_roots = [Path(configured_sdk).expanduser().resolve(), default_sdk] if configured_sdk else [default_sdk]
@@ -74,25 +80,39 @@ def _mainline_dependencies(cache):
     artifacts = (
         ("org.jetbrains.kotlin", "kotlin-stdlib"),
         ("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm"),
-        ("dnsjava", "dnsjava"),
-        ("org.slf4j", "slf4j-api"),
-        ("junit", "junit"),
-        ("org.hamcrest", "hamcrest-core"),
     )
-    return [android, *(_cached_jar(cache, group, artifact) for group, artifact in artifacts)]
+    return [repo / KOTLIN_CLASSES / "debug", repo / "app/src/main/resources", android,
+            *(_cached_jar(cache, group, artifact) for group, artifact in artifacts)]
 
 
-def _class_hashes(class_dirs):
+def _class_hashes(class_dirs, profile):
     hashes = {}
-    for key, name in APP_CLASSES.items():
-        relative = Path("io/github/hypercar") / f"{name}.class"
+    verifier = "iap2/Mfi3AccessoryVerifier" if profile == "mainline" else "iap2/MfiAccessoryTrust"
+    for key, name in {**APP_CLASSES, "trust": verifier}.items():
+        relative = Path(PROFILE_PACKAGES[profile]) / f"{name}.class"
         binary = next((root / relative for root in class_dirs if (root / relative).is_file()), None)
         hashes[key] = hashlib.sha256(binary.read_bytes()).hexdigest() if binary else None
     return hashes
 
 
-def _check_samples(cmd, profile, ident, proof_dir, env, cwd):
-    check = subprocess.run([*cmd, "samples"], env=env, cwd=cwd, capture_output=True, timeout=45)
+def _mainline_identification(path, tshark):
+    if not path.is_file():
+        raise FileNotFoundError(f"缺少 {path}，请提供 237 抓包或用 BMW_REPLAY_IDENT 指定 v2 TSV")
+    if path == MAINLINE_CAPTURE:
+        body = identification_body(rfcomm_frames(path, [MAINLINE_FRAME], tshark)[MAINLINE_FRAME])
+        if hashlib.sha256(body).hexdigest() != MAINLINE_BODY_SHA256:
+            raise ValueError(f"237 第 {MAINLINE_FRAME} 帧与登记的宝马档案 B 不符，请核对 {path.name}")
+        return body
+    for line in path.read_text("ascii").splitlines():
+        fields = line.split("\t", 2)
+        if len(fields) == 3 and fields[1] == "2" and fields[2]:
+            return bytes.fromhex(fields[2])
+    raise ValueError(f"{path} 中没有 v2 识别样本")
+
+
+def _check_samples(cmd, profile, ident, proof_dir, env, cwd, sample):
+    check = subprocess.run([*cmd, "samples"], env=env, cwd=cwd, capture_output=True, timeout=45,
+                           input=(sample() + "\n").encode("ascii") if sample else None)
     if check.returncode or b"LAB SAMPLES" not in check.stdout.splitlines():
         details = check.stderr.decode("utf-8", errors="replace")
         raise RuntimeError(f"{profile} 样本校验失败，退出码 {check.returncode}\n{details}")
@@ -103,8 +123,9 @@ def _check_samples(cmd, profile, ident, proof_dir, env, cwd):
 
 
 class Phone:
-    def __init__(self, process):
+    def __init__(self, process, sample=None):
         self.process = process
+        self.sample = sample
         self.responses = queue.Queue()
         def read():
             for line in process.stdout:
@@ -130,7 +151,10 @@ class Phone:
         return port
 
     def bluetooth(self, valid):
-        identified, authenticated, requested, wifi = self.command("BT_GOOD" if valid else "BT_BAD", "IAP")
+        command = "BT_GOOD" if valid else "BT_BAD"
+        if self.sample:
+            command += "\n" + self.sample()
+        identified, authenticated, requested, wifi = self.command(command, "IAP")
         return {"backend": "APP LinkEngine / Iap2SenderSession, local accessory peer",
                 "identification_1d02": identified, "authentication_aa05": authenticated,
                 "wifi_request_5702": requested, "wifi_credentials_received": wifi}
@@ -142,24 +166,25 @@ class Phone:
 
 
 @contextmanager
-def production_phone(repo, *, check_samples=True, jvm_options=(), profile="auto", identification_path=None):
+def production_phone(repo, *, check_samples=True, jvm_options=(), profile="auto", identification_path=None,
+                     tshark=None):
     repo = Path(repo).expanduser().resolve()
     profile = _resolve_profile(repo, profile)
-    compiled = repo / REPLAY_CLASSES
-    debug = repo / KOTLIN_CLASSES / "debug"
-    tests = debug.with_name("debugUnitTest")
-    resources = [repo / "app/src" / flavor / "resources" for flavor in ("main", "test")]
     gradle_home = Path(os.getenv("GRADLE_USER_HOME", Path.home() / ".gradle")).expanduser().resolve()
-    cache = gradle_home / "caches/modules-2/files-2.1"
+    jar_cache = gradle_home / "caches/modules-2/files-2.1"
     jdk = Path(os.getenv("LAB_JDK", Path.home() / ".local/lib/jdk-17")).expanduser().resolve() / "bin"
     env = os.environ.copy()
     replay_revision = None
     if profile == "145a":
+        compiled = repo / REPLAY_CLASSES
+        debug = repo / KOTLIN_CLASSES / "debug"
+        tests = debug.with_name("debugUnitTest")
+        resources = [repo / "app/src" / flavor / "resources" for flavor in ("main", "test")]
         entries = (compiled / "classpath.txt").read_text(encoding="utf-8-sig").splitlines()
         cp = [Path(entry) for entry in entries if entry]
         if [entry.resolve() for entry in cp[:2]] != [compiled.resolve(), debug.resolve()]:
             raise ValueError("classpath 指向另一份 APP，请提供匹配的工作树")
-        jars = [_jar(cache, "junit", "junit", "4.13.2"), _jar(cache, "org.hamcrest", "hamcrest-core", "1.3")]
+        jars = [_jar(jar_cache, "junit", "junit", "4.13.2"), _jar(jar_cache, "org.hamcrest", "hamcrest-core", "1.3")]
         cp.extend([tests, *resources, *jars])
         entry_point = "PhonePeer"
         sources = [PEER / "PhonePeer.java", PEER / "BluetoothSession.java"]
@@ -170,15 +195,21 @@ def production_phone(repo, *, check_samples=True, jvm_options=(), profile="auto"
         if revision_file.is_file():
             replay_revision = revision_file.read_text(encoding="utf-8-sig").strip()
     else:
-        cp = [debug, tests, *resources, *_mainline_dependencies(cache)]
+        cp = _mainline_classpath(repo, jar_cache)
         entry_point = "MainlinePhonePeer"
         sources = [PEER / "MainlinePhonePeer.java", PEER / "MainlineBluetoothSession.java",
                    *sorted((PEER / "mainline_stubs").rglob("*.java"))]
-        default_ident = os.getenv("BMW_REPLAY_IDENT",
-                                  PEER.parents[1] / "HyperCarBridge-145A" / REPLAY_CLASSES / "bluetooth-ident.tsv")
+        default_ident = os.getenv("BMW_REPLAY_IDENT") or MAINLINE_CAPTURE
         proof_dir = None
     ident = Path(identification_path or default_ident).expanduser().resolve()
-    env["BMW_REPLAY_IDENT"] = str(ident)
+    sample = None
+    if profile == "145a":
+        env["BMW_REPLAY_IDENT"] = str(ident)
+    else:
+        # 纯 HTTP 回环不依赖抓包。首次蓝牙交换才解码，正文仅经子进程管道传递。
+        @cache
+        def sample():
+            return _mainline_identification(ident, tshark).hex()
 
     git = ["git", "--no-optional-locks", "-C", str(repo)]
     manifest = {
@@ -191,23 +222,25 @@ def production_phone(repo, *, check_samples=True, jvm_options=(), profile="auto"
         "mfi_proof_fixture": "test_certificate_ecdsa" if profile == "145a" else "ephemeral_public_key_ecdsa",
         "claimed_receiver_source": "receiver_device_id" if profile == "145a" else "connection_id",
         "classpath_jars": [entry.name for entry in cp if entry.suffix.lower() == ".jar"],
-        "class_sha256": _class_hashes(cp),
+        "class_sha256": _class_hashes(cp, profile),
         "bluetooth_identification": {"path": str(ident), "sha256": hashlib.sha256(ident.read_bytes()).hexdigest()
                                      if ident.is_file() else None},
         "historical_bluetooth_samples": None,
     }
+    if profile == "mainline" and ident == MAINLINE_CAPTURE:
+        manifest["bluetooth_identification"]["frame"] = MAINLINE_FRAME
     with tempfile.TemporaryDirectory(prefix="mgu-jvm-") as tmp:
         classpath = os.pathsep.join(map(str, [tmp, *cp]))
         subprocess.run([jdk / "javac", "-encoding", "UTF-8", "-cp", classpath, "-d", tmp, *sources],
                        check=True, cwd=tmp, timeout=45)
         cmd = [str(jdk / "java"), *jvm_options, "-cp", classpath, entry_point]
         if check_samples:
-            manifest["historical_bluetooth_samples"] = _check_samples(cmd, profile, ident, proof_dir, env, tmp)
+            manifest["historical_bluetooth_samples"] = _check_samples(cmd, profile, ident, proof_dir, env, tmp, sample)
         elif profile == "mainline":
             manifest["historical_bluetooth_samples"] = {"mode": "skipped", "reason": "check_samples_disabled"}
         with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=tmp, env=env,
                               text=True, encoding="utf-8", errors="replace") as child:
-            phone = Phone(child)
+            phone = Phone(child, sample)
             try:
                 yield phone, manifest
             finally:

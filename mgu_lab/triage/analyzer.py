@@ -366,7 +366,7 @@ def analyze(target, mode="auto", tshark=None):
     if mode == "auto":
         iphone = ("sysdiagnose" in target.name.lower() or
                   (not files["app"] and any("pcapng" in f["file"].lower() for f in files["pcap"])))
-        mode = "iphone" if iphone else "hypercar"
+        mode = "iphone" if iphone else "anycar"
     packets, duplicates = deduplicate(packets)
     wifi_duplicates = _duplicates_report(files["pcap"], duplicates)
     hci_duplicate_pairs = _hci_duplicates(fingerprints)

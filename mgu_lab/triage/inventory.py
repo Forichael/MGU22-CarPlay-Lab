@@ -23,7 +23,7 @@ def classify(name):
         r"(?:baseline|previous)-pcap[.\-_]?\d*", leaf
     ):
         return "pcap"
-    if leaf.startswith("hypercar-session.log"):
+    if leaf == "app-fallback.log" or re.fullmatch(r"(?:anycar|hypercar)-session\.log(?:\.\d+)?", leaf):
         return "app"
     if leaf == "wire-events.jsonl":
         return "wire"
@@ -88,7 +88,8 @@ def inventory(target):
                 sources.append(Source(name, kind, path.stat().st_size, path=path))
         # Historic archive directories may hold the original ZIP beside its unpacked copy.
         if not sources:
-            bundles = sorted(target.glob("hypercar-diagnostics-*.zip"))
+            bundles = [path for prefix in ("anycar", "hypercar")
+                       for path in target.glob(f"{prefix}-diagnostics-*.zip") if path.is_file()]
             if len(bundles) == 1:
                 with inventory(bundles[0]) as members:
                     yield members

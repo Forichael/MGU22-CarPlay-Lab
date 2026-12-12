@@ -20,20 +20,21 @@ import tempfile
 LAB = Path(__file__).resolve().parents[2]
 ROOT = LAB.parent
 sys.path.insert(0, str(LAB))
-from mgu_lab.phone import _class_hashes, _mainline_dependencies
+from mgu_lab.captures import identification_body, rfcomm_frames
+from mgu_lab.phone import _class_hashes, _mainline_classpath
 
 
 JAVA_SOURCE = r"""
 import android.content.Context;
 import android.net.Network;
-import io.github.hypercar.headunit.HeadUnitProfiles;
-import io.github.hypercar.iap2.Iap2Csm;
-import io.github.hypercar.iap2.Iap2LinkChannel;
-import io.github.hypercar.iap2.Iap2LinkEngine;
-import io.github.hypercar.iap2.Iap2NowPlaying;
-import io.github.hypercar.iap2.Iap2SenderSession;
-import io.github.hypercar.net.CarPlayCtrlAdvertiser;
-import io.github.hypercar.net.CtrlInvitationMailbox;
+import com.forichael.anycar.headunit.HeadUnitProfiles;
+import com.forichael.anycar.iap2.Iap2Csm;
+import com.forichael.anycar.iap2.Iap2LinkChannel;
+import com.forichael.anycar.iap2.Iap2LinkEngine;
+import com.forichael.anycar.iap2.Iap2NowPlaying;
+import com.forichael.anycar.iap2.Iap2SenderSession;
+import com.forichael.anycar.net.CarPlayCtrlAdvertiser;
+import com.forichael.anycar.net.CtrlInvitationMailbox;
 import kotlin.Unit;
 
 import java.io.BufferedReader;
@@ -51,9 +52,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.LockSupport;
 
-import static io.github.hypercar.iap2.Iap2MessageIds.*;
-import static io.github.hypercar.iap2.Iap2Messages.WIFI_PASSPHRASE;
-import static io.github.hypercar.iap2.Iap2Messages.WIFI_SSID;
+import static com.forichael.anycar.iap2.Iap2MessageIds.*;
+import static com.forichael.anycar.iap2.Iap2Messages.WIFI_PASSPHRASE;
+import static com.forichael.anycar.iap2.Iap2Messages.WIFI_SSID;
 
 public final class RfcProfileReplay implements Iap2LinkChannel {
     private static final Iap2Csm CSM = Iap2Csm.INSTANCE;
@@ -170,9 +171,9 @@ public final class RfcProfileReplay implements Iap2LinkChannel {
         require(tx.length == 35 && Arrays.equals(tx, data.tx35), "APP first output matches original 35B");
         require(data.rx6.length == 6 && Arrays.equals(Arrays.copyOf(accessory, 6), data.rx6),
             "common receiver first 6B");
-        phone.feed(data.rx6, now);
-        phone.feed(Arrays.copyOfRange(accessory, 6, accessory.length), now);
-        car.feed(tx, now);
+        phone.feed(data.rx6, now, 0L);
+        phone.feed(Arrays.copyOfRange(accessory, 6, accessory.length), now, 0L);
+        car.feed(tx, now, 0L);
         transfer();
     }
 
@@ -181,8 +182,8 @@ public final class RfcProfileReplay implements Iap2LinkChannel {
             byte[] sent = phone.takeOutput();
             byte[] received = car.takeOutput();
             if (sent.length == 0 && received.length == 0) return;
-            if (sent.length > 0) car.feed(sent, now);
-            if (received.length > 0) phone.feed(received, now);
+            if (sent.length > 0) car.feed(sent, now, 0L);
+            if (received.length > 0) phone.feed(received, now, 0L);
         }
         throw new IllegalStateException("link engines did not settle");
     }
@@ -312,7 +313,7 @@ public final class RfcProfileReplay implements Iap2LinkChannel {
             return Unit.INSTANCE;
         }, null, HeadUnitProfiles.INSTANCE.getBMW_ID85(), () -> now * 1_000_000L,
             ignored -> Unit.INSTANCE, () -> Unit.INSTANCE, null, () -> false, () -> null,
-            ignored -> Unit.INSTANCE, Iap2NowPlaying::new, true, () -> false, PHONE_MAC, this::isAlive, null);
+            ignored -> Unit.INSTANCE, Iap2NowPlaying::new, true, () -> false, this::isAlive, null, null);
         var endpoint = sender.run(90_000);
         boolean bringUpAlive = isAlive();
         sender.pumpIncomingForever();
@@ -365,39 +366,20 @@ public final class RfcProfileReplay implements Iap2LinkChannel {
 """
 
 
-def frames(path, frame_numbers):
-    fields = ["-T", "fields", "-e", "frame.number", "-e", "data.data"]
-    display = " || ".join(f"frame.number == {frame}" for frame in frame_numbers)
-    tshark = os.getenv("MGU_TSHARK", r"D:\Program Files\Wireshark\tshark.exe")
-    output = subprocess.check_output([tshark, "-n", "-r", path, "-Y", display, *fields], text=True)
-    return {int(number): bytes.fromhex(payload) for number, payload in
-            (line.split("\t") for line in output.splitlines())}
-
-
-def ident(data):
-    """Strip the real iAP2 link header and CSM header, preserving the complete 0x1D01 TLV body."""
-    assert len(data) == int.from_bytes(data[2:4], "big")
-    assert int.from_bytes(data[11:13], "big") == len(data) - 10
-    assert data[9:11] == b"\x40\x40" and data[13:15] == b"\x1d\x01"
-    return data[15:-1]
-
-
 def run(sample_root, app, output, pace_long):
     capture = sample_root / "bluetooth"
-    old = frames(capture / "hci-461482.cfa", [61538, 61558, 61569, 63122, 63134, 63149])
-    new = frames(capture / "hci-458010.cfa", [180, 200, 210])
+    old = rfcomm_frames(capture / "hci-461482.cfa", [61538, 61558, 61569, 63122, 63134, 63149])
+    new = rfcomm_frames(capture / "hci-458010.cfa", [180, 200, 210])
     assert old[61538] == old[63122] == new[180] and len(new[180]) == 35
     assert old[61558] == old[63134] == new[200] and len(new[200]) == 6
-    assert ident(old[61569]) == ident(new[210])
-    inputs = [new[180], new[200], ident(old[63149]), ident(new[210])]
+    assert identification_body(old[61569]) == identification_body(new[210])
+    inputs = [new[180], new[200], identification_body(old[63149]), identification_body(new[210])]
     assert [len(item) for item in inputs] == [35, 6, 559, 644]
 
     gradle = Path(os.getenv("GRADLE_USER_HOME", Path.home() / ".gradle"))
     cache = gradle / "caches/modules-2/files-2.1"
     java = Path(os.getenv("LAB_JDK", Path.home() / ".local/lib/jdk-17")) / "bin"
-    debug = app / "app/build/tmp/kotlin-classes/debug"
-    dependencies = [debug, debug.with_name("debugUnitTest"), app / "app/src/main/resources",
-                    app / "app/src/test/resources", *_mainline_dependencies(cache)]
+    dependencies = _mainline_classpath(app, cache)
     with tempfile.TemporaryDirectory(prefix="mgu-rfc-profile-") as tmp:
         cp = os.pathsep.join(map(str, [tmp, *dependencies]))
         stubs = sorted((LAB / "peer/mainline_stubs").rglob("*.java"))
@@ -444,8 +426,8 @@ def run(sample_root, app, output, pace_long):
         assert late_get["jvm_elapsed_ns"] >= 25_000_000_000
     manifest = {"git_head_at_execution": subprocess.check_output(
         ["git", "-C", str(app), "rev-parse", "HEAD"], text=True).strip(),
-        "loaded_class_sha256": _class_hashes(dependencies),
-        "build_dir": str(debug),
+        "loaded_class_sha256": _class_hashes(dependencies, "mainline"),
+        "build_dir": str(dependencies[0]),
         "replay_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "captured_inputs": [{"bytes": len(item), "sha256": hashlib.sha256(item).hexdigest()}
                             for item in inputs],

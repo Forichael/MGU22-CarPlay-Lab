@@ -10,33 +10,38 @@
 
 ## 在原工作站运行
 
-本工程使用 Python 3.13、JDK 17、TShark，以及楼上既有的只读固件、APP 编译类和抓包夹具。所有 TCP/UDP 对端使用 IPv4 回环。没有 APK 或 USB 步骤。
+本工程使用 Python 3.13、JDK 17、TShark，以及本地只读固件、AnyCar 编译类和抓包样本。日常返车验收使用 IPv4 回环，无需生成 APK 或连接手机。
 
 ~~~powershell
-cd K:\code\MGU22-CarPlay-Lab
+$env:JAVA_HOME = 'C:\Users\as971\.local\lib\jdk-17'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+Set-Location K:\code\AnyCar
+.\gradlew.bat --offline :app:compileDebugKotlin
+Set-Location K:\code\MGU22-CarPlay-Lab
 & 'D:\anaconda3\python.exe' -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m mgu_lab acceptance --out out\acceptance.json
+.\.venv\Scripts\python -m mgu_lab acceptance --out out\acceptance-mainline.json
 ~~~
 
-若沿用已经准备好的项目环境，直接执行最后一条。单独看一条轨迹可运行
+若已准备好依赖和当前主线的编译类，在台架根目录直接执行最后一条。按需查看单条轨迹、汇总历史观测或复核蓝牙档案 A/B 与延迟邀请。
 
 ~~~powershell
 .\.venv\Scripts\python -m mgu_lab visit --version 007_022_010 --end lock --trigger list --out out\lock.json
 .\.venv\Scripts\python -m mgu_lab visit --version 007_022_010 --end lock --trigger list --callback idle --out out\lock-idle.json
 .\.venv\Scripts\python -m mgu_lab captures --out out\captures.json
+.\.venv\Scripts\python tools\l3_net_bench\rfcomm_profile_control.py --pace-long --out out\rfcomm-mainline.json
 ~~~
 
-使用活跃主线跑验收，或在同一组返车条件下对比两轨
+默认主线为相邻的 `..\AnyCar`，Java 桥接和类摘要使用 `com.forichael.anycar`。单独验收主线无需 145A。仅在已准备好独立 145A 工作树、回放清单和样本时运行下列历史对照。
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m mgu_lab acceptance --app ..\HyperCarBridge --app-profile mainline --out out\acceptance-mainline.json
-.\.venv\Scripts\python.exe tools\compare_app_tracks.py
+.\.venv\Scripts\python.exe -m mgu_lab acceptance --app-profile 145a --out out\acceptance-145a.json
+.\.venv\Scripts\python.exe tools\compare_app_tracks.py --mainline ..\AnyCar --baseline ..\HyperCarBridge-145A
 ~~~
 
 对比结果默认写入 `out/track-diff.json`。清单记录仓库 HEAD、工作树状态和实际加载的类摘要。145A 的回放修订号另列为 `replay_revision`。查看 `claimed_receiver_source` 可区分 145A 的 `receiver_device_id` 和主线的 `connection_id`。
 
-145A 会用发布信任根单独核验历史挑战样本。主线的 `compat_passthrough` 表示 APP 仅执行兼容交换，`authentication_aa05` 记录的是发出的 `0xAA05`。主线自检使用一份历史 `0x1D01` 和实验签名载荷，历史验签数为零。
+145A 会用发布信任根单独核验历史挑战样本。AnyCar 的宝马 iD8.5 档案使用 `compat_passthrough`，`authentication_aa05` 只统计发出的 `0xAA05`。主线自检使用一份历史 `0x1D01` 和实验签名载荷，历史验签数为零。清单中的 `trust` 记录编译产物摘要，不能据此推断执行了验签。
 
 媒体联验使用 WSL Ubuntu，需要该机已有的 Cargo 离线缓存、Windows JDK、回放目录中的 FFmpeg、215 隔离媒体夹具和 204 的 Git 对象。它从 Git 归档编译 Rust，使用系统临时目录生成配对密钥与测试二进制，并把计数写回台架。
 
@@ -47,7 +52,8 @@ wsl -- bash -lc 'cd /mnt/k/code/MGU22-CarPlay-Lab && python3 tools/media_smoke.p
 | 输入 | 默认位置与要求 |
 |---|---|
 | 两版固件 | 相邻 carplay-research/firmware-analysis/20261120-psdz-ivi。各版本的 elf 目录。程序验证所用 ELF 的 SHA-256。可用 --firmware-root 替换。 |
-| 手机实现 | 默认相邻 HyperCarBridge-145A。`--app` 可指向活跃主线，`--app-profile auto` 按回放清单或 Kotlin 编译目录识别。主线默认读取 145A 的 `bluetooth-ident.tsv`，可用 `BMW_REPLAY_IDENT` 指定另一份样本。 |
+| 手机实现 | 默认相邻 `AnyCar`。`--app` 可指定仓库，`--app-profile auto` 识别 AnyCar 的 Kotlin 发送类或 145A 的回放清单。 |
+| 蓝牙识别 | 主线读取 `../sample_data/diag-20261202-223852/bluetooth/hci-458010.cfa` 第 210 帧，校验档案 B 的正文摘要后通过管道交给 JVM。`BMW_REPLAY_IDENT` 可指定含 v2 行的 TSV。双轨对比固定共用 145A 的 `bluetooth-ident.tsv`。 |
 | 实车材料 | 相邻 docs。既有封存样本按摘要定位。可用 --docs 和 --tshark 替换。 |
 | JDK 与缓存 | 默认用户目录下 .local/lib/jdk-17，可用 LAB_JDK 指定。主线从本地 Gradle 缓存解析依赖，支持 GRADLE_USER_HOME。Android 35 SDK 可用 ANDROID_HOME 指定，默认查找 .local/lib/android-sdk。 |
 | 运行输出 | out 目录不入库。包含每一层的输入、实际执行的分支、固件 PC、逐次 TCP 结果以及手机回调、收据。 |

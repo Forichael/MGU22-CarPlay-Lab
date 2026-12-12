@@ -27,7 +27,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("analyze", help="分析 ZIP、解包目录、独立 PCAP 或 App 日志")
     run.add_argument("target", type=Path)
-    run.add_argument("--mode", choices=("auto", "iphone", "hypercar"), default="auto")
+    run.add_argument("--mode", choices=("auto", "iphone", "anycar"), default="auto")
     run.add_argument("--baseline", type=Path, help="基准原件路径或本工具生成的 JSON")
     run.add_argument("--out-json", type=Path)
     run.add_argument("--out-md", type=Path)

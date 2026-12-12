@@ -5,7 +5,7 @@ import math
 import re
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-from pathlib import PurePosixPath
+
 from .align import ref
 
 
@@ -134,7 +134,8 @@ def _log_event(source, line, raw, epoch, kind, body, **extra):
 def read_app(sources, anchor_date):
     groups = defaultdict(list)
     for source in sources:
-        groups[PurePosixPath(source.name).parent].append(source)
+        # 备用日志和不同应用的日志各自轮转，不能共用跨午夜的日期。
+        groups[re.sub(r"\.\d+$", "", source.name)].append(source)
     metadata, events = [], []
     for group in groups.values():
         # Work backward from the newest rotation through each midnight crossing.

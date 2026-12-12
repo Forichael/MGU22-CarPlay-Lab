@@ -56,6 +56,9 @@ class TriageTest(unittest.TestCase):
     def test_zip_inventory_and_unsafe_members(self):
         bundle = self.root / "bundle.zip"
         names = {
+            "app/anycar-session.log": "app",
+            "app/anycar-session.log.1": "app",
+            "app/app-fallback.log": "app",
             "app/hypercar-session.log.2": "app",
             "root-capture/timeline.txt": "timeline",
             "root-capture/wifi.log": "capture_log",
@@ -69,8 +72,23 @@ class TriageTest(unittest.TestCase):
             for name in names:
                 archive.writestr(name, "")
             archive.writestr("../entry.pcap0", "unsafe")
+            archive.writestr("app/anycar-session.log.1.stderr", "not a session log")
         with inventory(bundle) as sources:
             self.assertEqual({s.name: s.kind for s in sources}, names)
+
+    def test_anycar_archive_directory_and_cli_read_current_and_rotated_logs(self):
+        bundle = self.root / "anycar-diagnostics-20261212-000030.zip"
+        with ZipFile(bundle, "w") as archive:
+            archive.writestr("metadata.txt", "time=2026-12-12T00:00:30+08:00")
+            archive.writestr("app/anycar-session.log.1", "23:59:55.100  TEST-CONTEXT-v1: phase=old\n")
+            archive.writestr("app/anycar-session.log", "00:00:05.100  TEST-CONTEXT-v1: phase=new\n")
+        report = analyze(self.root)
+        self.assertEqual(report["mode"], "anycar")
+        old, new = [e for e in report["timeline"] if e["kind"] == "test_context"]
+        self.assertEqual(new["epoch"] - old["epoch"], 10)
+        result = self.root / "result.json"
+        self.assertEqual(main(["analyze", str(bundle), "--mode", "anycar", "--out-json", str(result)]), 0)
+        self.assertEqual(json.loads(result.read_text("utf-8"))["timeline"], report["timeline"])
 
     def test_app_only_and_malformed_optional_wire(self):
         (self.root / "metadata.txt").write_text("time=2026-11-30T23:19:00+08:00")

@@ -18,7 +18,7 @@ def main():
     p.add_argument("action", choices=("acceptance", "visit", "captures"))
     p.add_argument("--firmware-root", type=Path, default=Path(os.getenv("MGU_FIRMWARE_ROOT",
                    workspace / "carplay-research/firmware-analysis/20261120-psdz-ivi")))
-    p.add_argument("--app", type=Path, default=workspace / "HyperCarBridge-145A")
+    p.add_argument("--app", type=Path, help="默认使用相邻的 AnyCar，145a 使用独立的历史工作树")
     p.add_argument("--app-profile", choices=("auto", "145a", "mainline"), default="auto")
     p.add_argument("--docs", type=Path, default=Path(os.getenv("MGU_DOCS", workspace / "docs")))
     p.add_argument("--tshark", type=Path, default=Path(os.getenv("MGU_TSHARK", r"D:\Program Files\Wireshark\tshark.exe")))
@@ -31,8 +31,9 @@ def main():
     args = p.parse_args()
     report = {"format": 1, "started_utc": datetime.now(timezone.utc).isoformat()}
     if args.action != "captures":
-        with production_phone(args.app, check_samples=args.action == "acceptance",
-                              profile=args.app_profile) as (phone, manifest):
+        app = args.app or workspace / ("HyperCarBridge-145A" if args.app_profile == "145a" else "AnyCar")
+        with production_phone(app, check_samples=args.action == "acceptance",
+                              profile=args.app_profile, tshark=args.tshark) as (phone, manifest):
             report["phone_component"] = manifest
             if args.action == "visit":
                 case = Visit(args.end, args.trigger, callback=args.callback, reload_record=args.reload_record)

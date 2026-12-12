@@ -1,6 +1,7 @@
 """离线抓包窗口和来源。只向报告输出协议事件及相对文件名。"""
 
 import hashlib
+import os
 import re
 import struct
 import subprocess
@@ -61,6 +62,27 @@ NET_FIELDS = ("sll.ifindex sll.pkttype ip.src ip.dst ipv6.src ipv6.dst udp.paylo
               "tcp.stream tcp.flags tcp.srcport tcp.dstport tcp.seq_raw tcp.ack_raw "
               "http.request.method http.request.uri http.response.code http.request_in").split()
 NET_SELECT = "mdns || tcp.flags.syn == 1 || tcp.flags.reset == 1 || http.request || http.response"
+
+
+def rfcomm_frames(path, frame_numbers, tshark=None):
+    fields = ["-T", "fields", "-e", "frame.number", "-e", "data.data"]
+    display = " || ".join(f"frame.number == {frame}" for frame in frame_numbers)
+    tshark = tshark or os.getenv("MGU_TSHARK", r"D:\Program Files\Wireshark\tshark.exe")
+    output = subprocess.check_output([tshark, "-n", "-r", path, "-Y", display, *fields], text=True, timeout=45)
+    frames = {int(number): bytes.fromhex(payload) for number, payload in
+              (line.split("\t") for line in output.splitlines())}
+    if frames.keys() != set(frame_numbers):
+        raise ValueError(f"{path.name} 缺少指定的 RFCOMM 帧，请核对抓包版本")
+    return frames
+
+
+def identification_body(data):
+    """校验完整 iAP2 链路帧和 CSM 头，只返回 0x1D01 的 TLV 正文。"""
+    if (len(data) <= 16 or data[:2] != b"\xff\x5a" or int.from_bytes(data[2:4], "big") != len(data)
+            or sum(data[:9]) % 256 or sum(data[9:]) % 256 or data[9:11] != b"\x40\x40"
+            or int.from_bytes(data[11:13], "big") != len(data) - 10 or data[13:15] != b"\x1d\x01"):
+        raise ValueError("需要完整且校验正确的 iAP2 0x1D01 识别帧")
+    return data[15:-1]
 
 
 def _load(root, tshark, key, hci):

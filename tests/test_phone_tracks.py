@@ -5,8 +5,9 @@ from http.client import HTTPConnection, RemoteDisconnected
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from mgu_lab.captures import identification_body
 from mgu_lab.control import RECEIVER_ID
-from mgu_lab.phone import _cached_jar, production_phone
+from mgu_lab.phone import _cached_jar, _class_hashes, _mainline_identification, production_phone
 
 
 WORKSPACE = Path(__file__).resolve().parents[2]
@@ -15,7 +16,6 @@ CLASSES = {
     "control": "net/CarPlayCtrlAdvertiser",
     "mailbox": "net/CtrlInvitationMailbox",
     "iap2": "iap2/Iap2SenderSession",
-    "trust": "iap2/MfiAccessoryTrust",
     "link_engine": "iap2/Iap2LinkEngine",
     "airplay_dns_records": "net/AirplayDnsRecords",
 }
@@ -32,37 +32,76 @@ class PhoneTracks(unittest.TestCase):
                 jar.touch()
             self.assertEqual("kotlin-stdlib-1.10.0.jar", _cached_jar(cache, group, artifact).name)
 
-    def test_auto_selects_profiles_and_records_loaded_class_hashes(self):
-        for profile, repo in APPS.items():
-            with self.subTest(profile=profile), production_phone(repo) as (_, manifest):
-                git = ["git", "--no-optional-locks", "-C", str(repo)]
-                head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
-                dirty = bool(subprocess.check_output([*git, "status", "--porcelain"]).strip())
-                self.assertEqual(str(repo.resolve()), manifest["app_repo"])
-                self.assertEqual(profile, manifest["app_profile"])
-                self.assertEqual(head, manifest["git_head"])
-                self.assertIs(dirty, manifest["git_dirty"])
-                self.assertEqual("shipping_trust_anchor" if profile == "145a" else "compat_passthrough",
-                                 manifest["mfi_trust_mode"])
+    def test_class_hashes_never_cross_profiles(self):
+        with TemporaryDirectory() as tmp:
+            for package in ("com/forichael/anycar", "io/github/hypercar"):
+                binary = Path(tmp) / package / "iap2/Iap2SenderSession.class"
+                binary.parent.mkdir(parents=True)
+                binary.write_bytes(package.encode())
+            for profile, package in (("mainline", "com/forichael/anycar"), ("145a", "io/github/hypercar")):
+                self.assertEqual(_class_hashes([Path(tmp)], profile)["iap2"],
+                                 hashlib.sha256(package.encode()).hexdigest())
 
-                classes = repo / "app/build/tmp/kotlin-classes/debug/io/github/hypercar"
-                for key, name in CLASSES.items():
-                    path = classes / f"{name}.class"
-                    if key != "trust" or profile == "145a":
-                        self.assertTrue(path.is_file(), path)
-                    digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
-                    self.assertEqual(digest, manifest["class_sha256"][key], name)
+    def test_mainline_tsv_override_uses_only_v2(self):
+        with TemporaryDirectory() as tmp:
+            tsv = Path(tmp) / "ident.tsv"
+            tsv.write_text("a\t1\t01\nb\t2\t02ff\n", encoding="ascii")
+            self.assertEqual(_mainline_identification(tsv, None), b"\x02\xff")
+            tsv.write_text("a\t1\t01\n", encoding="ascii")
+            with self.assertRaisesRegex(ValueError, "v2"):
+                _mainline_identification(tsv, None)
 
-                samples = manifest["historical_bluetooth_samples"]
-                if profile == "145a":
-                    self.assertGreater(samples["identifications"], 0)
-                    self.assertGreater(samples["verified_proofs"], 0)
-                else:
-                    self.assertEqual("mainline_self_check", samples["mode"])
-                    self.assertEqual(0, samples["verified_proofs"])
+    def test_identification_frame_rejects_truncation_corruption_and_wrong_message(self):
+        body = bytes.fromhex("0005000000")
+
+        def frame(message):
+            header = bytes.fromhex("ff5a001540030201")
+            data = bytes.fromhex("4040000b") + message + body
+            return header + bytes([-sum(header) % 256]) + data + bytes([-sum(data) % 256])
+
+        good = frame(b"\x1d\x01")
+        self.assertEqual(identification_body(good), body)
+        for bad in (good[:-1], good[:-1] + bytes([good[-1] ^ 1]), frame(b"\x1d\x02")):
+            with self.assertRaisesRegex(ValueError, "0x1D01"):
+                identification_body(bad)
+
+    def check_loaded_classes(self, profile, package, verifier):
+        repo = APPS[profile]
+        with production_phone(repo) as (_, manifest):
+            git = ["git", "--no-optional-locks", "-C", str(repo)]
+            head = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+            dirty = bool(subprocess.check_output([*git, "status", "--porcelain"]).strip())
+            self.assertEqual(str(repo.resolve()), manifest["app_repo"])
+            self.assertEqual(profile, manifest["app_profile"])
+            self.assertEqual(head, manifest["git_head"])
+            self.assertIs(dirty, manifest["git_dirty"])
+            classes = repo / "app/build/tmp/kotlin-classes/debug" / package
+            for key, name in {**CLASSES, "trust": verifier}.items():
+                path = classes / f"{name}.class"
+                self.assertTrue(path.is_file(), path)
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), manifest["class_sha256"][key], name)
+            return manifest
+
+    def test_mainline_auto_selects_anycar_and_records_loaded_class_hashes(self):
+        manifest = self.check_loaded_classes("mainline", "com/forichael/anycar", "iap2/Mfi3AccessoryVerifier")
+        for jar in manifest["classpath_jars"]:
+            self.assertFalse(jar.startswith(("junit-", "hamcrest-", "dnsjava-", "slf4j-")), jar)
+        self.assertEqual("compat_passthrough", manifest["mfi_trust_mode"])
+        samples = manifest["historical_bluetooth_samples"]
+        self.assertEqual("mainline_self_check", samples["mode"])
+        self.assertEqual(0, samples["verified_proofs"])
+
+    @unittest.skipUnless(APPS["145a"].is_dir(), "未提供独立的 145A 历史工作树")
+    def test_145a_auto_selects_baseline_and_verifies_proofs(self):
+        manifest = self.check_loaded_classes("145a", "io/github/hypercar", "iap2/MfiAccessoryTrust")
+        self.assertEqual("shipping_trust_anchor", manifest["mfi_trust_mode"])
+        samples = manifest["historical_bluetooth_samples"]
+        self.assertGreater(samples["identifications"], 0)
+        self.assertGreater(samples["verified_proofs"], 0)
 
     def test_mainline_claims_fresh_invitation_and_rejects_stale_ticket(self):
-        with production_phone(APPS["mainline"], profile="mainline", check_samples=False) as (phone, manifest):
+        with production_phone(APPS["mainline"], profile="mainline", check_samples=False,
+                              identification_path=WORKSPACE / "missing-ident.tsv") as (phone, manifest):
             self.assertEqual("skipped", manifest["historical_bluetooth_samples"]["mode"])
             self.assertEqual("connection_id", manifest["claimed_receiver_source"])
 

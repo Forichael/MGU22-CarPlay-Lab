@@ -1,3 +1,4 @@
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import tree_sitter_rust
 import tree_sitter_python
 
 from tools.branch_inventory import (
-    OUTCOMES, REV, ROOT, app_sources, archive_ref, find_kotlin_lib, kotlin_sites,
+    APP_REPO, OUTCOMES, REV, ROOT, app_sources, archive_ref, find_kotlin_lib, kotlin_sites,
     lab_sources, parse_tree, protocol_matrix,
 )
 
@@ -49,7 +50,11 @@ mod checks { fn example(x: bool) -> bool { if x { return true; } false } }
         self.assertEqual("x > 0 && x < 8", sites[3]["snippet"])
 
     def test_matrix_source_anchors_and_absence_owners_are_verified(self):
-        rows = protocol_matrix({"app": app_sources(ROOT.parent / "HyperCarBridge-145A"), "lab": lab_sources()})
+        self.assertEqual(APP_REPO, ROOT.parent / "AnyCar")
+        sources = app_sources(APP_REPO)
+        path = "rust-core/src/airplay.rs"
+        self.assertEqual(sources[path], subprocess.check_output(["git", "-C", APP_REPO, "show", f"{REV}:{path}"]))
+        rows = protocol_matrix({"app": sources, "lab": lab_sources()})
         by_id = {r["id"]: r for r in rows}
         self.assertEqual("app", by_id["wifi_unsupported"]["gap_owner"])
         self.assertEqual("lab", by_id["os_pair"]["gap_owner"])

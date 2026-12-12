@@ -17,6 +17,7 @@ from tree_sitter import Language, Parser
 
 
 ROOT = Path(__file__).resolve().parents[1]
+APP_REPO = ROOT.parent / "AnyCar"
 REV = "c6111466ecd3728e3f3ef630d85fb6b55a1ad253"
 SUFFIX = {".kt": "kotlin", ".rs": "rust", ".java": "java", ".py": "python", ".sh": "bash"}
 LABEL = {"paired": "已有两端组件对应验证", "partial": "有实现，缺完整直接验证",
@@ -71,7 +72,9 @@ def summarize(data):
 
 
 def app_sources(repo):
-    blob = subprocess.check_output(["git", "-C", str(repo), "archive", REV, "--", "app/src", "rust-core/src", "rust-core/host-tests/src"])
+    # 摘要对应 Git 对象原文，不受 Windows 工作树换行配置影响。
+    blob = subprocess.check_output(["git", "-C", str(repo), "-c", "core.autocrlf=false", "archive", REV,
+                                    "--", "app/src", "rust-core/src", "rust-core/host-tests/src"])
     files = {}
     with tarfile.open(fileobj=BytesIO(blob)) as archive:
         for member in archive:
@@ -356,7 +359,7 @@ def markdown(info):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--app", type=Path, default=ROOT.parent / "HyperCarBridge-145A")
+    p.add_argument("--app", type=Path, default=APP_REPO)
     p.add_argument("--out-dir", type=Path, default=ROOT / "out/221/inventory")
     p.add_argument("--gradle-lib", type=Path, default=find_kotlin_lib())
     java = Path.home() / ".local/lib/jdk-17/bin" / ("java.exe" if os.name == "nt" else "java")

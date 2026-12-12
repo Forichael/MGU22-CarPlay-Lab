@@ -1,8 +1,8 @@
 import android.content.Context;
 import android.net.Network;
-import io.github.hypercar.net.CarPlayCtrlAdvertiser;
-import io.github.hypercar.net.CtrlInvitationMailbox;
-import io.github.hypercar.session.AirplayEndpointHints;
+import com.forichael.anycar.net.CarPlayCtrlAdvertiser;
+import com.forichael.anycar.net.CtrlInvitationMailbox;
+import com.forichael.anycar.session.AirplayEndpointHints;
 import kotlin.Unit;
 
 import java.io.BufferedReader;
@@ -11,7 +11,7 @@ import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
-import java.nio.file.Path;
+import java.util.HexFormat;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -85,18 +85,18 @@ public final class MainlinePhonePeer {
     }
 
     public static void main(String[] args) throws Exception {
-        var identification = Path.of(System.getenv("BMW_REPLAY_IDENT"));
+        var commands = new BufferedReader(new InputStreamReader(System.in));
         if (args.length == 1 && args[0].equals("samples")) {
-            MainlineBluetoothSession.checkSample(identification);
+            MainlineBluetoothSession.checkSample(HexFormat.of().parseHex(commands.readLine()));
             report("SAMPLES");
             return;
         }
-        var commands = new BufferedReader(new InputStreamReader(System.in));
         String command;
         while ((command = commands.readLine()) != null) {
             switch (command) {
                 case "EXIT" -> { return; }
                 case "BT_GOOD", "BT_BAD" -> {
+                    byte[] identification = HexFormat.of().parseHex(commands.readLine());
                     int[] observed = MainlineBluetoothSession.exchange(command.equals("BT_GOOD"), identification);
                     report("IAP " + observed[0] + " " + observed[1] + " " + observed[2] + " " + observed[3]);
                 }

@@ -1,16 +1,12 @@
-import io.github.hypercar.headunit.HeadUnitProfiles;
-import io.github.hypercar.iap2.Iap2Csm;
-import io.github.hypercar.iap2.Iap2LinkChannel;
-import io.github.hypercar.iap2.Iap2LinkEngine;
-import io.github.hypercar.iap2.Iap2NowPlaying;
-import io.github.hypercar.iap2.Iap2SenderSession;
+import com.forichael.anycar.headunit.HeadUnitProfiles;
+import com.forichael.anycar.iap2.Iap2Csm;
+import com.forichael.anycar.iap2.Iap2LinkChannel;
+import com.forichael.anycar.iap2.Iap2LinkEngine;
+import com.forichael.anycar.iap2.Iap2NowPlaying;
+import com.forichael.anycar.iap2.Iap2SenderSession;
 import kotlin.Unit;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -19,12 +15,11 @@ import java.security.spec.ECGenParameterSpec;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HexFormat;
 import java.util.List;
 
-import static io.github.hypercar.iap2.Iap2MessageIds.*;
-import static io.github.hypercar.iap2.Iap2Messages.WIFI_PASSPHRASE;
-import static io.github.hypercar.iap2.Iap2Messages.WIFI_SSID;
+import static com.forichael.anycar.iap2.Iap2MessageIds.*;
+import static com.forichael.anycar.iap2.Iap2Messages.WIFI_PASSPHRASE;
+import static com.forichael.anycar.iap2.Iap2Messages.WIFI_SSID;
 
 /** In-memory RFCOMM peer driven by control messages decoded by the mainline APP's link engines. */
 public final class MainlineBluetoothSession implements Iap2LinkChannel {
@@ -50,12 +45,12 @@ public final class MainlineBluetoothSession implements Iap2LinkChannel {
     private long nowMillis;
     private boolean pendingCredentials;
 
-    static int[] exchange(boolean validProof, Path identificationTsv) throws Exception {
-        return run(validProof, identificationTsv).counts;
+    static int[] exchange(boolean validProof, byte[] identification) throws Exception {
+        return run(validProof, identification).counts;
     }
 
-    static void checkSample(Path identificationTsv) throws Exception {
-        var session = run(true, identificationTsv);
+    static void checkSample(byte[] identification) throws Exception {
+        var session = run(true, identification);
         int stage = 0;
         for (int id : session.controls) {
             if (id == BRING_UP.get(stage)) stage++;
@@ -67,14 +62,7 @@ public final class MainlineBluetoothSession implements Iap2LinkChannel {
         }
     }
 
-    private static MainlineBluetoothSession run(boolean validProof, Path identificationTsv) throws Exception {
-        byte[] identification;
-        try (var rows = Files.lines(identificationTsv, StandardCharsets.US_ASCII)) {
-            var row = rows.map(line -> line.split("\t", 3))
-                .filter(fields -> fields.length == 3 && fields[1].equals("2"))
-                .findFirst().orElseThrow(() -> new IOException("Missing v2 identification in " + identificationTsv));
-            identification = HexFormat.of().parseHex(row[2]);
-        }
+    private static MainlineBluetoothSession run(boolean validProof, byte[] identification) throws Exception {
         var wire = new MainlineBluetoothSession(validProof, identification);
         var sender = new Iap2SenderSession(wire, line -> Unit.INSTANCE, MainlinePhonePeer.PHONE_MAC,
             "Lab Phone", endpoint -> {
@@ -87,7 +75,7 @@ public final class MainlineBluetoothSession implements Iap2LinkChannel {
             }, null, HeadUnitProfiles.INSTANCE.getBMW_ID85(), () -> wire.nowMillis * 1_000_000L,
             ignored -> Unit.INSTANCE, () -> Unit.INSTANCE, null, () -> false, () -> null,
             ignored -> Unit.INSTANCE, Iap2NowPlaying::new, true, () -> false,
-            MainlinePhonePeer.PHONE_MAC, wire::isAlive, null);
+            wire::isAlive, null, null);
         try {
             sender.run(10_000);
             return wire;
@@ -112,8 +100,8 @@ public final class MainlineBluetoothSession implements Iap2LinkChannel {
             byte[] uplink = phone.takeOutput();
             byte[] downlink = car.takeOutput();
             if (uplink.length == 0 && downlink.length == 0) return;
-            if (uplink.length > 0) car.feed(uplink, nowMillis);
-            if (downlink.length > 0) phone.feed(downlink, nowMillis);
+            if (uplink.length > 0) car.feed(uplink, nowMillis, 0L);
+            if (downlink.length > 0) phone.feed(downlink, nowMillis, 0L);
         }
         throw new IllegalStateException("iAP2 loopback did not settle");
     }
@@ -145,7 +133,7 @@ public final class MainlineBluetoothSession implements Iap2LinkChannel {
         switch (id) {
             case START_IDENTIFICATION -> reply(IDENTIFICATION_INFORMATION, identification);
             case IDENTIFICATION_ACCEPTED -> counts[0]++;
-            // The certificate payload is the lab public key. Mainline does not parse or verify it.
+            // The BMW iD8.5 profile uses the compatibility exchange with a lab public key.
             case MFI_REQUEST_CERTIFICATE -> reply(MFI_CERTIFICATE, CSM.param(0, key.getPublic().getEncoded()));
             case MFI_REQUEST_CHALLENGE -> reply(MFI_RESPONSE, CSM.param(0, proof(frame)));
             case MFI_AUTHENTICATION_SUCCEEDED -> counts[1]++;
